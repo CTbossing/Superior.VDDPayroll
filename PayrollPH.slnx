@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="PayrollPH.Common/PayrollPH.Common.csproj" Id="0fcd926d-c940-4444-af2f-02b097d0131d" />
+  <Project Path="PayrollPH.Data/PayrollPH.Data.csproj" Id="628a007d-1623-4fbc-aeab-e0aa6c2551bb" />
+  <Project Path="PayrollPH.Services/PayrollPH.Services.csproj" Id="b7c74b47-eef6-4781-bc1a-e36bada0a63f" />
+  <Project Path="PayrollPH.Winforms/PayrollPH.Winforms.csproj" />
+</Solution>
