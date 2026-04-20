@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PayrollPH.Data;
 using PayrollPH.Services.Security;
+using PayrollPH.Services.Audit;
 
 namespace PayrollPH.Services.Auth
 {
@@ -27,13 +28,22 @@ namespace PayrollPH.Services.Auth
             if (!PasswordHasher.Verify(password, user.PasswordHash))
                 return AuthResult.Fail("Invalid username or password.");
 
-            var roleName = _db.Roles
+            string roleName = _db.Roles
                 .AsNoTracking()
                 .Where(r => r.RoleId == user.RoleId)
                 .Select(r => r.RoleName)
                 .First();
+            var auditService = new AuditService(_db);
+            auditService.Log(
+                user.UserId,
+                user.EmployeeId,
+                "LOGIN_SUCCESS",
+                "User",
+                user.UserId,
+                "User Logged in successfully"
+                );
             
-            return AuthResult.Success(user.UserId, user.UserName, roleName);
+            return AuthResult.Success(user.UserId, user.UserName, roleName, user.EmployeeId);
         }
     }
 }

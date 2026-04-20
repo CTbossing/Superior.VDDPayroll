@@ -36,7 +36,7 @@ namespace PayrollPH.Winforms
                 return;
             }
 
-            UserSession.Start(result.UserId, result.Username, result.RoleName);
+            UserSession.Start(result.UserId, result.Username, result.RoleName, result.EmployeeID);
 
             this.Hide();
             new FrmMain().Show();
