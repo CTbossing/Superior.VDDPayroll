@@ -35,6 +35,8 @@
             mnuPayroll = new ToolStripMenuItem();
             mnuHR = new ToolStripMenuItem();
             mnuLogout = new ToolStripMenuItem();
+            toolStripMenuItem1 = new ToolStripMenuItem();
+            mnuEmployees = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -49,7 +51,7 @@
             // 
             // menuStrip1
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuAdmin, mnuPayroll, mnuHR, mnuLogout });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuAdmin, mnuEmployees, mnuPayroll, mnuHR, mnuLogout, toolStripMenuItem1 });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(800, 24);
@@ -88,6 +90,18 @@
             mnuLogout.Text = "Logout";
             mnuLogout.Click += mnuLogout_Click;
             // 
+            // toolStripMenuItem1
+            // 
+            toolStripMenuItem1.Name = "toolStripMenuItem1";
+            toolStripMenuItem1.Size = new Size(12, 20);
+            // 
+            // mnuEmployees
+            // 
+            mnuEmployees.Name = "mnuEmployees";
+            mnuEmployees.Size = new Size(76, 20);
+            mnuEmployees.Text = "Employees";
+            mnuEmployees.Click += mnuEmployees_Click;
+            // 
             // FrmMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -116,5 +130,7 @@
         private ToolStripMenuItem mnuPayroll;
         private ToolStripMenuItem mnuHR;
         private ToolStripMenuItem mnuLogout;
+        private ToolStripMenuItem toolStripMenuItem1;
+        private ToolStripMenuItem mnuEmployees;
     }
 }
