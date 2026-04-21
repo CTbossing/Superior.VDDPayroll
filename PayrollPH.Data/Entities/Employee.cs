@@ -7,7 +7,13 @@ namespace PayrollPH.Data.Entities
     {
         public int EmployeeId { get; set; }
         public string EmployeeNumber { get; set; }
-        public string FullName { get; set; }
+
+        // ✅ Computed — not stored in DB, always stays in sync with name parts
+        public string FullName =>
+            string.IsNullOrWhiteSpace(MiddleName)
+                ? $"{FirstName} {Surname}"
+                : $"{FirstName} {MiddleName} {Surname}";
+
         public string FirstName { get; set; }
         public string MiddleName { get; set; }
         public string Surname { get; set; }
@@ -31,6 +37,5 @@ namespace PayrollPH.Data.Entities
         public DateTime? UpdatedAt { get; set; }
 
         public User User { get; set; }
-
     }
 }

@@ -18,6 +18,7 @@ namespace PayrollPH.Winforms
             InitializeComponent();
             this.Load += FrmMain_Load;
         }
+
         private void FrmMain_Load(object sender, EventArgs e)
         {
             if (UserSession.RoleName != "SuperAdmin")
@@ -36,19 +37,22 @@ namespace PayrollPH.Winforms
 
         private void mnuLogout_Click(object sender, EventArgs e)
         {
+            var confirm = MessageBox.Show("Are you sure you want to logout?", "Logout",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (confirm != DialogResult.Yes) return;
+
             using var db = DbContextFactory.Create();
             var auditService = new AuditService(db);
             auditService.Log(
                 "LOGOUT_SUCCESS",
-                "User login",
+                "User logout",
                 UserSession.EmployeeId,
                 UserSession.UserId,
                 "User Logged out"
             );
 
             UserSession.Clear();
-            this.Hide();
-            new FrmLogin().Show();
+            this.Close(); // FrmLogin's FormClosed handler will reshow itself
         }
     }
 }

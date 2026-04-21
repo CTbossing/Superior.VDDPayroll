@@ -65,7 +65,7 @@ namespace PayrollPH.Services.Payroll
             _db.SaveChanges();
 
             _audit.LogPayroll(
-                "PAYROLL_LOCKED",
+                "PAYROLL_UNLOCKED",
                 "Payroll",
                 employeeId,
                 userId,

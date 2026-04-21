@@ -8,11 +8,12 @@
         public int UserId { get; private set; }
         public string Username { get; private set; }
         public string RoleName { get; private set; }
+        public int RoleId { get; private set; }
         public int? EmployeeID { get; private set; }
 
         private AuthResult() { }
 
-        public static AuthResult Success(int userId, string userName, string roleName, int? employeeId)
+        public static AuthResult Success(int userId, string userName, string roleName, int roleId, int? employeeId)
         {
             return new AuthResult
             {
@@ -20,10 +21,10 @@
                 UserId = userId,
                 Username = userName,
                 RoleName = roleName,
+                RoleId = roleId,
                 EmployeeID = employeeId
             };
         }
-            
 
         public static AuthResult Fail(string message)
         {
@@ -33,6 +34,5 @@
                 Message = message
             };
         }
-            
     }
 }

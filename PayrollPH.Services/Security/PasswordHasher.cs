@@ -1,6 +1,4 @@
-﻿using System.Drawing.Text;
-using System.Security.Cryptography;
-using Microsoft.AspNetCore.Cryptography.KeyDerivation;
+﻿using System.Security.Cryptography;
 
 namespace PayrollPH.Services.Security
 {
@@ -16,53 +14,50 @@ namespace PayrollPH.Services.Security
         {
             if (string.IsNullOrWhiteSpace(password))
                 throw new ArgumentException("Password cannot be empty");
+
             using var rng = RandomNumberGenerator.Create();
             var salt = new byte[SaltSize];
             rng.GetBytes(salt);
 
-            using var pbdkdf2 = new Rfc2898DeriveBytes(
+            using var pbkdf2 = new Rfc2898DeriveBytes(
                 password,
                 salt,
                 Iterations,
                 Algorithm
-                );
+            );
 
-            var key = pbdkdf2.GetBytes( KeySize );
+            var key = pbkdf2.GetBytes(KeySize);
 
             return $"{Iterations}.{Convert.ToBase64String(salt)}.{Convert.ToBase64String(key)}";
-
         }
 
         public static bool Verify(string password, string storedHash)
         {
-            if (string.IsNullOrWhiteSpace(storedHash)) 
+            if (string.IsNullOrWhiteSpace(storedHash))
                 return false;
 
-            var parts = storedHash.Split('.',3);
+            var parts = storedHash.Split('.', 3);
             if (parts.Length != 3) return false;
 
-            int iterations = int.Parse(parts[0]);
-            byte[] salt = Convert.FromBase64String(parts[1]);
-            byte[] key = Convert.FromBase64String(parts[2]);
+            // ✅ Fix — use the parsed iterations from the stored hash,
+            //          not the hardcoded constant, so old hashes still verify
+            //          correctly even if Iterations is changed in the future.
+            if (!int.TryParse(parts[0], out int iterations))
+                return false;
 
-            using var pbdkdf2 = new Rfc2898DeriveBytes(
+            byte[] salt = Convert.FromBase64String(parts[1]);
+            byte[] expectedKey = Convert.FromBase64String(parts[2]);
+
+            using var pbkdf2 = new Rfc2898DeriveBytes(
                 password,
                 salt,
-                Iterations,
+                iterations,       // ✅ using parsed value, not the constant
                 Algorithm
-                );
-            var keyToCheck = pbdkdf2.GetBytes(KeySize);
-            //MessageBox.Show(PasswordHasher.Hash("Montech22"));
+            );
 
-            //byte[] actualKey = KeyDerivation.Pbkdf2(
-            //    password,
-            //    salt,
-            //    KeyDerivationPrf.HMACSHA256,
-            //    iterations,
-            //    KeySize
-            //);
+            var actualKey = pbkdf2.GetBytes(KeySize);
 
-            return CryptographicOperations.FixedTimeEquals(key, keyToCheck);
+            return CryptographicOperations.FixedTimeEquals(expectedKey, actualKey);
         }
     }
 }

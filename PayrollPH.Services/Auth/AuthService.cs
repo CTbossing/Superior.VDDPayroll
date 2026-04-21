@@ -28,11 +28,12 @@ namespace PayrollPH.Services.Auth
             if (!PasswordHasher.Verify(password, user.PasswordHash))
                 return AuthResult.Fail("Invalid username or password.");
 
-            string roleName = _db.Roles
+            var role = _db.Roles
                 .AsNoTracking()
                 .Where(r => r.RoleId == user.RoleId)
-                .Select(r => r.RoleName)
+                .Select(r => new { r.RoleId, r.RoleName })
                 .First();
+
             var auditService = new AuditService(_db);
             auditService.Log(
                 "LOGIN_SUCCESS",
@@ -40,9 +41,9 @@ namespace PayrollPH.Services.Auth
                 user.EmployeeId,
                 user.UserId,
                 "User Logged in successfully"
-                );
-            
-            return AuthResult.Success(user.UserId, user.UserName, roleName, user.EmployeeId);
+            );
+
+            return AuthResult.Success(user.UserId, user.UserName, role.RoleName, role.RoleId, user.EmployeeId);
         }
     }
 }

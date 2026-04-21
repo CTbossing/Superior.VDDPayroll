@@ -1,14 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
-using PayrollPH.Services.Audit;
-using PayrollPH.Services.Auth;
-using PayrollPH.Services.Security;
+﻿using PayrollPH.Services.Auth;
 using PayrollPH.WinForms;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace PayrollPH.Winforms
@@ -22,64 +14,62 @@ namespace PayrollPH.Winforms
 
         private void FrmLogin_Load(object sender, EventArgs e)
         {
-
+            // Clear any previous session on load
+            UserSession.Clear();
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-
             if (string.IsNullOrWhiteSpace(txtUserName.Text) ||
-            string.IsNullOrWhiteSpace(txtPassword.Text))
+                string.IsNullOrWhiteSpace(txtPassword.Text))
             {
-                MessageBox.Show("Please enter username and password.");
+                MessageBox.Show("Please enter username and password.", "Validation",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            using var db = DbContextFactory.Create();
+            btnLogin.Enabled = false;
 
-            var user = db.Users
-            .Include(u => u.Role)
-            .SingleOrDefault(u => u.UserName == txtUserName.Text);
-
-            if (user == null)
+            try
             {
-                MessageBox.Show("Invalid username or password.");
-                return;
-            }
+                using var db = DbContextFactory.Create();
+                var authService = new AuthService(db);
+                var result = authService.Login(txtUserName.Text.Trim(), txtPassword.Text);
 
-            if (!user.IsActive)
+                if (!result.IsSuccess)
+                {
+                    MessageBox.Show(result.Message, "Login Failed",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtPassword.Clear();
+                    txtPassword.Focus();
+                    return;
+                }
+
+                // Populate session
+                UserSession.Start(result.UserId, result.Username, result.RoleName,
+                    result.EmployeeID, result.RoleId);
+
+                // Open main form; when it closes, reshow the login form
+                var mainForm = new FrmMain();
+                mainForm.FormClosed += (s, args) =>
+                {
+                    txtUserName.Clear();
+                    txtPassword.Clear();
+                    this.Show();
+                };
+
+                this.Hide();
+                mainForm.Show();
+            }
+            catch (Exception ex)
             {
-                MessageBox.Show("Account is inactive.");
-                return;
+                MessageBox.Show($"An error occurred: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-            //  PASSWORD CHECK
-            if (!PasswordHasher.Verify(txtPassword.Text, user.PasswordHash))
+            finally
             {
-                //MessageBox.Show(PasswordHasher.Hash("Montech22"));
-
-                MessageBox.Show("Invalid username or password.");
-                return;
+                btnLogin.Enabled = true;
             }
-            UserSession.Start(user.UserId, user.UserName, user.Role.RoleName, user.EmployeeId, user.RoleId);
-
-            //  AUDIT LOGIN
-            var audit = new AuditService(db);
-            audit.Log(
-
-                "LOGIN_SUCCESS",
-                "User login",
-                user.EmployeeId,
-                user.UserId,
-                "User Logged in"
-            
-            );
-
-            // OPEN MAIN FORM
-            this.Hide();
-            new FrmMain().Show();
-
         }
-
     }
 }

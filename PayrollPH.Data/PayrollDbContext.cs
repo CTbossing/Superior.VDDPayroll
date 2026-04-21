@@ -18,28 +18,40 @@ namespace PayrollPH.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            //table mapping
+            // Table mapping
             modelBuilder.Entity<User>().ToTable("tbl_Users");
             modelBuilder.Entity<Employee>().ToTable("tbl_Employees");
             modelBuilder.Entity<Role>().ToTable("tbl_Roles");
             modelBuilder.Entity<AuditLog>().ToTable("tbl_AuditLogs");
+            modelBuilder.Entity<PayrollResult>().ToTable("tbl_PayrollResults");
 
+            // ✅ FullName is computed — do not map it to a DB column
+            modelBuilder.Entity<Employee>()
+                .Ignore(e => e.FullName);
+
+            // User → Employee (one-to-one)
             modelBuilder.Entity<User>()
                 .HasOne(u => u.Employee)
                 .WithOne(e => e.User)
                 .HasForeignKey<User>(u => u.EmployeeId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            // AuditLog default timestamp
             modelBuilder.Entity<AuditLog>()
                 .Property(a => a.CreatedAt)
                 .HasDefaultValueSql("SYSDATETIME()");
 
-            modelBuilder.Entity<PayrollResult>()
-                .ToTable("tbl_PayrollResults");
-
+            // PayrollResult default timestamp
             modelBuilder.Entity<PayrollResult>()
                 .Property(a => a.CreatedAt)
                 .HasDefaultValueSql("SYSDATETIME()");
+
+            // ✅ PayrollResult → Employee FK
+            modelBuilder.Entity<PayrollResult>()
+                .HasOne(p => p.Employee)
+                .WithMany()
+                .HasForeignKey(p => p.EmployeeId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             base.OnModelCreating(modelBuilder);
         }

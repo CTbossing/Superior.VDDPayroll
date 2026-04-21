@@ -21,7 +21,6 @@ namespace PayrollPH.Winforms
             InitializeComponent();
             _db = db;
             _employeeService = new EmployeeService(db);
-
             this.Load += FrmEmployeeList_Load;
         }
 
@@ -29,6 +28,7 @@ namespace PayrollPH.Winforms
         {
             LoadEmployees();
         }
+
         private void LoadEmployees()
         {
             var employees = _db.Employees
@@ -36,7 +36,9 @@ namespace PayrollPH.Winforms
                 {
                     e.EmployeeId,
                     e.EmployeeNumber,
-                    FullName = string.IsNullOrWhiteSpace(e.MiddleName) ? $"{e.FirstName} {e.Surname}" : $"{e.FirstName} {e.MiddleName} {e.Surname}",
+                    FullName = string.IsNullOrWhiteSpace(e.MiddleName)
+                        ? $"{e.FirstName} {e.Surname}"
+                        : $"{e.FirstName} {e.MiddleName} {e.Surname}",
                     e.Department,
                     e.Position,
                     e.EmploymentStatus,
@@ -47,6 +49,7 @@ namespace PayrollPH.Winforms
                 })
                 .OrderBy(e => e.EmployeeNumber)
                 .ToList();
+
             dgvEmployees.DataSource = employees;
 
             if (!dgvEmployees.Columns.Contains("colActions"))
@@ -66,15 +69,15 @@ namespace PayrollPH.Winforms
         {
             if (e.RowIndex < 0)
                 return;
+
             if (dgvEmployees.Columns[e.ColumnIndex].Name == "colActions")
             {
                 int employeeId = (int)dgvEmployees.Rows[e.RowIndex].Cells["EmployeeId"].Value;
                 using var db = DbContextFactory.Create();
                 var frm = new FrmEmployeeView(db, employeeId);
-                frm.ShowDialog();
+                frm.ShowDialog(this);
+                LoadEmployees(); // refresh list in case data changed
             }
-
         }
-
     }
 }
