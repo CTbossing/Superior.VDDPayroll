@@ -40,11 +40,11 @@ namespace PayrollPH.Services.Payroll
             payroll.Status= PayrollStatus.Locked;
             _db.SaveChanges();
 
-            _audit.Log(
-                userId,
-                employeeId,
+            _audit.LogPayroll(
                 "PAYROLL_LOCKED",
                 "Payroll",
+                employeeId,
+                userId,
                 payrollResultId,
                 "Payroll locked"
             );
@@ -64,13 +64,13 @@ namespace PayrollPH.Services.Payroll
             payroll.Status = PayrollStatus.Computed;
             _db.SaveChanges();
 
-            _audit.Log(
-                userId,
-                employeeId,
-                "PAYROLL_UNLOCKED",
+            _audit.LogPayroll(
+                "PAYROLL_LOCKED",
                 "Payroll",
+                employeeId,
+                userId,
                 payrollResultId,
-                remark
+                "Payroll unlocked"
                 );
         }
 

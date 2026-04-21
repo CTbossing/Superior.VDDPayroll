@@ -35,10 +35,9 @@ namespace PayrollPH.Services.Auth
                 .First();
             var auditService = new AuditService(_db);
             auditService.Log(
-                user.UserId,
-                user.EmployeeId,
                 "LOGIN_SUCCESS",
-                "User",
+                "User login",
+                user.EmployeeId,
                 user.UserId,
                 "User Logged in successfully"
                 );

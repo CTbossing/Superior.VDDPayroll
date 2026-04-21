@@ -1,6 +1,7 @@
-﻿using PayrollPH.Data;
-using PayrollPH.Services.Audit;
+﻿using Microsoft.VisualBasic.ApplicationServices;
+using PayrollPH.Data;
 using PayrollPH.Data.Entities;
+using PayrollPH.Services.Audit;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -29,11 +30,10 @@ namespace PayrollPH.Services.Employees
             _db.SaveChanges();
 
             _audit.Log(
-                performedByUserId,
-                performedByEmplyeeID,
                 "EMPLOYEE_CREATED",
                 "Employee",
-                employee.EmployeeId,
+                performedByEmplyeeID,
+                performedByUserId,
                 "Employee record created"
             );
             return employee.EmployeeId;
@@ -48,6 +48,7 @@ namespace PayrollPH.Services.Employees
             if (!existing.IsActive)
                 throw new InvalidOperationException("Inactive employee cannot be updated");
 
+            var oldValues = existing.ToString();
             existing.FirstName = employee.FirstName;
             existing.MiddleName = employee.MiddleName;
             existing.Surname = employee.Surname;
@@ -66,13 +67,14 @@ namespace PayrollPH.Services.Employees
 
             _db.SaveChanges();
 
-            _audit.Log(
-                performedByUserId,
-                performedbyEmployeeId,
+            _audit.LogCRUD(
                 "EMPLOYEE_UPDATE",
                 "Employee",
-                existing.EmployeeId,
-                $"Employee {existing.EmployeeNumber} update"
+                performedbyEmployeeId,
+                performedByUserId,
+                $"Employee {existing.EmployeeNumber} update",
+                oldValues,
+                existing.ToString()
             );
         }
 
@@ -84,19 +86,21 @@ namespace PayrollPH.Services.Employees
 
             if (!existing.IsActive)
                 throw new InvalidOperationException("Employee already inactive");
+            var oldValues = existing.ToString();
 
-            employee.IsActive = false;
-            employee.UpdatedAt = DateTime.Now;
+            existing.IsActive = false;
+            existing.UpdatedAt = DateTime.Now;
 
             _db.SaveChanges();
 
-            _audit.Log(
-                performedByUserId,
-                performedbyEmployeeId,
+            _audit.LogCRUD(
                 "EMPLOYEE_DEACTIVATED",
                 "Employee",
-                existing.EmployeeId,
-                $"Employee {existing.EmployeeNumber} deactivated"
+                performedbyEmployeeId,
+                performedByUserId,
+                $"Employee {existing.EmployeeNumber} deactivated",
+                oldValues,
+                existing.ToString()
             );
         }
 

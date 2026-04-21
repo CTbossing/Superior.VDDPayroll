@@ -31,7 +31,7 @@
             lblMessage = new Label();
             txtUserName = new TextBox();
             txtPassword = new TextBox();
-            button1 = new Button();
+            btnLogin = new Button();
             SuspendLayout();
             // 
             // lblMessage
@@ -60,21 +60,22 @@
             txtPassword.Size = new Size(241, 23);
             txtPassword.TabIndex = 2;
             // 
-            // button1
+            // btnLogin
             // 
-            button1.Location = new Point(229, 162);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 23);
-            button1.TabIndex = 3;
-            button1.Text = "Login";
-            button1.UseVisualStyleBackColor = true;
+            btnLogin.Location = new Point(229, 162);
+            btnLogin.Name = "btnLogin";
+            btnLogin.Size = new Size(75, 23);
+            btnLogin.TabIndex = 3;
+            btnLogin.Text = "Login";
+            btnLogin.UseVisualStyleBackColor = true;
+            btnLogin.Click += btnLogin_Click;
             // 
             // FrmLogin
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(359, 217);
-            Controls.Add(button1);
+            Controls.Add(btnLogin);
             Controls.Add(txtPassword);
             Controls.Add(txtUserName);
             Controls.Add(lblMessage);
@@ -91,6 +92,6 @@
         private Label lblMessage;
         private TextBox txtUserName;
         private TextBox txtPassword;
-        private Button button1;
+        private Button btnLogin;
     }
 }

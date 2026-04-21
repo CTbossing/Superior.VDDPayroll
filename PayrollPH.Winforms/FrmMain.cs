@@ -16,26 +16,8 @@ namespace PayrollPH.Winforms
         public FrmMain()
         {
             InitializeComponent();
+            this.Load += FrmMain_Load;
         }
-
-        private void mnuLogout_Click(object sender, EventArgs e)
-        {
-            using var db = DbContextFactory.Create();
-            var auditService = new AuditService(db);
-            auditService.Log(
-                UserSession.UserId,
-                UserSession.EmployeeId,
-                "LOGOUT",
-                "User",
-                UserSession.UserId,
-                "User Logged out"
-            );
-
-            UserSession.Clear();
-            this.Hide();
-            new FrmLogin().Show();
-        }
-
         private void FrmMain_Load(object sender, EventArgs e)
         {
             if (UserSession.RoleName != "SuperAdmin")
@@ -47,7 +29,26 @@ namespace PayrollPH.Winforms
 
         private void mnuEmployees_Click(object sender, EventArgs e)
         {
+            using var db = DbContextFactory.Create();
+            var frm = new FrmEmployeeList(db);
+            frm.ShowDialog(this);
+        }
 
+        private void mnuLogout_Click(object sender, EventArgs e)
+        {
+            using var db = DbContextFactory.Create();
+            var auditService = new AuditService(db);
+            auditService.Log(
+                "LOGOUT_SUCCESS",
+                "User login",
+                UserSession.EmployeeId,
+                UserSession.UserId,
+                "User Logged out"
+            );
+
+            UserSession.Clear();
+            this.Hide();
+            new FrmLogin().Show();
         }
     }
 }
