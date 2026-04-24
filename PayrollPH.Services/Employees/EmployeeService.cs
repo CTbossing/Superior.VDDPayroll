@@ -39,7 +39,7 @@ namespace PayrollPH.Services.Employees
             return employee.EmployeeId;
         }
 
-        public void UpdateEmployee(Employee employee, int performedByUserId, int? performedbyEmployeeId)
+        public void UpdateEmployee(Employee employee, int performedByUserId, int? performedbyEmployeeId, string remarks)
         {
             var existing = _db.Employees.Find(employee.EmployeeId);
             if (existing == null)
@@ -72,13 +72,13 @@ namespace PayrollPH.Services.Employees
                 "Employee",
                 performedbyEmployeeId,
                 performedByUserId,
-                $"Employee {existing.EmployeeNumber} update",
+                $"Employee {existing.EmployeeNumber} update Remarks: {remarks} ",
                 oldValues,
                 existing.ToString()
             );
         }
 
-        public void DeactiveteEmployee(Employee employee, int performedByUserId, int? performedbyEmployeeId)
+        public void DeactiveteEmployee(Employee employee, int performedByUserId, int? performedbyEmployeeId, string remarks)
         {
             var existing = _db.Employees.Find(employee.EmployeeId);
             if (existing == null)
@@ -98,7 +98,7 @@ namespace PayrollPH.Services.Employees
                 "Employee",
                 performedbyEmployeeId,
                 performedByUserId,
-                $"Employee {existing.EmployeeNumber} deactivated",
+                $"Employee {existing.EmployeeNumber} deactivated Remarks: {remarks} ",
                 oldValues,
                 existing.ToString()
             );

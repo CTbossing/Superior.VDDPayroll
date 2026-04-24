@@ -21,7 +21,8 @@ var options = new DbContextOptionsBuilder<PayrollDbContext>()
     .Options;
 
 DbContextFactory.Initialize(options);
-
+//var temp = PasswordHasher.Hash("Montech22");
+//MessageBox.Show(PasswordHasher.Hash("Montech22"));
 
 
 // Continue to main form

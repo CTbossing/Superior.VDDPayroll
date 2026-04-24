@@ -1,4 +1,5 @@
-﻿using PayrollPH.Data;
+﻿using PayrollPH.Common;
+using PayrollPH.Data;
 using PayrollPH.Services.Audit;
 using PayrollPH.WinForms;
 using System;
@@ -19,18 +20,112 @@ namespace PayrollPH.Winforms
 
         private void FrmMain_Load(object sender, EventArgs e)
         {
-            if (UserSession.RoleName != "SuperAdmin")
-                mnuAdmin.Visible = false;
+            _db = DbContextFactory.Create();
+
+            ApplyRoleVisibility();
 
             this.Text = $"PayrollPH - {UserSession.UserName} ({UserSession.RoleName})";
 
-            _db = DbContextFactory.Create();
             LoadEmployees();
         }
 
+        // ── Role-based UI setup ────────────────────────────────────────────
+        private void ApplyRoleVisibility()
+        {
+            string role = UserSession.RoleName;
+
+            // Menu visibility
+            mnuAdmin.Visible = Roles.CanAccessAdminMenu(role);
+            mnuHR.Visible = Roles.CanManageEmployees(role);
+            mnuPayroll.Visible = Roles.CanProcessPayroll(role);
+        }
+
+        // ── Column helper ──────────────────────────────────────────────────
+        private void AddButtonColumns()
+        {
+            string role = UserSession.RoleName;
+
+            // Edit button — SuperAdmin, HR
+            if (!dgvEmployees.Columns.Contains("colEdit"))
+            {
+                var col = new DataGridViewButtonColumn
+                {
+                    Name = "colEdit",
+                    HeaderText = "Edit",
+                    Text = "Edit",
+                    UseColumnTextForButtonValue = true,
+                    Width = 70,
+                    AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
+                    Visible = Roles.CanManageEmployees(role)
+                };
+                dgvEmployees.Columns.Add(col);
+            }
+            else
+            {
+                dgvEmployees.Columns["colEdit"].Visible = Roles.CanManageEmployees(role);
+            }
+
+            // View button — SuperAdmin, Admin, HR, Payroll
+            if (!dgvEmployees.Columns.Contains("colActions"))
+            {
+                var col = new DataGridViewButtonColumn
+                {
+                    Name = "colActions",
+                    HeaderText = "View",
+                    Text = "View",
+                    UseColumnTextForButtonValue = true,
+                    Width = 70,
+                    AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
+                    Visible = Roles.CanViewEmployee(role)
+                };
+                dgvEmployees.Columns.Add(col);
+            }
+            else
+            {
+                dgvEmployees.Columns["colActions"].Visible = Roles.CanViewEmployee(role);
+            }
+
+            // Payroll button — SuperAdmin, Payroll
+            if (!dgvEmployees.Columns.Contains("colPayroll"))
+            {
+                var col = new DataGridViewButtonColumn
+                {
+                    Name = "colPayroll",
+                    HeaderText = "Payroll",
+                    Text = "Payroll",
+                    UseColumnTextForButtonValue = true,
+                    Width = 80,
+                    AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
+                    Visible = Roles.CanProcessPayroll(role)
+                };
+                dgvEmployees.Columns.Add(col);
+            }
+            else
+            {
+                dgvEmployees.Columns["colPayroll"].Visible = Roles.CanProcessPayroll(role);
+            }
+        }
+
+        // ── Load / Filter ──────────────────────────────────────────────────
         private void LoadEmployees()
         {
             var employees = _db.Employees
+                .Select(e => new
+                {
+                    e.EmployeeId,
+                    e.EmployeeNumber,
+                    e.FirstName,
+                    e.MiddleName,
+                    e.Surname,
+                    e.Department,
+                    e.Position,
+                    e.EmployeeType,
+                    e.MonthlyBasicSalary,
+                    e.IsActive,
+                    e.UpdatedAt,
+                    e.CreatedAt
+                })
+                .AsEnumerable()
                 .Select(e => new
                 {
                     e.EmployeeId,
@@ -50,45 +145,33 @@ namespace PayrollPH.Winforms
 
             dgvEmployees.DataSource = employees;
 
-            // Hide the internal ID column from the user
             if (dgvEmployees.Columns.Contains("EmployeeId"))
                 dgvEmployees.Columns["EmployeeId"].Visible = false;
 
-            // Add View button column only once
-            if (!dgvEmployees.Columns.Contains("colActions"))
-            {
-                var btn = new DataGridViewButtonColumn
-                {
-                    Name = "colActions",
-                    HeaderText = "Actions",
-                    Text = "View",
-                    UseColumnTextForButtonValue = true,
-                    Width = 70
-                };
-                dgvEmployees.Columns.Add(btn);
-            }
-        }
-
-        private void dgvEmployees_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0) return;
-
-            if (dgvEmployees.Columns[e.ColumnIndex].Name == "colActions")
-            {
-                int employeeId = (int)dgvEmployees.Rows[e.RowIndex].Cells["EmployeeId"].Value;
-                using var db = DbContextFactory.Create();
-                var frm = new FrmEmployeeView(db, employeeId);
-                frm.ShowDialog(this);
-                LoadEmployees(); // refresh after viewing/editing
-            }
+            AddButtonColumns();
         }
 
         private void FilterGrid(string keyword)
         {
             if (dgvEmployees.DataSource == null) return;
 
-            // Reload fresh data then filter in-memory
             var employees = _db.Employees
+                .Select(e => new
+                {
+                    e.EmployeeId,
+                    e.EmployeeNumber,
+                    e.FirstName,
+                    e.MiddleName,
+                    e.Surname,
+                    e.Department,
+                    e.Position,
+                    e.EmployeeType,
+                    e.MonthlyBasicSalary,
+                    e.IsActive,
+                    e.UpdatedAt,
+                    e.CreatedAt
+                })
+                .AsEnumerable()
                 .Select(e => new
                 {
                     e.EmployeeId,
@@ -123,24 +206,80 @@ namespace PayrollPH.Winforms
             if (dgvEmployees.Columns.Contains("EmployeeId"))
                 dgvEmployees.Columns["EmployeeId"].Visible = false;
 
-            if (!dgvEmployees.Columns.Contains("colActions"))
+            AddButtonColumns();
+        }
+
+        // ── Grid click handler ─────────────────────────────────────────────
+        private void dgvEmployees_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            string colName = dgvEmployees.Columns[e.ColumnIndex].Name;
+            int employeeId = (int)dgvEmployees.Rows[e.RowIndex].Cells["EmployeeId"].Value;
+
+            if (colName == "colEdit")
             {
-                var btn = new DataGridViewButtonColumn
+                if (!Roles.CanManageEmployees(UserSession.RoleName))
                 {
-                    Name = "colActions",
-                    HeaderText = "Actions",
-                    Text = "View",
-                    UseColumnTextForButtonValue = true,
-                    Width = 70
-                };
-                dgvEmployees.Columns.Add(btn);
+                    MessageBox.Show("You do not have permission to edit employee details.",
+                        "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                using var db = DbContextFactory.Create();
+                var frm = new FrmEditEmployee(db, employeeId);
+                frm.ShowDialog(this);
+                LoadEmployees();
+            }
+            else if (colName == "colActions")
+            {
+                if (!Roles.CanViewEmployee(UserSession.RoleName))
+                {
+                    MessageBox.Show("You do not have permission to view employee details.",
+                        "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                using var db = DbContextFactory.Create();
+                var frm = new FrmEmployeeView(db, employeeId);
+                frm.ShowDialog(this);
+                LoadEmployees();
+            }
+            else if (colName == "colPayroll")
+            {
+                if (!Roles.CanProcessPayroll(UserSession.RoleName))
+                {
+                    MessageBox.Show("You do not have permission to access payroll computation.",
+                        "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                using var db = DbContextFactory.Create();
+                var frm = new FrmPayrollComputation(db, employeeId);
+                frm.ShowDialog(this);
             }
         }
 
-        private void mnuEmployees_Click(object sender, EventArgs e)
+        // ── Button / Menu handlers ─────────────────────────────────────────
+        private void txtSearch_TextChanged(object sender, EventArgs e) => FilterGrid(txtSearch.Text);
+        private void btnSearch_Click(object sender, EventArgs e) => FilterGrid(txtSearch.Text);
+        private void btnRefresh_Click(object sender, EventArgs e) => LoadEmployees();
+        private void mnuCreateAccount_Click(object sender, EventArgs e)
         {
+            if (!Roles.CanManageEmployees(UserSession.RoleName))
+            {
+                MessageBox.Show("You do not have permission to create employee accounts.",
+                    "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using var db = DbContextFactory.Create();
+            var frm = new FrmCreateEmployee(db);
+            frm.ShowDialog(this);
             LoadEmployees();
         }
+
+        private void mnuEmployees_Click(object sender, EventArgs e) => LoadEmployees();
 
         private void mnuLogout_Click(object sender, EventArgs e)
         {
