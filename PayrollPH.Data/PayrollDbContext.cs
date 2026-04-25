@@ -10,6 +10,8 @@ namespace PayrollPH.Data
         public DbSet<Role> Roles { get; set; }
         public DbSet<AuditLog> AuditLogs { get; set; }
         public DbSet<PayrollResult> PayrollResults { get; set; }
+        public DbSet<SSSBracket> SSSBrackets { get; set; }
+        public DbSet<ContributionSetting> ContributionSettings { get; set; }
 
         public PayrollDbContext(DbContextOptions<PayrollDbContext> options)
             : base(options)
@@ -24,8 +26,10 @@ namespace PayrollPH.Data
             modelBuilder.Entity<Role>().ToTable("tbl_Roles");
             modelBuilder.Entity<AuditLog>().ToTable("tbl_AuditLogs");
             modelBuilder.Entity<PayrollResult>().ToTable("tbl_PayrollResults");
+            modelBuilder.Entity<SSSBracket>().ToTable("tbl_SSSBrackets");
+            modelBuilder.Entity<ContributionSetting>().ToTable("tbl_ContributionSettings");
 
-            //  FullName is computed — do not map it to a DB column
+            // ✅ FullName is computed — do not map it to a DB column
             modelBuilder.Entity<Employee>()
                 .Ignore(e => e.FullName);
 
@@ -46,7 +50,7 @@ namespace PayrollPH.Data
                 .Property(a => a.CreatedAt)
                 .HasDefaultValueSql("SYSDATETIME()");
 
-            //  PayrollResult → Employee FK
+            // ✅ PayrollResult → Employee FK
             modelBuilder.Entity<PayrollResult>()
                 .HasOne(p => p.Employee)
                 .WithMany()

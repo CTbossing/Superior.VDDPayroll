@@ -78,7 +78,7 @@ namespace PayrollPH.Services.Employees
             );
         }
 
-        public void DeactiveteEmployee(Employee employee, int performedByUserId, int? performedbyEmployeeId, string remarks)
+        public void DeactivateEmployee(Employee employee, int performedByUserId, int? performedbyEmployeeId, string remarks)
         {
             var existing = _db.Employees.Find(employee.EmployeeId);
             if (existing == null)

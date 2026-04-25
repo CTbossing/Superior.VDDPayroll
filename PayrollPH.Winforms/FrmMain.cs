@@ -45,6 +45,26 @@ namespace PayrollPH.Winforms
         {
             string role = UserSession.RoleName;
 
+            // Deactivate button — SuperAdmin, HR
+            if (!dgvEmployees.Columns.Contains("colDeactivate"))
+            {
+                var col = new DataGridViewButtonColumn
+                {
+                    Name = "colDeactivate",
+                    HeaderText = "Deactivate",
+                    Text = "Deactivate",
+                    UseColumnTextForButtonValue = true,
+                    Width = 90,
+                    AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
+                    Visible = Roles.CanManageEmployees(role)
+                };
+                dgvEmployees.Columns.Add(col);
+            }
+            else
+            {
+                dgvEmployees.Columns["colDeactivate"].Visible = Roles.CanManageEmployees(role);
+            }
+
             // Edit button — SuperAdmin, HR
             if (!dgvEmployees.Columns.Contains("colEdit"))
             {
@@ -217,7 +237,50 @@ namespace PayrollPH.Winforms
             string colName = dgvEmployees.Columns[e.ColumnIndex].Name;
             int employeeId = (int)dgvEmployees.Rows[e.RowIndex].Cells["EmployeeId"].Value;
 
-            if (colName == "colEdit")
+            if (colName == "colDeactivate")
+            {
+                if (!Roles.CanManageEmployees(UserSession.RoleName))
+                {
+                    MessageBox.Show("You do not have permission to deactivate employees.",
+                        "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                using var db = DbContextFactory.Create();
+                var employee = db.Employees.Find(employeeId);
+
+                if (employee == null) return;
+
+                if (!employee.IsActive)
+                {
+                    MessageBox.Show($"{employee.FullName} is already inactive.",
+                        "Already Inactive", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                var confirm = MessageBox.Show(
+                    $"Are you sure you want to deactivate:\n\n{employee.FullName} ({employee.EmployeeNumber})?\n\nThis will mark the employee as inactive.",
+                    "Confirm Deactivation",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning);
+
+                if (confirm != DialogResult.Yes) return;
+
+                var svc = new PayrollPH.Services.Employees.EmployeeService(db);
+                svc.DeactivateEmployee(
+                    employee,
+                    UserSession.UserId,
+                    UserSession.EmployeeId,
+                    $"Deactivated by {UserSession.UserName}"
+                );
+
+                MessageBox.Show(
+                    $"{employee.FullName} has been deactivated successfully.",
+                    "Deactivated", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                LoadEmployees();
+            }
+            else if (colName == "colEdit")
             {
                 if (!Roles.CanManageEmployees(UserSession.RoleName))
                 {
@@ -264,6 +327,20 @@ namespace PayrollPH.Winforms
         private void txtSearch_TextChanged(object sender, EventArgs e) => FilterGrid(txtSearch.Text);
         private void btnSearch_Click(object sender, EventArgs e) => FilterGrid(txtSearch.Text);
         private void btnRefresh_Click(object sender, EventArgs e) => LoadEmployees();
+        private void mnuContributionRates_Click(object sender, EventArgs e)
+        {
+            if (!Roles.CanManageEmployees(UserSession.RoleName))
+            {
+                MessageBox.Show("You do not have permission to manage contribution rates.",
+                    "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using var db = DbContextFactory.Create();
+            var frm = new FrmContributionRates(db);
+            frm.ShowDialog(this);
+        }
+
         private void mnuCreateAccount_Click(object sender, EventArgs e)
         {
             if (!Roles.CanManageEmployees(UserSession.RoleName))

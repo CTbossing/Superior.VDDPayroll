@@ -23,6 +23,7 @@
             mnuPayroll = new ToolStripMenuItem();
             mnuHR = new ToolStripMenuItem();
             mnuCreateAccount = new ToolStripMenuItem();
+            mnuContributionRates = new ToolStripMenuItem();
             mnuLogout = new ToolStripMenuItem();
             pnlTop = new Panel();
             lblTitle = new Label();
@@ -94,7 +95,7 @@
             // 
             // mnuHR
             // 
-            mnuHR.DropDownItems.AddRange(new ToolStripItem[] { mnuCreateAccount });
+            mnuHR.DropDownItems.AddRange(new ToolStripItem[] { mnuCreateAccount, mnuContributionRates });
             mnuHR.Name = "mnuHR";
             mnuHR.Size = new Size(35, 20);
             mnuHR.Text = "HR";
@@ -102,9 +103,16 @@
             // mnuCreateAccount
             // 
             mnuCreateAccount.Name = "mnuCreateAccount";
-            mnuCreateAccount.Size = new Size(156, 22);
+            mnuCreateAccount.Size = new Size(185, 22);
             mnuCreateAccount.Text = "Create Account";
             mnuCreateAccount.Click += mnuCreateAccount_Click;
+            // 
+            // mnuContributionRates
+            // 
+            mnuContributionRates.Name = "mnuContributionRates";
+            mnuContributionRates.Size = new Size(185, 22);
+            mnuContributionRates.Text = "Contribution Rates";
+            mnuContributionRates.Click += mnuContributionRates_Click;
             // 
             // mnuLogout
             // 
@@ -214,6 +222,7 @@
         private System.Windows.Forms.ToolStripMenuItem mnuPayroll;
         private System.Windows.Forms.ToolStripMenuItem mnuHR;
         private System.Windows.Forms.ToolStripMenuItem mnuCreateAccount;
+        private System.Windows.Forms.ToolStripMenuItem mnuContributionRates;
         private System.Windows.Forms.ToolStripMenuItem mnuLogout;
         private System.Windows.Forms.Panel pnlTop;
         private System.Windows.Forms.Label lblTitle;
