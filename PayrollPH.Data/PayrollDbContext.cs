@@ -25,7 +25,7 @@ namespace PayrollPH.Data
             modelBuilder.Entity<AuditLog>().ToTable("tbl_AuditLogs");
             modelBuilder.Entity<PayrollResult>().ToTable("tbl_PayrollResults");
 
-            // ✅ FullName is computed — do not map it to a DB column
+            //  FullName is computed — do not map it to a DB column
             modelBuilder.Entity<Employee>()
                 .Ignore(e => e.FullName);
 
@@ -46,7 +46,7 @@ namespace PayrollPH.Data
                 .Property(a => a.CreatedAt)
                 .HasDefaultValueSql("SYSDATETIME()");
 
-            // ✅ PayrollResult → Employee FK
+            //  PayrollResult → Employee FK
             modelBuilder.Entity<PayrollResult>()
                 .HasOne(p => p.Employee)
                 .WithMany()

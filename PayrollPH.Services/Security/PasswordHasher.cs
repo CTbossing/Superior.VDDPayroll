@@ -39,7 +39,7 @@ namespace PayrollPH.Services.Security
             var parts = storedHash.Split('.', 3);
             if (parts.Length != 3) return false;
 
-            // ✅ Fix — use the parsed iterations from the stored hash,
+            //  Fix — use the parsed iterations from the stored hash,
             //          not the hardcoded constant, so old hashes still verify
             //          correctly even if Iterations is changed in the future.
             if (!int.TryParse(parts[0], out int iterations))
@@ -51,7 +51,7 @@ namespace PayrollPH.Services.Security
             using var pbkdf2 = new Rfc2898DeriveBytes(
                 password,
                 salt,
-                iterations,       // ✅ using parsed value, not the constant
+                iterations,       //  using parsed value, not the constant
                 Algorithm
             );
 

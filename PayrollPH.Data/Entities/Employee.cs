@@ -8,7 +8,7 @@ namespace PayrollPH.Data.Entities
         public int EmployeeId { get; set; }
         public string EmployeeNumber { get; set; }
 
-        // ✅ Computed — not stored in DB, always stays in sync with name parts
+        //  Computed — not stored in DB, always stays in sync with name parts
         public string FullName =>
             string.IsNullOrWhiteSpace(MiddleName)
                 ? $"{FirstName} {Surname}"
