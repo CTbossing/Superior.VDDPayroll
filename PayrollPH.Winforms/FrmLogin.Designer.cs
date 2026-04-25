@@ -39,9 +39,8 @@
             lblMessage.AutoSize = true;
             lblMessage.Location = new Point(63, 121);
             lblMessage.Name = "lblMessage";
-            lblMessage.Size = new Size(38, 15);
+            lblMessage.Size = new Size(0, 15);
             lblMessage.TabIndex = 0;
-            lblMessage.Text = "label1";
             // 
             // txtUserName
             // 
@@ -81,7 +80,7 @@
             Controls.Add(lblMessage);
             Name = "FrmLogin";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "FrmLogin";
+            Text = "Sign in";
             Load += FrmLogin_Load;
             ResumeLayout(false);
             PerformLayout();

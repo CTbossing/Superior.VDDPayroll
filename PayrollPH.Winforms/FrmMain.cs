@@ -21,11 +21,8 @@ namespace PayrollPH.Winforms
         private void FrmMain_Load(object sender, EventArgs e)
         {
             _db = DbContextFactory.Create();
-
             ApplyRoleVisibility();
-
             this.Text = $"PayrollPH - {UserSession.UserName} ({UserSession.RoleName})";
-
             LoadEmployees();
         }
 
@@ -34,10 +31,11 @@ namespace PayrollPH.Winforms
         {
             string role = UserSession.RoleName;
 
-            // Menu visibility
+            // Admin menu — SuperAdmin only
             mnuAdmin.Visible = Roles.CanAccessAdminMenu(role);
+
+            // HR menu — SuperAdmin and HR
             mnuHR.Visible = Roles.CanManageEmployees(role);
-            mnuPayroll.Visible = Roles.CanProcessPayroll(role);
         }
 
         // ── Column helper ──────────────────────────────────────────────────
@@ -45,30 +43,10 @@ namespace PayrollPH.Winforms
         {
             string role = UserSession.RoleName;
 
-            // Deactivate button — SuperAdmin, HR
-            if (!dgvEmployees.Columns.Contains("colDeactivate"))
-            {
-                var col = new DataGridViewButtonColumn
-                {
-                    Name = "colDeactivate",
-                    HeaderText = "Deactivate",
-                    Text = "Deactivate",
-                    UseColumnTextForButtonValue = true,
-                    Width = 90,
-                    AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
-                    Visible = Roles.CanManageEmployees(role)
-                };
-                dgvEmployees.Columns.Add(col);
-            }
-            else
-            {
-                dgvEmployees.Columns["colDeactivate"].Visible = Roles.CanManageEmployees(role);
-            }
-
             // Edit button — SuperAdmin, HR
             if (!dgvEmployees.Columns.Contains("colEdit"))
             {
-                var col = new DataGridViewButtonColumn
+                dgvEmployees.Columns.Add(new DataGridViewButtonColumn
                 {
                     Name = "colEdit",
                     HeaderText = "Edit",
@@ -77,18 +55,17 @@ namespace PayrollPH.Winforms
                     Width = 70,
                     AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
                     Visible = Roles.CanManageEmployees(role)
-                };
-                dgvEmployees.Columns.Add(col);
+                });
             }
             else
             {
                 dgvEmployees.Columns["colEdit"].Visible = Roles.CanManageEmployees(role);
             }
 
-            // View button — SuperAdmin, Admin, HR, Payroll
+            // View button — All roles
             if (!dgvEmployees.Columns.Contains("colActions"))
             {
-                var col = new DataGridViewButtonColumn
+                dgvEmployees.Columns.Add(new DataGridViewButtonColumn
                 {
                     Name = "colActions",
                     HeaderText = "View",
@@ -97,8 +74,7 @@ namespace PayrollPH.Winforms
                     Width = 70,
                     AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
                     Visible = Roles.CanViewEmployee(role)
-                };
-                dgvEmployees.Columns.Add(col);
+                });
             }
             else
             {
@@ -108,7 +84,7 @@ namespace PayrollPH.Winforms
             // Payroll button — SuperAdmin, Payroll
             if (!dgvEmployees.Columns.Contains("colPayroll"))
             {
-                var col = new DataGridViewButtonColumn
+                dgvEmployees.Columns.Add(new DataGridViewButtonColumn
                 {
                     Name = "colPayroll",
                     HeaderText = "Payroll",
@@ -117,8 +93,7 @@ namespace PayrollPH.Winforms
                     Width = 80,
                     AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
                     Visible = Roles.CanProcessPayroll(role)
-                };
-                dgvEmployees.Columns.Add(col);
+                });
             }
             else
             {
@@ -237,50 +212,7 @@ namespace PayrollPH.Winforms
             string colName = dgvEmployees.Columns[e.ColumnIndex].Name;
             int employeeId = (int)dgvEmployees.Rows[e.RowIndex].Cells["EmployeeId"].Value;
 
-            if (colName == "colDeactivate")
-            {
-                if (!Roles.CanManageEmployees(UserSession.RoleName))
-                {
-                    MessageBox.Show("You do not have permission to deactivate employees.",
-                        "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                using var db = DbContextFactory.Create();
-                var employee = db.Employees.Find(employeeId);
-
-                if (employee == null) return;
-
-                if (!employee.IsActive)
-                {
-                    MessageBox.Show($"{employee.FullName} is already inactive.",
-                        "Already Inactive", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    return;
-                }
-
-                var confirm = MessageBox.Show(
-                    $"Are you sure you want to deactivate:\n\n{employee.FullName} ({employee.EmployeeNumber})?\n\nThis will mark the employee as inactive.",
-                    "Confirm Deactivation",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Warning);
-
-                if (confirm != DialogResult.Yes) return;
-
-                var svc = new PayrollPH.Services.Employees.EmployeeService(db);
-                svc.DeactivateEmployee(
-                    employee,
-                    UserSession.UserId,
-                    UserSession.EmployeeId,
-                    $"Deactivated by {UserSession.UserName}"
-                );
-
-                MessageBox.Show(
-                    $"{employee.FullName} has been deactivated successfully.",
-                    "Deactivated", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                LoadEmployees();
-            }
-            else if (colName == "colEdit")
+            if (colName == "colEdit")
             {
                 if (!Roles.CanManageEmployees(UserSession.RoleName))
                 {
@@ -323,21 +255,23 @@ namespace PayrollPH.Winforms
             }
         }
 
-        // ── Button / Menu handlers ─────────────────────────────────────────
+        // ── Menu handlers ──────────────────────────────────────────────────
         private void txtSearch_TextChanged(object sender, EventArgs e) => FilterGrid(txtSearch.Text);
         private void btnSearch_Click(object sender, EventArgs e) => FilterGrid(txtSearch.Text);
         private void btnRefresh_Click(object sender, EventArgs e) => LoadEmployees();
-        private void mnuContributionRates_Click(object sender, EventArgs e)
+        private void mnuEmployees_Click(object sender, EventArgs e) => LoadEmployees();
+
+        private void mnuCreateUserAccount_Click(object sender, EventArgs e)
         {
-            if (!Roles.CanManageEmployees(UserSession.RoleName))
+            if (!Roles.CanAccessAdminMenu(UserSession.RoleName))
             {
-                MessageBox.Show("You do not have permission to manage contribution rates.",
+                MessageBox.Show("You do not have permission to create user accounts.",
                     "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             using var db = DbContextFactory.Create();
-            var frm = new FrmContributionRates(db);
+            var frm = new FrmCreateUserAccount(db);
             frm.ShowDialog(this);
         }
 
@@ -356,7 +290,19 @@ namespace PayrollPH.Winforms
             LoadEmployees();
         }
 
-        private void mnuEmployees_Click(object sender, EventArgs e) => LoadEmployees();
+        private void mnuContributionRates_Click(object sender, EventArgs e)
+        {
+            if (!Roles.CanManageEmployees(UserSession.RoleName))
+            {
+                MessageBox.Show("You do not have permission to manage contribution rates.",
+                    "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using var db = DbContextFactory.Create();
+            var frm = new FrmContributionRates(db);
+            frm.ShowDialog(this);
+        }
 
         private void mnuLogout_Click(object sender, EventArgs e)
         {
