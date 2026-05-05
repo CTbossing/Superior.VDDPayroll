@@ -123,7 +123,7 @@
             // 
             mnuCreateAccount.Name = "mnuCreateAccount";
             mnuCreateAccount.Size = new Size(185, 22);
-            mnuCreateAccount.Text = "Create Account";
+            mnuCreateAccount.Text = "Create Employee";
             mnuCreateAccount.Click += mnuCreateAccount_Click;
             // 
             // mnuContributionRates

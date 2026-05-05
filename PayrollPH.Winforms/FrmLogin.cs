@@ -14,7 +14,6 @@ namespace PayrollPH.Winforms
 
         private void FrmLogin_Load(object sender, EventArgs e)
         {
-            // Clear any previous session on load
             UserSession.Clear();
         }
 
@@ -45,21 +44,15 @@ namespace PayrollPH.Winforms
                     return;
                 }
 
-                // Populate session
                 UserSession.Start(result.UserId, result.Username, result.RoleName,
                     result.EmployeeID, result.RoleId);
 
-                // Open main form; when it closes, reshow the login form
                 var mainForm = new FrmMain();
-                mainForm.FormClosed += (s, args) =>
-                {
-                    txtUserName.Clear();
-                    txtPassword.Clear();
-                    this.Show();
-                };
-
                 this.Hide();
-                mainForm.Show();
+                mainForm.ShowDialog(this);
+                txtUserName.Clear();
+                txtPassword.Clear();
+                this.Show();
             }
             catch (Exception ex)
             {
@@ -71,5 +64,6 @@ namespace PayrollPH.Winforms
                 btnLogin.Enabled = true;
             }
         }
+
     }
 }
