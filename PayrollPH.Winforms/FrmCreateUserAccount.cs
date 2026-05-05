@@ -1,5 +1,4 @@
-﻿using Microsoft.Extensions.Configuration;
-using PayrollPH.Data;
+﻿using PayrollPH.Data;
 using PayrollPH.Data.Entities;
 using PayrollPH.Services.Audit;
 using PayrollPH.Services.Security;
@@ -13,22 +12,12 @@ namespace PayrollPH.Winforms
     public partial class FrmCreateUserAccount : Form
     {
         private readonly PayrollDbContext _db;
-        private readonly string _defaultPassword;
 
         public FrmCreateUserAccount() { InitializeComponent(); }
 
         public FrmCreateUserAccount(PayrollDbContext db) : this()
         {
             _db = db;
-
-            // Read default password directly from appsettings.json
-            var config = new ConfigurationBuilder()
-                .SetBasePath(AppContext.BaseDirectory)
-                .AddJsonFile("appsettings.json", optional: false)
-                .Build();
-
-            _defaultPassword = config["AppSettings:DefaultPassword"] ?? "Welcome@123";
-
             this.Load += FrmCreateUserAccount_Load;
         }
 
@@ -41,8 +30,8 @@ namespace PayrollPH.Winforms
                 .ToList();
 
             cboRole.DisplayMember = "RoleName";
-            cboRole.ValueMember   = "RoleId";
-            cboRole.DataSource    = roles;
+            cboRole.ValueMember = "RoleId";
+            cboRole.DataSource = roles;
 
             // Show default password info
             lblDefaultPassword.Text = $"Default password: {AppSettings.DefaultPassword}";
@@ -68,7 +57,7 @@ namespace PayrollPH.Winforms
 
             if (employee == null)
             {
-                lblEmployeeInfo.Text      = "No active employee found with that number.";
+                lblEmployeeInfo.Text = "No active employee found with that number.";
                 lblEmployeeInfo.ForeColor = System.Drawing.Color.Red;
                 txtUsername.Clear();
                 return;
@@ -78,13 +67,13 @@ namespace PayrollPH.Winforms
             bool hasAccount = _db.Users.Any(u => u.EmployeeId == employee.EmployeeId);
             if (hasAccount)
             {
-                lblEmployeeInfo.Text      = $"{employee.FullName} already has a user account.";
+                lblEmployeeInfo.Text = $"{employee.FullName} already has a user account.";
                 lblEmployeeInfo.ForeColor = System.Drawing.Color.OrangeRed;
                 txtUsername.Clear();
                 return;
             }
 
-            lblEmployeeInfo.Text      = $"{employee.FullName} — {employee.Department} | {employee.Position}";
+            lblEmployeeInfo.Text = $"{employee.FullName} — {employee.Department} | {employee.Position}";
             lblEmployeeInfo.ForeColor = System.Drawing.Color.FromArgb(0, 130, 0);
 
             // Auto-suggest username: firstname.surname (lowercase, no spaces)
@@ -107,12 +96,12 @@ namespace PayrollPH.Winforms
 
                 var user = new User
                 {
-                    UserName     = txtUsername.Text.Trim().ToLower(),
+                    UserName = txtUsername.Text.Trim().ToLower(),
                     PasswordHash = PasswordHasher.Hash(AppSettings.DefaultPassword),
-                    IsActive     = true,
-                    EmployeeId   = employee.EmployeeId,
-                    RoleId       = role.RoleId,
-                    CreatedAt    = DateTime.Now
+                    IsActive = true,
+                    EmployeeId = employee.EmployeeId,
+                    RoleId = role.RoleId,
+                    CreatedAt = DateTime.Now
                 };
 
                 _db.Users.Add(user);
@@ -141,7 +130,6 @@ namespace PayrollPH.Winforms
                     MessageBoxIcon.Information);
 
                 this.DialogResult = DialogResult.OK;
-                this.Close();
             }
             catch (Exception ex)
             {
@@ -153,7 +141,6 @@ namespace PayrollPH.Winforms
         private void btnCancel_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
-            this.Close();
         }
 
         private bool ValidateInputs()

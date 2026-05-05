@@ -128,7 +128,6 @@ namespace PayrollPH.Winforms
                     "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.DialogResult = DialogResult.OK;
-                this.Close();
             }
             catch (Exception ex)
             {
@@ -140,7 +139,6 @@ namespace PayrollPH.Winforms
         private void btnCancel_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
-            this.Close();
         }
 
         private bool ValidateInputs()

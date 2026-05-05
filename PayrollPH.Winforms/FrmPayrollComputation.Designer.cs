@@ -44,6 +44,7 @@ namespace PayrollPH.Winforms
             lblNetPay = new Label();
             btnCompute = new Button();
             btnSave = new Button();
+            btnExport = new Button();
             btnClose = new Button();
             btnResetContributions = new Button();
             pnlEmp = new Panel();
@@ -356,7 +357,7 @@ namespace PayrollPH.Winforms
             btnCompute.ForeColor = Color.White;
             btnCompute.Location = new Point(465, 565);
             btnCompute.Name = "btnCompute";
-            btnCompute.Size = new Size(140, 40);
+            btnCompute.Size = new Size(108, 40);
             btnCompute.TabIndex = 9;
             btnCompute.Text = "Compute";
             btnCompute.UseVisualStyleBackColor = false;
@@ -370,13 +371,29 @@ namespace PayrollPH.Winforms
             btnSave.FlatStyle = FlatStyle.Flat;
             btnSave.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnSave.ForeColor = Color.White;
-            btnSave.Location = new Point(615, 565);
+            btnSave.Location = new Point(581, 565);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(140, 40);
+            btnSave.Size = new Size(108, 40);
             btnSave.TabIndex = 10;
             btnSave.Text = "Save";
             btnSave.UseVisualStyleBackColor = false;
             btnSave.Click += btnSave_Click;
+            // 
+            // btnExport
+            // 
+            btnExport.BackColor = Color.FromArgb(108, 117, 125);
+            btnExport.Enabled = false;
+            btnExport.FlatAppearance.BorderSize = 0;
+            btnExport.FlatStyle = FlatStyle.Flat;
+            btnExport.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnExport.ForeColor = Color.White;
+            btnExport.Location = new Point(697, 565);
+            btnExport.Name = "btnExport";
+            btnExport.Size = new Size(120, 40);
+            btnExport.TabIndex = 11;
+            btnExport.Text = "Export .docx";
+            btnExport.UseVisualStyleBackColor = false;
+            btnExport.Click += btnExport_Click;
             // 
             // btnClose
             // 
@@ -385,10 +402,10 @@ namespace PayrollPH.Winforms
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Segoe UI", 10F);
             btnClose.ForeColor = Color.White;
-            btnClose.Location = new Point(765, 565);
+            btnClose.Location = new Point(825, 565);
             btnClose.Name = "btnClose";
-            btnClose.Size = new Size(140, 40);
-            btnClose.TabIndex = 11;
+            btnClose.Size = new Size(108, 40);
+            btnClose.TabIndex = 12;
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = false;
             btnClose.Click += btnClose_Click;
@@ -739,6 +756,7 @@ namespace PayrollPH.Winforms
             Controls.Add(grpNet);
             Controls.Add(btnCompute);
             Controls.Add(btnSave);
+            Controls.Add(btnExport);
             Controls.Add(btnClose);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
@@ -773,7 +791,7 @@ namespace PayrollPH.Winforms
         private System.Windows.Forms.TextBox txtWithholdingTax, txtOtherDeductions, txtRemarks;
         private System.Windows.Forms.Label lblBasicPay, lblOTPay, lblLeavePay, lblGrossPay;
         private System.Windows.Forms.Label lblTotalDeductions, lblNetPay;
-        private System.Windows.Forms.Button btnCompute, btnSave, btnClose, btnResetContributions;
+        private System.Windows.Forms.Button btnCompute, btnSave, btnExport, btnClose, btnResetContributions;
         private Panel pnlEmp;
         private Label lblSalaryLabel;
         private Label lblRateDayLabel;

@@ -134,6 +134,7 @@ namespace PayrollPH.Winforms
                 ? System.Drawing.Color.Red
                 : System.Drawing.Color.DarkGreen;
             btnSave.Enabled = !locked;
+            btnExport.Enabled = true;
         }
 
         private void cboYear_SelectedIndexChanged(object sender, EventArgs e) => LoadExistingPayroll();
@@ -208,11 +209,61 @@ namespace PayrollPH.Winforms
 
                 lblStatus.Text = $"Status: {saved.Status}";
                 lblStatus.ForeColor = System.Drawing.Color.DarkGreen;
+                btnExport.Enabled = true;
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Save error: {ex.Message}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnExport_Click(object sender, EventArgs e)
+        {
+            var svc = new PayrollService(_db);
+            var existing = svc.GetExisting(_employeeId, SelectedYear, SelectedMonth);
+
+            if (existing == null)
+            {
+                MessageBox.Show("Please save the payroll record before exporting.",
+                    "Not Saved", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using var dlg = new SaveFileDialog
+            {
+                Title = "Save Payroll Slip",
+                Filter = "PDF File (*.pdf)|*.pdf",
+                FileName = $"PayrollSlip_{_employee.EmployeeNumber}_{existing.Year}{existing.Month:D2}.pdf",
+                DefaultExt = "pdf"
+            };
+
+            if (dlg.ShowDialog(this) != DialogResult.OK) return;
+
+            try
+            {
+                string outputFolder = System.IO.Path.GetDirectoryName(dlg.FileName);
+                string exportPath = PayrollPH.Services.Export.PayrollSlipExporter
+                    .Export(_employee, existing, outputFolder);
+
+                var open = MessageBox.Show(this,
+                    $"Payroll slip exported!\n\n{exportPath}\n\nOpen it now?",
+                    "Exported", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+
+                if (open == DialogResult.Yes)
+                    System.Diagnostics.Process.Start(
+                        new System.Diagnostics.ProcessStartInfo(exportPath) { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, $"Export error:\n{ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                // ✅ Restore focus after nested dialogs inside a ShowDialog form
+                this.Activate();
+                this.BringToFront();
             }
         }
 

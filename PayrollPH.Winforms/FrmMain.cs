@@ -1,4 +1,5 @@
-﻿using PayrollPH.Common;
+﻿using Microsoft.EntityFrameworkCore;
+using PayrollPH.Common;
 using PayrollPH.Data;
 using PayrollPH.Services.Audit;
 using PayrollPH.WinForms;
@@ -21,8 +22,11 @@ namespace PayrollPH.Winforms
         private void FrmMain_Load(object sender, EventArgs e)
         {
             _db = DbContextFactory.Create();
+
             ApplyRoleVisibility();
+
             this.Text = $"PayrollPH - {UserSession.UserName} ({UserSession.RoleName})";
+
             LoadEmployees();
         }
 
@@ -31,11 +35,10 @@ namespace PayrollPH.Winforms
         {
             string role = UserSession.RoleName;
 
-            // Admin menu — SuperAdmin only
+            // Menu visibility
             mnuAdmin.Visible = Roles.CanAccessAdminMenu(role);
-
-            // HR menu — SuperAdmin and HR
             mnuHR.Visible = Roles.CanManageEmployees(role);
+            mnuPayroll.Visible = Roles.CanProcessPayroll(role);
         }
 
         // ── Column helper ──────────────────────────────────────────────────
@@ -46,7 +49,7 @@ namespace PayrollPH.Winforms
             // Edit button — SuperAdmin, HR
             if (!dgvEmployees.Columns.Contains("colEdit"))
             {
-                dgvEmployees.Columns.Add(new DataGridViewButtonColumn
+                var col = new DataGridViewButtonColumn
                 {
                     Name = "colEdit",
                     HeaderText = "Edit",
@@ -55,17 +58,18 @@ namespace PayrollPH.Winforms
                     Width = 70,
                     AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
                     Visible = Roles.CanManageEmployees(role)
-                });
+                };
+                dgvEmployees.Columns.Add(col);
             }
             else
             {
                 dgvEmployees.Columns["colEdit"].Visible = Roles.CanManageEmployees(role);
             }
 
-            // View button — All roles
+            // View button — SuperAdmin, Admin, HR, Payroll
             if (!dgvEmployees.Columns.Contains("colActions"))
             {
-                dgvEmployees.Columns.Add(new DataGridViewButtonColumn
+                var col = new DataGridViewButtonColumn
                 {
                     Name = "colActions",
                     HeaderText = "View",
@@ -74,7 +78,8 @@ namespace PayrollPH.Winforms
                     Width = 70,
                     AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
                     Visible = Roles.CanViewEmployee(role)
-                });
+                };
+                dgvEmployees.Columns.Add(col);
             }
             else
             {
@@ -84,7 +89,7 @@ namespace PayrollPH.Winforms
             // Payroll button — SuperAdmin, Payroll
             if (!dgvEmployees.Columns.Contains("colPayroll"))
             {
-                dgvEmployees.Columns.Add(new DataGridViewButtonColumn
+                var col = new DataGridViewButtonColumn
                 {
                     Name = "colPayroll",
                     HeaderText = "Payroll",
@@ -93,7 +98,8 @@ namespace PayrollPH.Winforms
                     Width = 80,
                     AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
                     Visible = Roles.CanProcessPayroll(role)
-                });
+                };
+                dgvEmployees.Columns.Add(col);
             }
             else
             {
@@ -255,11 +261,23 @@ namespace PayrollPH.Winforms
             }
         }
 
-        // ── Menu handlers ──────────────────────────────────────────────────
+        // ── Button / Menu handlers ─────────────────────────────────────────
         private void txtSearch_TextChanged(object sender, EventArgs e) => FilterGrid(txtSearch.Text);
         private void btnSearch_Click(object sender, EventArgs e) => FilterGrid(txtSearch.Text);
         private void btnRefresh_Click(object sender, EventArgs e) => LoadEmployees();
-        private void mnuEmployees_Click(object sender, EventArgs e) => LoadEmployees();
+        private void mnuContributionRates_Click(object sender, EventArgs e)
+        {
+            if (!Roles.CanManageEmployees(UserSession.RoleName))
+            {
+                MessageBox.Show("You do not have permission to manage contribution rates.",
+                    "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using var db = DbContextFactory.Create();
+            var frm = new FrmContributionRates(db);
+            frm.ShowDialog(this);
+        }
 
         private void mnuCreateUserAccount_Click(object sender, EventArgs e)
         {
@@ -290,18 +308,174 @@ namespace PayrollPH.Winforms
             LoadEmployees();
         }
 
-        private void mnuContributionRates_Click(object sender, EventArgs e)
+        private void mnuEmployees_Click(object sender, EventArgs e) => LoadEmployees();
+
+        private void mnuPayrollSummary_Click(object sender, EventArgs e)
         {
-            if (!Roles.CanManageEmployees(UserSession.RoleName))
+            if (!Roles.CanProcessPayroll(UserSession.RoleName) &&
+                !Roles.CanAccessAdminMenu(UserSession.RoleName))
             {
-                MessageBox.Show("You do not have permission to manage contribution rates.",
+                MessageBox.Show("You do not have permission to export payroll summary.",
                     "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            using var db = DbContextFactory.Create();
-            var frm = new FrmContributionRates(db);
-            frm.ShowDialog(this);
+            using var periodFrm = new FrmSelectPeriod();
+            if (periodFrm.ShowDialog(this) != DialogResult.OK) return;
+
+            int year = periodFrm.SelectedYear;
+            int month = periodFrm.SelectedMonth;
+
+            var records = _db.PayrollResults
+                .Include(p => p.Employee)
+                .Where(p => p.Year == year && p.Month == month)
+                .Select(p => new { p.Employee, Payroll = p })
+                .AsEnumerable()
+                .Where(x => x.Employee != null)
+                .Select(x => (x.Employee, x.Payroll))
+                .OrderBy(x => x.Employee.EmployeeNumber)
+                .ToList();
+
+            if (records.Count == 0)
+            {
+                MessageBox.Show(
+                    $"No payroll records found for {new DateTime(year, month, 1):MMMM yyyy}.\n\n"
+                    + "Please ensure payroll has been computed and saved.",
+                    "No Records", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            string defaultName = $"PayrollSummary_{year}{month:D2}.pdf";
+            using var saveDlg = new SaveFileDialog
+            {
+                Title = "Save Payroll Summary",
+                Filter = "PDF File (*.pdf)|*.pdf",
+                FileName = defaultName,
+                DefaultExt = "pdf"
+            };
+            if (saveDlg.ShowDialog(this) != DialogResult.OK) return;
+
+            try
+            {
+                Cursor = Cursors.WaitCursor;
+                string pdfPath = PayrollPH.Services.Export.PayrollSummaryExporter
+                    .Export(records, year, month, saveDlg.FileName);
+                Cursor = Cursors.Default;
+
+                var open = MessageBox.Show(
+                    $"Payroll summary exported!\n\n"
+                    + $"{records.Count} employee(s) for {new DateTime(year, month, 1):MMMM yyyy}\n\n"
+                    + $"{pdfPath}\n\nOpen it now?",
+                    "Exported", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+
+                if (open == DialogResult.Yes)
+                    System.Diagnostics.Process.Start(
+                        new System.Diagnostics.ProcessStartInfo(pdfPath)
+                        { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                Cursor = Cursors.Default;
+                if (PayrollPH.WinForms.AppSettings.EnableExportLogging)
+                {
+                    string logPath = System.IO.Path.Combine(
+                        Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
+                        "PayrollExportError.txt");
+                    System.IO.File.WriteAllText(logPath,
+                        $"Time: {DateTime.Now}\n"
+                        + $"Message: {ex.Message}\n"
+                        + $"Type: {ex.GetType().FullName}\n"
+                        + $"Stack:\n{ex.StackTrace}\n"
+                        + $"Inner: {ex.InnerException?.Message}\n"
+                        + $"Inner Stack: {ex.InnerException?.StackTrace}");
+                }
+                MessageBox.Show($"Export error:\n{ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void mnuExportAllPayslips_Click(object sender, EventArgs e)
+        {
+            if (!Roles.CanProcessPayroll(UserSession.RoleName) &&
+                !Roles.CanAccessAdminMenu(UserSession.RoleName))
+            {
+                MessageBox.Show("You do not have permission to export payslips.",
+                    "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using var periodFrm = new FrmSelectPeriod();
+            if (periodFrm.ShowDialog(this) != DialogResult.OK) return;
+
+            int year = periodFrm.SelectedYear;
+            int month = periodFrm.SelectedMonth;
+
+            var records = _db.PayrollResults
+                .Include(p => p.Employee)
+                .Where(p => p.Year == year && p.Month == month)
+                .Select(p => new { p.Employee, Payroll = p })
+                .AsEnumerable()
+                .Where(x => x.Employee != null)
+                .Select(x => (x.Employee, x.Payroll))
+                .OrderBy(x => x.Employee.EmployeeNumber)
+                .ToList();
+
+            if (records.Count == 0)
+            {
+                MessageBox.Show(
+                    $"No payroll records found for {new DateTime(year, month, 1):MMMM yyyy}.\n\n"
+                    + "Please ensure payroll has been computed and saved for this period.",
+                    "No Records", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            string defaultFileName = $"AllPayslips_{year}{month:D2}.pdf";
+            using var saveDlg = new SaveFileDialog
+            {
+                Title = "Save All Payslips PDF",
+                Filter = "PDF File (*.pdf)|*.pdf",
+                FileName = defaultFileName,
+                DefaultExt = "pdf"
+            };
+            if (saveDlg.ShowDialog(this) != DialogResult.OK) return;
+
+            try
+            {
+                Cursor = Cursors.WaitCursor;
+                string pdfPath = PayrollPH.Services.Export.AllPayslipsPdfExporter
+                    .Export(records, year, month, saveDlg.FileName);
+                Cursor = Cursors.Default;
+
+                var open = MessageBox.Show(
+                    $"PDF exported successfully!\n\n"
+                    + $"{records.Count} payslip(s) for {new DateTime(year, month, 1):MMMM yyyy}\n\n"
+                    + $"{pdfPath}\n\nOpen it now?",
+                    "Exported", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+
+                if (open == DialogResult.Yes)
+                    System.Diagnostics.Process.Start(
+                        new System.Diagnostics.ProcessStartInfo(pdfPath)
+                        { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                Cursor = Cursors.Default;
+                if (PayrollPH.WinForms.AppSettings.EnableExportLogging)
+                {
+                    string logPath2 = System.IO.Path.Combine(
+                        Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
+                        "PayrollExportError.txt");
+                    System.IO.File.WriteAllText(logPath2,
+                        $"Time: {DateTime.Now}\n"
+                        + $"Message: {ex.Message}\n"
+                        + $"Type: {ex.GetType().FullName}\n"
+                        + $"Stack:\n{ex.StackTrace}\n"
+                        + $"Inner: {ex.InnerException?.Message}\n"
+                        + $"Inner Stack: {ex.InnerException?.StackTrace}");
+                }
+                MessageBox.Show($"Export error:\n{ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void mnuLogout_Click(object sender, EventArgs e)

@@ -8,7 +8,7 @@ namespace PayrollPH.Data.Entities
         public int EmployeeId { get; set; }
         public string EmployeeNumber { get; set; }
 
-        //  Computed — not stored in DB, always stays in sync with name parts
+        // ✅ Computed — not stored in DB, always stays in sync with name parts
         public string FullName =>
             string.IsNullOrWhiteSpace(MiddleName)
                 ? $"{FirstName} {Surname}"
@@ -30,6 +30,12 @@ namespace PayrollPH.Data.Entities
         public decimal RatePerDay { get; set; }
 
         public string TaxStatus { get; set; }
+
+        // ── Government IDs ────────────────────────────────────────────────
+        public string SSSNumber { get; set; }
+        public string PhilHealthNumber { get; set; }
+        public string PagIBIGNumber { get; set; }
+        public string TIN { get; set; }
 
         public decimal VLCredit { get; set; }
         public decimal SLCredit { get; set; }

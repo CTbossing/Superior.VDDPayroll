@@ -17,14 +17,13 @@
         {
             this.components = new System.ComponentModel.Container();
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(520, 580);
+            this.ClientSize = new System.Drawing.Size(520, 510);
             this.Text = "Employee Details";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
 
-            int labelX = 20, fieldX = 170, rowH = 34, fieldW = 300;
+            int labelX = 20, fieldX = 170, rowH = 26, fieldW = 300;
 
             System.Windows.Forms.Label MakeLabel(string text, int y) =>
                 new System.Windows.Forms.Label
@@ -55,7 +54,7 @@
                 Left = 10,
                 Top = 10,
                 Width = 490,
-                Height = 175,
+                Height = 148,
                 Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold)
             };
 
@@ -81,9 +80,9 @@
             {
                 Text = "Employment Information",
                 Left = 10,
-                Top = 195,
+                Top = 168,
                 Width = 490,
-                Height = 175,
+                Height = 148,
                 Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold)
             };
 
@@ -116,9 +115,9 @@
             {
                 Text = "Compensation & Leave Credits",
                 Left = 10,
-                Top = 380,
+                Top = 326,
                 Width = 490,
-                Height = 145,
+                Height = 115,
                 Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold)
             };
 
@@ -154,7 +153,7 @@
             {
                 Text = "Close",
                 Left = 400,
-                Top = 535,
+                Top = 452,
                 Width = 100,
                 Height = 30,
                 Font = new System.Drawing.Font("Segoe UI", 9f)

@@ -39,8 +39,9 @@
             lblMessage.AutoSize = true;
             lblMessage.Location = new Point(63, 121);
             lblMessage.Name = "lblMessage";
-            lblMessage.Size = new Size(0, 15);
+            lblMessage.Size = new Size(38, 15);
             lblMessage.TabIndex = 0;
+            lblMessage.Text = "label1";
             // 
             // txtUserName
             // 
@@ -71,6 +72,7 @@
             // 
             // FrmLogin
             // 
+            AcceptButton = btnLogin;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(359, 217);
@@ -80,7 +82,7 @@
             Controls.Add(lblMessage);
             Name = "FrmLogin";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Sign in";
+            Text = "PayrollPH — Login";
             Load += FrmLogin_Load;
             ResumeLayout(false);
             PerformLayout();

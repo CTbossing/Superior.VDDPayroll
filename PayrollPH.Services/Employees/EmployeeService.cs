@@ -1,5 +1,4 @@
-﻿using Microsoft.VisualBasic.ApplicationServices;
-using PayrollPH.Data;
+﻿using PayrollPH.Data;
 using PayrollPH.Data.Entities;
 using PayrollPH.Services.Audit;
 using System;
@@ -18,15 +17,15 @@ namespace PayrollPH.Services.Employees
             _audit = new AuditService(db);
         }
 
-        public int CreateEmployee(Employee employee, int performedByUserId, int?performedByEmplyeeID)
+        public int CreateEmployee(Employee employee, int performedByUserId, int? performedByEmplyeeID)
         {
-            if ( employee == null ) 
+            if (employee == null)
                 throw new ArgumentNullException(nameof(employee));
 
             employee.CreatedAt = DateTime.Now;
             employee.IsActive = true;
 
-            _db.Employees.Add( employee );
+            _db.Employees.Add(employee);
             _db.SaveChanges();
 
             _audit.Log(
@@ -45,9 +44,6 @@ namespace PayrollPH.Services.Employees
             if (existing == null)
                 throw new InvalidOperationException("Employee not found.");
 
-            if (!existing.IsActive)
-                throw new InvalidOperationException("Inactive employee cannot be updated");
-
             var oldValues = existing.ToString();
             existing.FirstName = employee.FirstName;
             existing.MiddleName = employee.MiddleName;
@@ -55,6 +51,7 @@ namespace PayrollPH.Services.Employees
             existing.EmployeeNumber = employee.EmployeeNumber;
             existing.EmployeeType = employee.EmployeeType;
             existing.EmploymentStatus = employee.EmploymentStatus;
+            existing.IsActive = employee.IsActive;
             existing.Department = employee.Department;
             existing.Position = employee.Position;
             existing.MonthlyBasicSalary = employee.MonthlyBasicSalary;
