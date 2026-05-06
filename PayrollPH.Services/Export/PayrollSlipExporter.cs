@@ -113,10 +113,13 @@ namespace PayrollPH.Services.Export
 
                                 EarnRow(earn, "Monthly Basic Salary", $"Ph {employee.MonthlyBasicSalary:N2}");
                                 EarnRow(earn, $"Basic Pay ({payroll.DaysPresent:N1} days)", $"Ph {payroll.BasicPay:N2}", "#F5F5F5");
-                                EarnRow(earn, $"OT Pay ({payroll.OTHours:N2} hrs)", $"Ph {payroll.OTPay:N2}");
-                                EarnRow(earn, $"VL Pay ({payroll.VLUsed:N2} days)", $"Ph {payroll.LeavePay:N2}", "#F5F5F5");
-                                EarnRow(earn, $"SL Pay ({payroll.SLUsed:N2} days)", "-");
-                                EarnRow(earn, $"EL Pay ({payroll.ELUsed:N2} days)", "-", "#F5F5F5");
+                                EarnRow(earn, "Allowance", $"Ph {payroll.Allowance:N2}");
+                                EarnRow(earn, "Longevity Pay", $"Ph {payroll.LongevityPay:N2}", "#F5F5F5");
+                                EarnRow(earn, $"Holiday Pay ({payroll.HolidayHours:N2} hrs)", $"Ph {payroll.HolidayPay:N2}");
+                                EarnRow(earn, $"Night Diff. ({payroll.NightDifferentialHours:N2} hrs)", $"Ph {payroll.NightDifferentialPay:N2}", "#F5F5F5");
+                                EarnRow(earn, $"Regular OT ({payroll.RegularOTHours:N2} hrs)", $"Ph {payroll.RegularOTPay:N2}");
+                                EarnRow(earn, $"Rest Day OT ({payroll.RestdayOTHours:N2} hrs)", $"Ph {payroll.RestdayOTPay:N2}", "#F5F5F5");
+                                EarnRow(earn, $"Holiday OT ({payroll.HolidayOTHours:N2} hrs)", $"Ph {payroll.HolidayOTPay:N2}");
 
                                 earn.Item().Background("#D4EDDA").Padding(5).Row(r =>
                                 {
@@ -137,8 +140,13 @@ namespace PayrollPH.Services.Export
                                 DedRow(ded, "SSS", $"Ph {payroll.SSS:N2}");
                                 DedRow(ded, "PhilHealth", $"Ph {payroll.PhilHealth:N2}", "#FFF5F5");
                                 DedRow(ded, "Pag-IBIG", $"Ph {payroll.PagIBIG:N2}");
-                                DedRow(ded, "Withholding Tax", $"Ph {payroll.WithholdingTax:N2}", "#FFF5F5");
-                                DedRow(ded, "Other Deductions", $"Ph {payroll.OtherDeductions:N2}");
+                                DedRow(ded, "SSS Refund", $"- Ph {payroll.SSSRefund:N2}", "#FFF5F5");
+                                DedRow(ded, "SSS Loan", $"Ph {payroll.SSSLoan:N2}");
+                                DedRow(ded, "Cash Advance", $"Ph {payroll.CashAdvance:N2}", "#FFF5F5");
+                                DedRow(ded, "SSS Adjustment", $"Ph {payroll.SSSAdjustment:N2}");
+                                DedRow(ded, "Meal & Lodging", $"Ph {payroll.MealLodging:N2}", "#FFF5F5");
+                                DedRow(ded, "Earn Adjustment", $"Ph {payroll.EarnAdjustment:N2}");
+                                DedRow(ded, "Ded. Adjustment", $"Ph {payroll.DeductionAdjustment:N2}", "#FFF5F5");
 
                                 ded.Item().Background("#F8D7DA").Padding(5).Row(r =>
                                 {

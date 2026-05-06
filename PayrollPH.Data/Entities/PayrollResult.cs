@@ -5,38 +5,60 @@ namespace PayrollPH.Data.Entities
     public class PayrollResult
     {
         public int PayrollResultId { get; set; }
-        public int Year { get; set; }
-        public int Month { get; set; }
-
         public int EmployeeId { get; set; }
         public Employee Employee { get; set; }
 
-        // ── Attendance Inputs ──────────────────────────────────────────────
+        // ── Period ────────────────────────────────────────────────────────
+        public int Year { get; set; }
+        public int Month { get; set; }
+        public int Period { get; set; }  // 1 = 1st half, 2 = 2nd half
+        public DateTime PeriodStart { get; set; }
+        public DateTime PeriodEnd { get; set; }
+
+        // ── Basic Pay ─────────────────────────────────────────────────────
         public decimal DaysPresent { get; set; }
-        public decimal OTHours { get; set; }
-        public decimal VLUsed { get; set; }
-        public decimal SLUsed { get; set; }
-        public decimal ELUsed { get; set; }
+        public decimal RatePerDay { get; set; }
+        public decimal BasicPay { get; set; }   // RatePerDay * DaysPresent
+        public decimal Allowance { get; set; }
 
-        // ── Earnings ───────────────────────────────────────────────────────
-        public decimal BasicPay { get; set; }
-        public decimal OTPay { get; set; }
-        public decimal LeavePay { get; set; }
-        public decimal GrossPay { get; set; }
+        // ── Premium Pay ───────────────────────────────────────────────────
+        public decimal LongevityPay { get; set; }
+        public decimal HolidayHours { get; set; }
+        public decimal HolidayPay { get; set; }
+        public decimal NightDifferentialHours { get; set; }
+        public decimal NightDifferentialPay { get; set; }
 
-        // ── Mandatory Deductions ───────────────────────────────────────────
+        // ── Overtime Pay ──────────────────────────────────────────────────
+        public decimal RegularOTHours { get; set; }
+        public decimal RegularOTPay { get; set; }
+        public decimal RestdayOTHours { get; set; }
+        public decimal RestdayOTPay { get; set; }
+        public decimal HolidayOTHours { get; set; }
+        public decimal HolidayOTPay { get; set; }
+
+        // ── Government Deductions ─────────────────────────────────────────
         public decimal SSS { get; set; }
         public decimal PhilHealth { get; set; }
         public decimal PagIBIG { get; set; }
-        public decimal WithholdingTax { get; set; }
-        public decimal OtherDeductions { get; set; }
-        public decimal TotalDeductions { get; set; }
+        public decimal SSSRefund { get; set; }  // reduces deductions
 
-        // ── Summary ────────────────────────────────────────────────────────
+        // ── Loans & Other Deductions ──────────────────────────────────────
+        public decimal SSSLoan { get; set; }
+        public decimal CashAdvance { get; set; }
+        public decimal SSSAdjustment { get; set; }
+        public decimal MealLodging { get; set; }
+
+        // ── Adjustments ───────────────────────────────────────────────────
+        public decimal EarnAdjustment { get; set; }
+        public decimal DeductionAdjustment { get; set; }
+
+        // ── Summary ───────────────────────────────────────────────────────
+        public decimal GrossPay { get; set; }
+        public decimal TotalDeductions { get; set; }
         public decimal NetPay { get; set; }
+
         public string Status { get; set; }
         public string? Remarks { get; set; }
-
         public DateTime CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }
     }

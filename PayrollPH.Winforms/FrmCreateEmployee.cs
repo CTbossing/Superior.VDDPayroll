@@ -38,8 +38,18 @@ namespace PayrollPH.Winforms
             dtpBirthDate.Value = DateTime.Today.AddYears(-20);
             dtpBirthDate.MaxDate = DateTime.Today;
 
+            cboPayrollType.Items.Clear();
+            cboPayrollType.Items.Add("Semi-Monthly");
+            cboPayrollType.Items.Add("Monthly");
+            cboPayrollType.SelectedIndex = 0; // Semi-Monthly default
+
+            dtpHireDate.Value = DateTime.Today;
+            dtpHireDate.MaxDate = DateTime.Today;
+
             nudSalary.Maximum = 9_999_999;
             nudRatePerDay.Maximum = 999_999;
+            nudAllowance.Maximum = 999_999;
+            nudLongevityPay.Maximum = 999_999;
             nudVL.Maximum = 999;
             nudSL.Maximum = 999;
         }
@@ -77,6 +87,12 @@ namespace PayrollPH.Winforms
                     TaxStatus = cboTaxStatus.SelectedItem?.ToString(),
                     VLCredit = nudVL.Value,
                     SLCredit = nudSL.Value,
+                    PayrollType = cboPayrollType.SelectedIndex == 0
+                                    ? PayrollPH.Common.Enums.PayrollType.SemiMonthly
+                                    : PayrollPH.Common.Enums.PayrollType.Monthly,
+                    HireDate = dtpHireDate.Value.Date,
+                    Allowance = nudAllowance.Value,
+                    LongevityPay = nudLongevityPay.Value,
                 };
 
                 int newId = _employeeService.CreateEmployee(

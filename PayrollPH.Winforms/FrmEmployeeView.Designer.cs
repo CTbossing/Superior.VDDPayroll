@@ -11,97 +11,112 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+
+            // ── Form ──────────────────────────────────────────────────────
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(520, 510);
-            this.Text = "Employee Details";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.ClientSize = new System.Drawing.Size(620, 600);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Employee Details";
+            this.BackColor = System.Drawing.Color.FromArgb(240, 244, 248);
 
-            int labelX = 20, fieldX = 170, rowH = 26, fieldW = 300;
+            // ── Header ────────────────────────────────────────────────────
+            var pnlHeader = new System.Windows.Forms.Panel();
+            pnlHeader.Left = 0;
+            pnlHeader.Top = 0;
+            pnlHeader.Width = 620;
+            pnlHeader.Height = 52;
+            pnlHeader.BackColor = System.Drawing.Color.FromArgb(0, 122, 204);
 
-            System.Windows.Forms.Label MakeLabel(string text, int y) =>
+            var lblHeader = new System.Windows.Forms.Label();
+            lblHeader.Text = "Employee Details";
+            lblHeader.Left = 16;
+            lblHeader.Top = 14;
+            lblHeader.AutoSize = true;
+            lblHeader.Font = new System.Drawing.Font("Segoe UI", 13f, System.Drawing.FontStyle.Bold);
+            lblHeader.ForeColor = System.Drawing.Color.White;
+            pnlHeader.Controls.Add(lblHeader);
+
+            // ── Helper lambdas ────────────────────────────────────────────
+            int lx = 12, fx = 180, fw = 395;
+
+            System.Windows.Forms.Label MakeLbl(string text, int y) =>
                 new System.Windows.Forms.Label
                 {
                     Text = text,
-                    Left = labelX,
+                    Left = lx,
                     Top = y + 3,
-                    Width = 145,
+                    Width = 165,
                     AutoSize = false,
-                    Font = new System.Drawing.Font("Segoe UI", 9f)
+                    Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold),
+                    ForeColor = System.Drawing.Color.FromArgb(70, 70, 70)
                 };
 
             System.Windows.Forms.TextBox MakeField(int y) =>
                 new System.Windows.Forms.TextBox
                 {
-                    Left = fieldX,
+                    Left = fx,
                     Top = y,
-                    Width = fieldW,
+                    Width = fw,
                     ReadOnly = true,
-                    BackColor = System.Drawing.Color.WhiteSmoke,
-                    Font = new System.Drawing.Font("Segoe UI", 9f)
+                    BackColor = System.Drawing.Color.FromArgb(245, 247, 250),
+                    Font = new System.Drawing.Font("Segoe UI", 9f),
+                    BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
                 };
 
-            // ── Personal Info ────────────────────────────────────────────────
+            // ── Group: Personal Information ───────────────────────────────
             var grpPersonal = new System.Windows.Forms.GroupBox
             {
                 Text = "Personal Information",
                 Left = 10,
-                Top = 10,
-                Width = 490,
-                Height = 148,
+                Top = 62,
+                Width = 597,
+                Height = 160,
                 Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold)
             };
 
             int y = 22;
-            var lblEmpNo = MakeLabel("Employee No.:", y);
-            txtEmployeeNumber = MakeField(y); y += rowH;
-            var lblFirst = MakeLabel("First Name:", y);
-            txtFirstName = MakeField(y); y += rowH;
-            var lblMiddle = MakeLabel("Middle Name:", y);
-            txtMiddleName = MakeField(y); y += rowH;
-            var lblSurname = MakeLabel("Surname:", y);
-            txtSurname = MakeField(y); y += rowH;
-            var lblBirth = MakeLabel("Birthdate:", y);
-            txtBirthDate = MakeField(y);
+            var lblEmpNo = MakeLbl("Employee No.:", y); txtEmployeeNumber = MakeField(y); y += 26;
+            var lblFirst = MakeLbl("First Name:", y); txtFirstName = MakeField(y); y += 26;
+            var lblMiddle = MakeLbl("Middle Name:", y); txtMiddleName = MakeField(y); y += 26;
+            var lblSurname = MakeLbl("Surname:", y); txtSurname = MakeField(y); y += 26;
+            var lblBirth = MakeLbl("Birthdate:", y); txtBirthDate = MakeField(y);
 
             grpPersonal.Controls.AddRange(new System.Windows.Forms.Control[]
             { lblEmpNo, txtEmployeeNumber, lblFirst, txtFirstName,
               lblMiddle, txtMiddleName, lblSurname, txtSurname,
               lblBirth, txtBirthDate });
 
-            // ── Employment Info ──────────────────────────────────────────────
+            // ── Group: Employment Information ─────────────────────────────
             var grpEmployment = new System.Windows.Forms.GroupBox
             {
                 Text = "Employment Information",
                 Left = 10,
-                Top = 168,
-                Width = 490,
-                Height = 148,
+                Top = 232,
+                Width = 597,
+                Height = 162,
                 Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold)
             };
 
             y = 22;
-            var lblDept = MakeLabel("Department:", y);
-            txtDepartment = MakeField(y); y += rowH;
-            var lblPos = MakeLabel("Position:", y);
-            txtPosition = MakeField(y); y += rowH;
-            var lblType = MakeLabel("Employee Type:", y);
-            txtEmployeeType = MakeField(y); y += rowH;
-            var lblTax = MakeLabel("Tax Status:", y);
-            txtTaxStatus = MakeField(y); y += rowH;
-            var lblActive = MakeLabel("Status:", y);
+            var lblDept = MakeLbl("Department:", y); txtDepartment = MakeField(y); y += 26;
+            var lblPos = MakeLbl("Position:", y); txtPosition = MakeField(y); y += 26;
+            var lblType = MakeLbl("Employee Type:", y); txtEmployeeType = MakeField(y); y += 26;
+            var lblTax = MakeLbl("Tax Status:", y); txtTaxStatus = MakeField(y); y += 26;
+            var lblActive = MakeLbl("Employment Status:", y);
             lblActiveStatus = new System.Windows.Forms.Label
             {
-                Left = fieldX,
+                Left = fx,
                 Top = y,
                 AutoSize = true,
-                Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold)
+                Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold),
+                ForeColor = System.Drawing.Color.FromArgb(0, 122, 204)
             };
 
             grpEmployment.Controls.AddRange(new System.Windows.Forms.Control[]
@@ -109,61 +124,63 @@
               lblType, txtEmployeeType, lblTax, txtTaxStatus,
               lblActive, lblActiveStatus });
 
-            // ── Compensation ─────────────────────────────────────────────────
+            // ── Group: Compensation & Leave Credits ───────────────────────
             var grpComp = new System.Windows.Forms.GroupBox
             {
                 Text = "Compensation & Leave Credits",
                 Left = 10,
-                Top = 326,
-                Width = 490,
-                Height = 115,
+                Top = 404,
+                Width = 597,
+                Height = 110,
                 Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold)
             };
 
             y = 22;
-            var lblSalary = MakeLabel("Monthly Salary:", y);
-            txtSalary = MakeField(y); y += rowH;
-            var lblRate = MakeLabel("Rate Per Day:", y);
-            txtRatePerDay = MakeField(y); y += rowH;
+            var lblSalary = MakeLbl("Monthly Salary:", y); txtSalary = MakeField(y); y += 26;
+            var lblRate = MakeLbl("Rate Per Day:", y); txtRatePerDay = MakeField(y); y += 26;
 
-            var lblVL = MakeLabel("VL Credits:", y);
+            var lblVL = MakeLbl("VL Credits:", y);
             txtVLCredit = MakeField(y);
-            txtVLCredit.Width = 130;
+            txtVLCredit.Width = 185;
 
             var lblSL = new System.Windows.Forms.Label
             {
                 Text = "SL Credits:",
-                Left = fieldX + 145,
+                Left = fx + 200,
                 Top = y + 3,
-                Width = 80,
+                Width = 85,
                 AutoSize = false,
-                Font = new System.Drawing.Font("Segoe UI", 9f)
+                Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold),
+                ForeColor = System.Drawing.Color.FromArgb(70, 70, 70)
             };
             txtSLCredit = MakeField(y);
-            txtSLCredit.Left = fieldX + 225;
-            txtSLCredit.Width = 130;
+            txtSLCredit.Left = fx + 290;
+            txtSLCredit.Width = 105;
 
             grpComp.Controls.AddRange(new System.Windows.Forms.Control[]
             { lblSalary, txtSalary, lblRate, txtRatePerDay,
               lblVL, txtVLCredit, lblSL, txtSLCredit });
 
-            // ── Close Button ─────────────────────────────────────────────────
+            // ── Close button ──────────────────────────────────────────────
             btnClose = new System.Windows.Forms.Button
             {
                 Text = "Close",
-                Left = 400,
-                Top = 452,
-                Width = 100,
+                Left = 510,
+                Top = 554,
+                Width = 97,
                 Height = 30,
-                Font = new System.Drawing.Font("Segoe UI", 9f)
+                Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold),
+                BackColor = System.Drawing.Color.FromArgb(0, 122, 204),
+                ForeColor = System.Drawing.Color.White,
+                FlatStyle = System.Windows.Forms.FlatStyle.Flat
             };
+            btnClose.FlatAppearance.BorderSize = 0;
             btnClose.Click += btnClose_Click;
 
+            // ── Add to form ───────────────────────────────────────────────
             this.Controls.AddRange(new System.Windows.Forms.Control[]
-            { grpPersonal, grpEmployment, grpComp, btnClose });
+            { pnlHeader, grpPersonal, grpEmployment, grpComp, btnClose });
         }
-
-        #endregion
 
         private System.Windows.Forms.TextBox txtEmployeeNumber;
         private System.Windows.Forms.TextBox txtFirstName;

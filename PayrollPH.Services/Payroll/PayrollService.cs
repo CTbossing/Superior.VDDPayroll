@@ -7,6 +7,46 @@ using System.Linq;
 
 namespace PayrollPH.Services.Payroll
 {
+    /// <summary>All inputs for a single payroll computation.</summary>
+    public class PayrollInputs
+    {
+        // Period
+        public int Period { get; set; } = 1;
+        public DateTime PeriodStart { get; set; }
+        public DateTime PeriodEnd { get; set; }
+
+        // Basic Pay
+        public decimal DaysPresent { get; set; }
+        public decimal Allowance { get; set; }
+
+        // Premium Pay
+        public decimal HolidayHours { get; set; }
+        public decimal NightDifferentialHours { get; set; }
+
+        // Overtime
+        public decimal RegularOTHours { get; set; }
+        public decimal RestdayOTHours { get; set; }
+        public decimal HolidayOTHours { get; set; }
+
+        // Gov Deductions (overrideable — auto-filled from salary)
+        public decimal SSS { get; set; }
+        public decimal PhilHealth { get; set; }
+        public decimal PagIBIG { get; set; }
+        public decimal SSSRefund { get; set; }
+
+        // Loans & Other
+        public decimal SSSLoan { get; set; }
+        public decimal CashAdvance { get; set; }
+        public decimal SSSAdjustment { get; set; }
+        public decimal MealLodging { get; set; }
+
+        // Adjustments
+        public decimal EarnAdjustment { get; set; }
+        public decimal DeductionAdjustment { get; set; }
+
+        public string Remarks { get; set; }
+    }
+
     public class PayrollService
     {
         private readonly PayrollDbContext _db;
@@ -20,38 +60,46 @@ namespace PayrollPH.Services.Payroll
 
         // ── Computation ────────────────────────────────────────────────────
 
-        /// <summary>
-        /// Computes payroll values from inputs. Does NOT save to DB.
-        /// Returns a populated PayrollResult ready for review or saving.
-        /// </summary>
-        public PayrollResult Compute(
-            Employee employee,
-            int year, int month,
-            decimal daysPresent,
-            decimal otHours,
-            decimal vlUsed, decimal slUsed, decimal elUsed,
-            decimal otherDeductions,
-            string remarks)
+        /// <summary>Computes payroll from inputs. Does NOT save to DB.</summary>
+        public PayrollResult Compute(Employee employee, int year, int month, PayrollInputs inp)
         {
             decimal ratePerDay = employee.RatePerDay;
             decimal ratePerHour = ratePerDay / 8m;
 
-            // Earnings
-            decimal basicPay = ratePerDay * daysPresent;
-            decimal otPay = ratePerHour * 1.25m * otHours;         // regular day OT = 125%
-            decimal leavePay = ratePerDay * (vlUsed + slUsed + elUsed);
-            decimal grossPay = basicPay + otPay + leavePay;
+            // ── Basic Pay ──────────────────────────────────────────────────
+            decimal basicPay = Math.Round(ratePerDay * inp.DaysPresent, 2);
 
-            // Mandatory contributions (PH 2024 rates)
-            decimal sss = ComputeSSS(employee.MonthlyBasicSalary);
-            decimal philHealth = ComputePhilHealth(employee.MonthlyBasicSalary);
-            decimal pagIBIG = ComputePagIBIG(employee.MonthlyBasicSalary);
+            // ── Premium Pay ────────────────────────────────────────────────
+            // Longevity: Period 2 only, and employee must have 2+ years
+            decimal longevityPay = 0m;
+            if (inp.Period == 2 && employee.LongevityPay > 0)
+            {
+                var yearsEmployed = (inp.PeriodEnd - employee.HireDate).TotalDays / 365.25;
+                if (yearsEmployed >= 2)
+                    longevityPay = employee.LongevityPay;
+            }
 
-            // Taxable income = Gross Pay - non-taxable contributions
-            decimal taxableIncome = grossPay - sss - philHealth - pagIBIG;
-            decimal withholdingTax = ComputeWithholdingTax(taxableIncome);
+            decimal holidayPay = Math.Round(inp.HolidayHours * ratePerHour, 2);
+            decimal nightDifferentialPay = Math.Round(inp.NightDifferentialHours * ratePerHour * 0.10m, 2);
 
-            decimal totalDeductions = sss + philHealth + pagIBIG + withholdingTax + otherDeductions;
+            // ── Overtime Pay ───────────────────────────────────────────────
+            decimal regularOTPay = Math.Round(inp.RegularOTHours * ratePerHour * 1.25m, 2);
+            decimal restdayOTPay = Math.Round(inp.RestdayOTHours * ratePerHour * 1.30m, 2);
+            decimal holidayOTPay = Math.Round(inp.HolidayOTHours * ratePerHour * 2.60m, 2);
+
+            // ── Gross Pay ──────────────────────────────────────────────────
+            decimal grossPay = basicPay + inp.Allowance + longevityPay
+                             + holidayPay + nightDifferentialPay
+                             + regularOTPay + restdayOTPay + holidayOTPay
+                             + inp.EarnAdjustment;
+
+            // ── Total Deductions ───────────────────────────────────────────
+            decimal totalDeductions =
+                inp.SSS + inp.PhilHealth + inp.PagIBIG
+                - inp.SSSRefund
+                + inp.SSSLoan + inp.CashAdvance + inp.SSSAdjustment + inp.MealLodging
+                + inp.DeductionAdjustment;
+
             decimal netPay = grossPay - totalDeductions;
 
             return new PayrollResult
@@ -59,66 +107,108 @@ namespace PayrollPH.Services.Payroll
                 EmployeeId = employee.EmployeeId,
                 Year = year,
                 Month = month,
-                DaysPresent = daysPresent,
-                OTHours = otHours,
-                VLUsed = vlUsed,
-                SLUsed = slUsed,
-                ELUsed = elUsed,
+                Period = inp.Period,
+                PeriodStart = inp.PeriodStart,
+                PeriodEnd = inp.PeriodEnd,
+
+                DaysPresent = inp.DaysPresent,
+                RatePerDay = ratePerDay,
                 BasicPay = basicPay,
-                OTPay = otPay,
-                LeavePay = leavePay,
+                Allowance = inp.Allowance,
+
+                LongevityPay = longevityPay,
+                HolidayHours = inp.HolidayHours,
+                HolidayPay = holidayPay,
+                NightDifferentialHours = inp.NightDifferentialHours,
+                NightDifferentialPay = nightDifferentialPay,
+
+                RegularOTHours = inp.RegularOTHours,
+                RegularOTPay = regularOTPay,
+                RestdayOTHours = inp.RestdayOTHours,
+                RestdayOTPay = restdayOTPay,
+                HolidayOTHours = inp.HolidayOTHours,
+                HolidayOTPay = holidayOTPay,
+
+                SSS = inp.SSS,
+                PhilHealth = inp.PhilHealth,
+                PagIBIG = inp.PagIBIG,
+                SSSRefund = inp.SSSRefund,
+
+                SSSLoan = inp.SSSLoan,
+                CashAdvance = inp.CashAdvance,
+                SSSAdjustment = inp.SSSAdjustment,
+                MealLodging = inp.MealLodging,
+
+                EarnAdjustment = inp.EarnAdjustment,
+                DeductionAdjustment = inp.DeductionAdjustment,
+
                 GrossPay = grossPay,
-                SSS = sss,
-                PhilHealth = philHealth,
-                PagIBIG = pagIBIG,
-                WithholdingTax = withholdingTax,
-                OtherDeductions = otherDeductions,
                 TotalDeductions = totalDeductions,
                 NetPay = netPay,
+
                 Status = PayrollStatus.Computed,
-                Remarks = remarks,
+                Remarks = inp.Remarks,
             };
         }
 
-        /// <summary>Saves a computed PayrollResult. Overwrites existing record for same employee/year/month.</summary>
+        /// <summary>Saves a computed PayrollResult. Overwrites existing for same employee/year/month/period.</summary>
         public PayrollResult Save(PayrollResult result, int userId, int? employeeId)
         {
-            // Check for existing record
-            var existing = _db.PayrollResults
-                .FirstOrDefault(p =>
-                    p.EmployeeId == result.EmployeeId &&
-                    p.Year == result.Year &&
-                    p.Month == result.Month);
+            var existing = _db.PayrollResults.FirstOrDefault(p =>
+                p.EmployeeId == result.EmployeeId &&
+                p.Year == result.Year &&
+                p.Month == result.Month &&
+                p.Period == result.Period);
 
             if (existing != null)
             {
                 if (existing.Status == PayrollStatus.Locked)
                     throw new InvalidOperationException("Payroll is locked and cannot be modified.");
 
-                // Update existing
+                existing.PeriodStart = result.PeriodStart;
+                existing.PeriodEnd = result.PeriodEnd;
                 existing.DaysPresent = result.DaysPresent;
-                existing.OTHours = result.OTHours;
-                existing.VLUsed = result.VLUsed;
-                existing.SLUsed = result.SLUsed;
-                existing.ELUsed = result.ELUsed;
+                existing.RatePerDay = result.RatePerDay;
                 existing.BasicPay = result.BasicPay;
-                existing.OTPay = result.OTPay;
-                existing.LeavePay = result.LeavePay;
-                existing.GrossPay = result.GrossPay;
+                existing.Allowance = result.Allowance;
+
+                existing.LongevityPay = result.LongevityPay;
+                existing.HolidayHours = result.HolidayHours;
+                existing.HolidayPay = result.HolidayPay;
+                existing.NightDifferentialHours = result.NightDifferentialHours;
+                existing.NightDifferentialPay = result.NightDifferentialPay;
+
+                existing.RegularOTHours = result.RegularOTHours;
+                existing.RegularOTPay = result.RegularOTPay;
+                existing.RestdayOTHours = result.RestdayOTHours;
+                existing.RestdayOTPay = result.RestdayOTPay;
+                existing.HolidayOTHours = result.HolidayOTHours;
+                existing.HolidayOTPay = result.HolidayOTPay;
+
                 existing.SSS = result.SSS;
                 existing.PhilHealth = result.PhilHealth;
                 existing.PagIBIG = result.PagIBIG;
-                existing.WithholdingTax = result.WithholdingTax;
-                existing.OtherDeductions = result.OtherDeductions;
+                existing.SSSRefund = result.SSSRefund;
+
+                existing.SSSLoan = result.SSSLoan;
+                existing.CashAdvance = result.CashAdvance;
+                existing.SSSAdjustment = result.SSSAdjustment;
+                existing.MealLodging = result.MealLodging;
+
+                existing.EarnAdjustment = result.EarnAdjustment;
+                existing.DeductionAdjustment = result.DeductionAdjustment;
+
+                existing.GrossPay = result.GrossPay;
                 existing.TotalDeductions = result.TotalDeductions;
                 existing.NetPay = result.NetPay;
                 existing.Status = result.Status;
                 existing.Remarks = result.Remarks;
                 existing.UpdatedAt = DateTime.Now;
-                _db.SaveChanges();
 
+                _db.SaveChanges();
                 _audit.LogPayroll("PAYROLL_UPDATED", "Payroll", employeeId, userId,
-                    existing.PayrollResultId, $"Payroll updated for {result.Year}-{result.Month:D2}");
+                    existing.PayrollResultId,
+                    $"Payroll updated for {result.Year}-{result.Month:D2} Period {result.Period}");
 
                 return existing;
             }
@@ -127,38 +217,34 @@ namespace PayrollPH.Services.Payroll
                 result.CreatedAt = DateTime.Now;
                 _db.PayrollResults.Add(result);
                 _db.SaveChanges();
-
                 _audit.LogPayroll("PAYROLL_SAVED", "Payroll", employeeId, userId,
-                    result.PayrollResultId, $"Payroll saved for {result.Year}-{result.Month:D2}");
+                    result.PayrollResultId,
+                    $"Payroll saved for {result.Year}-{result.Month:D2} Period {result.Period}");
 
                 return result;
             }
         }
 
-        public PayrollResult GetExisting(int employeeId, int year, int month)
-            => _db.PayrollResults
-                .AsNoTracking()
+        public PayrollResult GetExisting(int employeeId, int year, int month, int period)
+            => _db.PayrollResults.AsNoTracking()
                 .FirstOrDefault(p =>
                     p.EmployeeId == employeeId &&
                     p.Year == year &&
-                    p.Month == month);
+                    p.Month == month &&
+                    p.Period == period);
 
         // ── Lock / Unlock ──────────────────────────────────────────────────
 
         public void LockPayroll(int payrollResultId, int userId, int? employeeId)
         {
             var payroll = _db.PayrollResults.Find(payrollResultId);
-            if (payroll == null)
-                throw new InvalidOperationException("Payroll record not found.");
-            if (payroll.Status == PayrollStatus.Locked)
-                throw new InvalidOperationException("Payroll is already locked.");
+            if (payroll == null) throw new InvalidOperationException("Payroll record not found.");
+            if (payroll.Status == PayrollStatus.Locked) throw new InvalidOperationException("Already locked.");
 
             payroll.Status = PayrollStatus.Locked;
             payroll.UpdatedAt = DateTime.Now;
             _db.SaveChanges();
-
-            _audit.LogPayroll("PAYROLL_LOCKED", "Payroll", employeeId, userId,
-                payrollResultId, "Payroll locked");
+            _audit.LogPayroll("PAYROLL_LOCKED", "Payroll", employeeId, userId, payrollResultId, "Payroll locked");
         }
 
         public void UnlockPayroll(int payrollResultId, string remark, int userId, int? employeeId)
@@ -167,26 +253,21 @@ namespace PayrollPH.Services.Payroll
                 throw new InvalidOperationException("Remark is required to unlock payroll.");
 
             var payroll = _db.PayrollResults.Find(payrollResultId);
-            if (payroll == null)
-                throw new InvalidOperationException("Payroll record not found.");
-            if (payroll.Status != PayrollStatus.Locked)
-                throw new InvalidOperationException("Only locked payroll can be unlocked.");
+            if (payroll == null) throw new InvalidOperationException("Payroll record not found.");
+            if (payroll.Status != PayrollStatus.Locked) throw new InvalidOperationException("Only locked payroll can be unlocked.");
 
             payroll.Status = PayrollStatus.Computed;
             payroll.Remarks = remark;
             payroll.UpdatedAt = DateTime.Now;
             _db.SaveChanges();
-
-            _audit.LogPayroll("PAYROLL_UNLOCKED", "Payroll", employeeId, userId,
-                payrollResultId, "Payroll unlocked");
+            _audit.LogPayroll("PAYROLL_UNLOCKED", "Payroll", employeeId, userId, payrollResultId, "Payroll unlocked");
         }
 
         // ── PH Contribution Calculators ────────────────────────────────────
 
-        /// <summary>SSS Employee Share — 2024 rates (4.5% of MSC, min ₱180, max ₱900)</summary>
+        /// <summary>SSS Employee Share — 4.5% of MSC (2024)</summary>
         public static decimal ComputeSSS(decimal monthlySalary)
         {
-            // SSS Monthly Salary Credit (MSC) brackets — simplified 2024
             decimal msc;
             if (monthlySalary < 4_250) msc = 4_000;
             else if (monthlySalary < 4_750) msc = 4_500;
@@ -222,10 +303,10 @@ namespace PayrollPH.Services.Payroll
             else if (monthlySalary < 19_750) msc = 19_500;
             else msc = 20_000;
 
-            return Math.Round(msc * 0.045m, 2); // 4.5% employee share
+            return Math.Round(msc * 0.045m, 2);
         }
 
-        /// <summary>PhilHealth Employee Share — 2024: 2.5% of basic, min ₱250, max ₱2,500</summary>
+        /// <summary>PhilHealth Employee Share — 2.5% of basic, min ₱250, max ₱2,500 (2024)</summary>
         public static decimal ComputePhilHealth(decimal monthlySalary)
         {
             decimal contribution = monthlySalary * 0.025m;
@@ -234,23 +315,8 @@ namespace PayrollPH.Services.Payroll
             return Math.Round(contribution, 2);
         }
 
-        /// <summary>Pag-IBIG Employee Share — 2%  of salary, max ₱200</summary>
+        /// <summary>Pag-IBIG Employee Share — 2% of salary, max ₱200</summary>
         public static decimal ComputePagIBIG(decimal monthlySalary)
-        {
-            decimal contribution = monthlySalary * 0.02m;
-            return Math.Round(Math.Min(contribution, 200m), 2);
-        }
-
-        /// <summary>BIR Withholding Tax — TRAIN Law 2023 monthly table</summary>
-        public static decimal ComputeWithholdingTax(decimal monthlyTaxableIncome)
-        {
-            if (monthlyTaxableIncome <= 0) return 0;
-            if (monthlyTaxableIncome <= 20_833) return 0;
-            if (monthlyTaxableIncome <= 33_332) return Math.Round((monthlyTaxableIncome - 20_833) * 0.20m, 2);
-            if (monthlyTaxableIncome <= 66_666) return Math.Round(2_500 + (monthlyTaxableIncome - 33_333) * 0.25m, 2);
-            if (monthlyTaxableIncome <= 166_666) return Math.Round(10_833.33m + (monthlyTaxableIncome - 66_667) * 0.30m, 2);
-            if (monthlyTaxableIncome <= 666_666) return Math.Round(40_833.33m + (monthlyTaxableIncome - 166_667) * 0.32m, 2);
-            return Math.Round(200_833.33m + (monthlyTaxableIncome - 666_667) * 0.35m, 2);
-        }
+            => Math.Round(Math.Min(monthlySalary * 0.02m, 200m), 2);
     }
 }

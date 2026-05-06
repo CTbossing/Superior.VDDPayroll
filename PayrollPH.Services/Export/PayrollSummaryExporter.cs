@@ -46,14 +46,14 @@ namespace PayrollPH.Services.Export
                     {
                         // ── Pre-compute totals (outer scope for both tables) ──
                         decimal totalBasic = records.Sum(r => r.Payroll.BasicPay);
-                        decimal totalOT = records.Sum(r => r.Payroll.OTPay);
-                        decimal totalLeave = records.Sum(r => r.Payroll.LeavePay);
+                        decimal totalOT = records.Sum(r => r.Payroll.RegularOTPay + r.Payroll.RestdayOTPay + r.Payroll.HolidayOTPay);
+                        decimal totalLeave = 0m;
                         decimal totalGross = records.Sum(r => r.Payroll.GrossPay);
                         decimal totalSSS = records.Sum(r => r.Payroll.SSS);
                         decimal totalPH = records.Sum(r => r.Payroll.PhilHealth);
                         decimal totalPag = records.Sum(r => r.Payroll.PagIBIG);
-                        decimal totalTax = records.Sum(r => r.Payroll.WithholdingTax);
-                        decimal totalOther = records.Sum(r => r.Payroll.OtherDeductions);
+                        decimal totalTax = 0m;
+                        decimal totalOther = records.Sum(r => r.Payroll.SSSLoan + r.Payroll.CashAdvance + r.Payroll.SSSAdjustment + r.Payroll.MealLodging);
                         decimal totalDed = records.Sum(r => r.Payroll.TotalDeductions);
                         decimal totalNet = records.Sum(r => r.Payroll.NetPay);
 
@@ -146,14 +146,14 @@ namespace PayrollPH.Services.Export
                                 CellL(emp.FullName ?? "-");
                                 Cell($"{pay.DaysPresent:N1}");
                                 Cell($"{pay.BasicPay:N2}");
-                                Cell($"{pay.OTPay:N2}");
-                                Cell($"{pay.LeavePay:N2}");
+                                Cell($"{(pay.RegularOTPay + pay.RestdayOTPay + pay.HolidayOTPay):N2}");
+                                Cell($"{0m:N2}");
                                 Cell($"{pay.GrossPay:N2}", "#E8F4E8", true, "#155724");
                                 Cell($"{pay.SSS:N2}");
                                 Cell($"{pay.PhilHealth:N2}");
                                 Cell($"{pay.PagIBIG:N2}");
-                                Cell($"{pay.WithholdingTax:N2}");
-                                Cell($"{pay.OtherDeductions:N2}");
+                                Cell($"{0m:N2}");
+                                Cell($"{(pay.SSSLoan + pay.CashAdvance + pay.SSSAdjustment + pay.MealLodging):N2}");
                                 Cell($"{pay.TotalDeductions:N2}", "#FFE8E8", true, "#721C24");
                                 Cell($"{pay.NetPay:N2}", "#E8F4E8", true, "#0D6EFD");
                             }

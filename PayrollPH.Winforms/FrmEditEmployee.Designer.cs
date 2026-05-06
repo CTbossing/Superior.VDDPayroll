@@ -3,7 +3,6 @@
     partial class FrmEditEmployee
     {
         private System.ComponentModel.IContainer components = null;
-
         protected override void Dispose(bool disposing)
         {
             if (disposing && components != null) components.Dispose();
@@ -12,522 +11,145 @@
 
         private void InitializeComponent()
         {
-            txtEmployeeNumber = new TextBox();
-            txtFirstName = new TextBox();
-            txtMiddleName = new TextBox();
-            txtSurname = new TextBox();
-            dtpBirthDate = new DateTimePicker();
-            txtDepartment = new TextBox();
-            txtPosition = new TextBox();
-            cboEmployeeType = new ComboBox();
-            cboTaxStatus = new ComboBox();
-            nudSalary = new NumericUpDown();
-            nudRatePerDay = new NumericUpDown();
-            nudVL = new NumericUpDown();
-            nudSL = new NumericUpDown();
-            cboStatus = new ComboBox();
-            txtRemarks = new TextBox();
-            btnSave = new Button();
-            btnCancel = new Button();
-            pnlHeader = new Panel();
-            lblHeader = new Label();
-            grpPersonal = new GroupBox();
-            lblEmpNo = new Label();
-            lblFirst = new Label();
-            lblMiddle = new Label();
-            lblSurname = new Label();
-            lblBirth = new Label();
-            lblDept = new Label();
-            lblPos = new Label();
-            grpEmployment = new GroupBox();
-            lblType = new Label();
-            lblTax = new Label();
-            lblActive = new Label();
-            grpComp = new GroupBox();
-            lblSal = new Label();
-            lblRate = new Label();
-            lblAutoCalc = new Label();
-            lblVL = new Label();
-            lblSL = new Label();
-            grpRemarks = new GroupBox();
-            ((System.ComponentModel.ISupportInitialize)nudSalary).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudRatePerDay).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudVL).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudSL).BeginInit();
-            pnlHeader.SuspendLayout();
-            grpPersonal.SuspendLayout();
-            grpEmployment.SuspendLayout();
-            grpComp.SuspendLayout();
-            grpRemarks.SuspendLayout();
+            txtEmployeeNumber = new TextBox(); txtFirstName = new TextBox();
+            txtMiddleName = new TextBox(); txtSurname = new TextBox();
+            dtpBirthDate = new DateTimePicker(); txtDepartment = new TextBox();
+            txtPosition = new TextBox(); cboEmployeeType = new ComboBox();
+            cboTaxStatus = new ComboBox(); cboStatus = new ComboBox();
+            cboPayrollType = new ComboBox(); dtpHireDate = new DateTimePicker();
+            nudSalary = new NumericUpDown(); nudRatePerDay = new NumericUpDown();
+            nudVL = new NumericUpDown(); nudSL = new NumericUpDown();
+            nudAllowance = new NumericUpDown(); nudLongevityPay = new NumericUpDown();
+            txtRemarks = new TextBox(); btnSave = new Button(); btnCancel = new Button();
+            pnlHeader = new Panel(); lblHeader = new Label();
+            grpPersonal = new GroupBox(); grpEmployment = new GroupBox();
+            grpComp = new GroupBox(); grpRemarks = new GroupBox();
+
+            foreach (var n in new[] { nudSalary, nudRatePerDay, nudVL, nudSL, nudAllowance, nudLongevityPay })
+                ((System.ComponentModel.ISupportInitialize)n).BeginInit();
             SuspendLayout();
-            // 
-            // txtEmployeeNumber
-            // 
-            txtEmployeeNumber.CharacterCasing = CharacterCasing.Upper;
-            txtEmployeeNumber.Font = new Font("Segoe UI", 9F);
-            txtEmployeeNumber.Location = new Point(160, 26);
-            txtEmployeeNumber.Name = "txtEmployeeNumber";
-            txtEmployeeNumber.Size = new Size(190, 31);
-            txtEmployeeNumber.TabIndex = 1;
-            // 
-            // txtFirstName
-            // 
-            txtFirstName.Font = new Font("Segoe UI", 9F);
-            txtFirstName.Location = new Point(160, 60);
-            txtFirstName.Name = "txtFirstName";
-            txtFirstName.Size = new Size(190, 31);
-            txtFirstName.TabIndex = 3;
-            // 
-            // txtMiddleName
-            // 
-            txtMiddleName.Font = new Font("Segoe UI", 9F);
-            txtMiddleName.Location = new Point(468, 60);
-            txtMiddleName.Name = "txtMiddleName";
-            txtMiddleName.Size = new Size(118, 31);
-            txtMiddleName.TabIndex = 5;
-            // 
-            // txtSurname
-            // 
-            txtSurname.Font = new Font("Segoe UI", 9F);
-            txtSurname.Location = new Point(160, 94);
-            txtSurname.Name = "txtSurname";
-            txtSurname.Size = new Size(190, 31);
-            txtSurname.TabIndex = 7;
-            // 
-            // dtpBirthDate
-            // 
-            dtpBirthDate.Font = new Font("Segoe UI", 9F);
-            dtpBirthDate.Format = DateTimePickerFormat.Short;
-            dtpBirthDate.Location = new Point(160, 128);
-            dtpBirthDate.Name = "dtpBirthDate";
-            dtpBirthDate.Size = new Size(190, 31);
-            dtpBirthDate.TabIndex = 9;
-            // 
-            // txtDepartment
-            // 
-            txtDepartment.Font = new Font("Segoe UI", 9F);
-            txtDepartment.Location = new Point(160, 162);
-            txtDepartment.Name = "txtDepartment";
-            txtDepartment.Size = new Size(190, 31);
-            txtDepartment.TabIndex = 11;
-            // 
-            // txtPosition
-            // 
-            txtPosition.Font = new Font("Segoe UI", 9F);
-            txtPosition.Location = new Point(468, 162);
-            txtPosition.Name = "txtPosition";
-            txtPosition.Size = new Size(118, 31);
-            txtPosition.TabIndex = 13;
-            // 
-            // cboEmployeeType
-            // 
-            cboEmployeeType.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboEmployeeType.Font = new Font("Segoe UI", 9F);
-            cboEmployeeType.Location = new Point(160, 26);
-            cboEmployeeType.Name = "cboEmployeeType";
-            cboEmployeeType.Size = new Size(190, 33);
-            cboEmployeeType.TabIndex = 1;
-            // 
-            // cboTaxStatus
-            // 
-            cboTaxStatus.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboTaxStatus.Font = new Font("Segoe UI", 9F);
-            cboTaxStatus.Location = new Point(468, 26);
-            cboTaxStatus.Name = "cboTaxStatus";
-            cboTaxStatus.Size = new Size(118, 33);
-            cboTaxStatus.TabIndex = 3;
-            // 
-            // nudSalary
-            // 
-            nudSalary.DecimalPlaces = 2;
-            nudSalary.Font = new Font("Segoe UI", 9F);
-            nudSalary.Increment = new decimal(new int[] { 500, 0, 0, 0 });
-            nudSalary.Location = new Point(160, 26);
-            nudSalary.Name = "nudSalary";
-            nudSalary.Size = new Size(190, 31);
-            nudSalary.TabIndex = 1;
-            nudSalary.ThousandsSeparator = true;
-            nudSalary.ValueChanged += nudSalary_ValueChanged;
-            // 
-            // nudRatePerDay
-            // 
-            nudRatePerDay.DecimalPlaces = 2;
-            nudRatePerDay.Font = new Font("Segoe UI", 9F);
-            nudRatePerDay.Increment = new decimal(new int[] { 100, 0, 0, 0 });
-            nudRatePerDay.Location = new Point(160, 60);
-            nudRatePerDay.Name = "nudRatePerDay";
-            nudRatePerDay.Size = new Size(190, 31);
-            nudRatePerDay.TabIndex = 3;
-            nudRatePerDay.ThousandsSeparator = true;
-            // 
-            // nudVL
-            // 
-            nudVL.DecimalPlaces = 2;
-            nudVL.Font = new Font("Segoe UI", 9F);
-            nudVL.Location = new Point(160, 94);
-            nudVL.Name = "nudVL";
-            nudVL.Size = new Size(190, 31);
-            nudVL.TabIndex = 6;
-            // 
-            // nudSL
-            // 
-            nudSL.DecimalPlaces = 2;
-            nudSL.Font = new Font("Segoe UI", 9F);
-            nudSL.Location = new Point(468, 94);
-            nudSL.Name = "nudSL";
-            nudSL.Size = new Size(118, 31);
-            nudSL.TabIndex = 8;
-            // 
-            // cboStatus
-            // 
-            cboStatus.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboStatus.Font = new Font("Segoe UI", 9F);
-            cboStatus.Location = new Point(160, 62);
-            cboStatus.Name = "cboStatus";
-            cboStatus.Size = new Size(186, 29);
-            cboStatus.TabIndex = 5;
-            // 
-            // txtRemarks
-            // 
-            txtRemarks.Font = new Font("Segoe UI", 9F);
-            txtRemarks.ForeColor = Color.FromArgb(40, 40, 40);
-            txtRemarks.Location = new Point(10, 22);
-            txtRemarks.Multiline = true;
-            txtRemarks.Name = "txtRemarks";
-            txtRemarks.ScrollBars = ScrollBars.Vertical;
-            txtRemarks.Size = new Size(570, 52);
-            txtRemarks.TabIndex = 0;
-            // 
-            // btnSave
-            // 
-            btnSave.BackColor = Color.FromArgb(40, 167, 69);
-            btnSave.FlatAppearance.BorderSize = 0;
-            btnSave.FlatStyle = FlatStyle.Flat;
-            btnSave.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnSave.ForeColor = Color.White;
-            btnSave.Location = new Point(342, 578);
-            btnSave.Name = "btnSave";
-            btnSave.Size = new Size(140, 36);
-            btnSave.TabIndex = 5;
-            btnSave.Text = "Save Changes";
-            btnSave.UseVisualStyleBackColor = false;
-            btnSave.Click += btnSave_Click;
-            // 
-            // btnCancel
-            // 
-            btnCancel.BackColor = Color.FromArgb(220, 53, 69);
-            btnCancel.FlatAppearance.BorderSize = 0;
-            btnCancel.FlatStyle = FlatStyle.Flat;
-            btnCancel.Font = new Font("Segoe UI", 9F);
-            btnCancel.ForeColor = Color.White;
-            btnCancel.Location = new Point(491, 578);
-            btnCancel.Name = "btnCancel";
-            btnCancel.Size = new Size(105, 36);
-            btnCancel.TabIndex = 6;
-            btnCancel.Text = "Cancel";
-            btnCancel.UseVisualStyleBackColor = false;
-            btnCancel.Click += btnCancel_Click;
-            // 
-            // pnlHeader
-            // 
-            pnlHeader.BackColor = Color.FromArgb(0, 122, 204);
-            pnlHeader.Controls.Add(lblHeader);
-            pnlHeader.Location = new Point(0, 0);
-            pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(620, 52);
-            pnlHeader.TabIndex = 0;
-            // 
-            // lblHeader
-            // 
-            lblHeader.AutoSize = true;
-            lblHeader.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            lblHeader.ForeColor = Color.White;
-            lblHeader.Location = new Point(16, 12);
-            lblHeader.Name = "lblHeader";
-            lblHeader.Size = new Size(277, 36);
-            lblHeader.TabIndex = 0;
-            lblHeader.Text = "Edit Employee Details";
-            // 
-            // grpPersonal
-            // 
-            grpPersonal.Controls.Add(lblEmpNo);
-            grpPersonal.Controls.Add(txtEmployeeNumber);
-            grpPersonal.Controls.Add(lblFirst);
-            grpPersonal.Controls.Add(txtFirstName);
-            grpPersonal.Controls.Add(lblMiddle);
-            grpPersonal.Controls.Add(txtMiddleName);
-            grpPersonal.Controls.Add(lblSurname);
-            grpPersonal.Controls.Add(txtSurname);
-            grpPersonal.Controls.Add(lblBirth);
-            grpPersonal.Controls.Add(dtpBirthDate);
-            grpPersonal.Controls.Add(lblDept);
-            grpPersonal.Controls.Add(txtDepartment);
-            grpPersonal.Controls.Add(lblPos);
-            grpPersonal.Controls.Add(txtPosition);
-            grpPersonal.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            grpPersonal.Location = new Point(10, 62);
-            grpPersonal.Name = "grpPersonal";
-            grpPersonal.Size = new Size(595, 168);
-            grpPersonal.TabIndex = 1;
-            grpPersonal.TabStop = false;
-            grpPersonal.Text = "Personal Information";
-            // 
-            // lblEmpNo
-            // 
-            lblEmpNo.Font = new Font("Segoe UI", 9F);
-            lblEmpNo.Location = new Point(12, 28);
-            lblEmpNo.Name = "lblEmpNo";
-            lblEmpNo.Size = new Size(145, 23);
-            lblEmpNo.TabIndex = 0;
-            lblEmpNo.Text = "Employee No. *";
-            // 
-            // lblFirst
-            // 
-            lblFirst.Font = new Font("Segoe UI", 9F);
-            lblFirst.Location = new Point(12, 62);
-            lblFirst.Name = "lblFirst";
-            lblFirst.Size = new Size(145, 23);
-            lblFirst.TabIndex = 2;
-            lblFirst.Text = "First Name *";
-            // 
-            // lblMiddle
-            // 
-            lblMiddle.Font = new Font("Segoe UI", 9F);
-            lblMiddle.Location = new Point(365, 62);
-            lblMiddle.Name = "lblMiddle";
-            lblMiddle.Size = new Size(100, 23);
-            lblMiddle.TabIndex = 4;
-            lblMiddle.Text = "Middle Name";
-            // 
-            // lblSurname
-            // 
-            lblSurname.Font = new Font("Segoe UI", 9F);
-            lblSurname.Location = new Point(12, 96);
-            lblSurname.Name = "lblSurname";
-            lblSurname.Size = new Size(145, 23);
-            lblSurname.TabIndex = 6;
-            lblSurname.Text = "Surname *";
-            // 
-            // lblBirth
-            // 
-            lblBirth.Font = new Font("Segoe UI", 9F);
-            lblBirth.Location = new Point(12, 130);
-            lblBirth.Name = "lblBirth";
-            lblBirth.Size = new Size(145, 23);
-            lblBirth.TabIndex = 8;
-            lblBirth.Text = "Birth Date";
-            // 
-            // lblDept
-            // 
-            lblDept.Font = new Font("Segoe UI", 9F);
-            lblDept.Location = new Point(12, 164);
-            lblDept.Name = "lblDept";
-            lblDept.Size = new Size(145, 23);
-            lblDept.TabIndex = 10;
-            lblDept.Text = "Department *";
-            // 
-            // lblPos
-            // 
-            lblPos.Font = new Font("Segoe UI", 9F);
-            lblPos.Location = new Point(365, 164);
-            lblPos.Name = "lblPos";
-            lblPos.Size = new Size(100, 23);
-            lblPos.TabIndex = 12;
-            lblPos.Text = "Position *";
-            // 
-            // grpEmployment
-            // 
-            grpEmployment.Controls.Add(lblType);
-            grpEmployment.Controls.Add(cboEmployeeType);
-            grpEmployment.Controls.Add(lblTax);
-            grpEmployment.Controls.Add(cboTaxStatus);
-            grpEmployment.Controls.Add(lblActive);
-            grpEmployment.Controls.Add(cboStatus);
-            grpEmployment.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            grpEmployment.Location = new Point(10, 240);
-            grpEmployment.Name = "grpEmployment";
-            grpEmployment.Size = new Size(595, 97);
-            grpEmployment.TabIndex = 2;
-            grpEmployment.TabStop = false;
-            grpEmployment.Text = "Employment Details";
-            // 
-            // lblType
-            // 
-            lblType.Font = new Font("Segoe UI", 9F);
-            lblType.Location = new Point(12, 28);
-            lblType.Name = "lblType";
-            lblType.Size = new Size(145, 23);
-            lblType.TabIndex = 0;
-            lblType.Text = "Employee Type *";
-            // 
-            // lblTax
-            // 
-            lblTax.Font = new Font("Segoe UI", 9F);
-            lblTax.Location = new Point(365, 28);
-            lblTax.Name = "lblTax";
-            lblTax.Size = new Size(100, 23);
-            lblTax.TabIndex = 2;
-            lblTax.Text = "Tax Status *";
-            // 
-            // lblActive
-            // 
-            lblActive.Font = new Font("Segoe UI", 9F);
-            lblActive.Location = new Point(12, 63);
-            lblActive.Name = "lblActive";
-            lblActive.Size = new Size(145, 23);
-            lblActive.TabIndex = 4;
-            lblActive.Text = "Active Status";
-            // 
-            // grpComp
-            // 
-            grpComp.Controls.Add(lblSal);
-            grpComp.Controls.Add(nudSalary);
-            grpComp.Controls.Add(lblRate);
-            grpComp.Controls.Add(nudRatePerDay);
-            grpComp.Controls.Add(lblAutoCalc);
-            grpComp.Controls.Add(lblVL);
-            grpComp.Controls.Add(nudVL);
-            grpComp.Controls.Add(lblSL);
-            grpComp.Controls.Add(nudSL);
-            grpComp.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            grpComp.Location = new Point(10, 336);
-            grpComp.Name = "grpComp";
-            grpComp.Size = new Size(595, 140);
-            grpComp.TabIndex = 3;
-            grpComp.TabStop = false;
-            grpComp.Text = "Compensation & Leave Credits";
-            // 
-            // lblSal
-            // 
-            lblSal.Font = new Font("Segoe UI", 9F);
-            lblSal.Location = new Point(12, 28);
-            lblSal.Name = "lblSal";
-            lblSal.Size = new Size(145, 23);
-            lblSal.TabIndex = 0;
-            lblSal.Text = "Monthly Salary *";
-            // 
-            // lblRate
-            // 
-            lblRate.Font = new Font("Segoe UI", 9F);
-            lblRate.Location = new Point(12, 62);
-            lblRate.Name = "lblRate";
-            lblRate.Size = new Size(145, 23);
-            lblRate.TabIndex = 2;
-            lblRate.Text = "Rate Per Day *";
-            // 
-            // lblAutoCalc
-            // 
-            lblAutoCalc.AutoSize = true;
-            lblAutoCalc.Font = new Font("Segoe UI", 7.5F, FontStyle.Italic);
-            lblAutoCalc.ForeColor = Color.Gray;
-            lblAutoCalc.Location = new Point(160, 64);
-            lblAutoCalc.Name = "lblAutoCalc";
-            lblAutoCalc.Size = new Size(228, 20);
-            lblAutoCalc.TabIndex = 4;
-            lblAutoCalc.Text = "(auto-computed from salary ÷ 22)";
-            // 
-            // lblVL
-            // 
-            lblVL.Font = new Font("Segoe UI", 9F);
-            lblVL.Location = new Point(12, 96);
-            lblVL.Name = "lblVL";
-            lblVL.Size = new Size(145, 23);
-            lblVL.TabIndex = 5;
-            lblVL.Text = "VL Credits";
-            // 
-            // lblSL
-            // 
-            lblSL.Font = new Font("Segoe UI", 9F);
-            lblSL.Location = new Point(365, 96);
-            lblSL.Name = "lblSL";
-            lblSL.Size = new Size(100, 23);
-            lblSL.TabIndex = 7;
-            lblSL.Text = "SL Credits";
-            // 
-            // grpRemarks
-            // 
+
+            var f9 = new System.Drawing.Font("Segoe UI", 9F);
+            var f9b = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+
+            int lx = 12, lw = 145, fx = 160, fw = 200, rLx = 368, rLw = 100, rFx = 472, rFw = 115;
+            int ch = 20, rh = 22, pad = 18;
+
+            System.Windows.Forms.Control Lbl(string t, int x, int y, int w = 145) =>
+                new Label { Text = t, Left = x, Top = y + 2, Width = w, Height = ch, Font = f9, AutoSize = false };
+            void Pos(System.Windows.Forms.Control c, int x, int y, int w) { c.Left = x; c.Top = y; c.Width = w; c.Height = ch; }
+
+            // ── Header ────────────────────────────────────────────────────
+            pnlHeader.BackColor = System.Drawing.Color.FromArgb(0, 122, 204);
+            pnlHeader.Location = new System.Drawing.Point(0, 0); pnlHeader.Size = new System.Drawing.Size(620, 48);
+            lblHeader.AutoSize = true; lblHeader.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            lblHeader.ForeColor = System.Drawing.Color.White; lblHeader.Location = new System.Drawing.Point(14, 12);
+            lblHeader.Text = "Edit Employee Details"; pnlHeader.Controls.Add(lblHeader);
+
+            // ── grpPersonal ───────────────────────────────────────────────
+            txtEmployeeNumber.Font = f9; txtEmployeeNumber.CharacterCasing = CharacterCasing.Upper;
+            Pos(txtEmployeeNumber, fx, pad, fw); txtEmployeeNumber.TabIndex = 1;
+            txtFirstName.Font = f9; Pos(txtFirstName, fx, pad + rh, fw); txtFirstName.TabIndex = 3;
+            txtMiddleName.Font = f9; Pos(txtMiddleName, rFx, pad + rh, rFw); txtMiddleName.TabIndex = 5;
+            txtSurname.Font = f9; Pos(txtSurname, fx, pad + rh * 2, fw); txtSurname.TabIndex = 7;
+            dtpBirthDate.Font = f9; dtpBirthDate.Format = DateTimePickerFormat.Short;
+            Pos(dtpBirthDate, fx, pad + rh * 3, fw); dtpBirthDate.TabIndex = 9;
+            txtDepartment.Font = f9; Pos(txtDepartment, fx, pad + rh * 4, fw); txtDepartment.TabIndex = 11;
+            txtPosition.Font = f9; Pos(txtPosition, rFx, pad + rh * 4, rFw); txtPosition.TabIndex = 13;
+
+            int grpPH = pad + rh * 4 + ch + 10;
+            grpPersonal.Text = "Personal Information"; grpPersonal.Font = f9b;
+            grpPersonal.Location = new System.Drawing.Point(10, 56); grpPersonal.Size = new System.Drawing.Size(597, grpPH);
+            grpPersonal.Controls.AddRange(new System.Windows.Forms.Control[]{
+                Lbl("Employee No.",lx,pad), txtEmployeeNumber,
+                Lbl("First Name *",lx,pad+rh), txtFirstName, Lbl("Middle Name",rLx,pad+rh,rLw), txtMiddleName,
+                Lbl("Surname *",lx,pad+rh*2), txtSurname,
+                Lbl("Birth Date",lx,pad+rh*3), dtpBirthDate,
+                Lbl("Department *",lx,pad+rh*4), txtDepartment, Lbl("Position *",rLx,pad+rh*4,rLw), txtPosition,
+            });
+
+            // ── grpEmployment ─────────────────────────────────────────────
+            cboEmployeeType.DropDownStyle = ComboBoxStyle.DropDownList; cboEmployeeType.Font = f9;
+            Pos(cboEmployeeType, fx, pad, fw); cboEmployeeType.TabIndex = 1;
+            cboTaxStatus.DropDownStyle = ComboBoxStyle.DropDownList; cboTaxStatus.Font = f9;
+            Pos(cboTaxStatus, rFx, pad, rFw); cboTaxStatus.TabIndex = 3;
+            cboStatus.DropDownStyle = ComboBoxStyle.DropDownList; cboStatus.Font = f9; cboStatus.Name = "cboStatus";
+            Pos(cboStatus, fx, pad + rh, fw); cboStatus.TabIndex = 5;
+            cboPayrollType.DropDownStyle = ComboBoxStyle.DropDownList; cboPayrollType.Font = f9; cboPayrollType.Name = "cboPayrollType";
+            Pos(cboPayrollType, rFx, pad + rh, rFw); cboPayrollType.TabIndex = 7;
+            dtpHireDate.Font = f9; dtpHireDate.Format = DateTimePickerFormat.Short; dtpHireDate.Name = "dtpHireDate";
+            Pos(dtpHireDate, fx, pad + rh * 2, fw); dtpHireDate.TabIndex = 9;
+
+            int grpEH = pad + rh * 2 + ch + 10, grpETop = 56 + grpPH + 6;
+            grpEmployment.Text = "Employment Details"; grpEmployment.Font = f9b;
+            grpEmployment.Location = new System.Drawing.Point(10, grpETop); grpEmployment.Size = new System.Drawing.Size(597, grpEH);
+            grpEmployment.Controls.AddRange(new System.Windows.Forms.Control[]{
+                Lbl("Employee Type *",lx,pad), cboEmployeeType, Lbl("Tax Status *",rLx,pad,rLw), cboTaxStatus,
+                Lbl("Employment Status *",lx,pad+rh), cboStatus, Lbl("Payroll Type",rLx,pad+rh,rLw), cboPayrollType,
+                Lbl("Hire Date",lx,pad+rh*2), dtpHireDate,
+            });
+
+            // ── grpComp ───────────────────────────────────────────────────
+            nudSalary.DecimalPlaces = 2; nudSalary.Font = f9; nudSalary.ThousandsSeparator = true; nudSalary.Increment = 500;
+            Pos(nudSalary, fx, pad, fw); nudSalary.TabIndex = 1; nudSalary.ValueChanged += nudSalary_ValueChanged;
+            nudRatePerDay.DecimalPlaces = 2; nudRatePerDay.Font = f9; nudRatePerDay.ThousandsSeparator = true;
+            Pos(nudRatePerDay, fx, pad + rh, fw); nudRatePerDay.TabIndex = 3;
+            nudVL.DecimalPlaces = 2; nudVL.Font = f9; Pos(nudVL, fx, pad + rh * 2, fw); nudVL.TabIndex = 5;
+            nudSL.DecimalPlaces = 2; nudSL.Font = f9; Pos(nudSL, rFx, pad + rh * 2, rFw); nudSL.TabIndex = 7;
+            nudAllowance.DecimalPlaces = 2; nudAllowance.Font = f9; nudAllowance.ThousandsSeparator = true; nudAllowance.Name = "nudAllowance";
+            Pos(nudAllowance, fx, pad + rh * 3, fw); nudAllowance.TabIndex = 9;
+            nudLongevityPay.DecimalPlaces = 2; nudLongevityPay.Font = f9; nudLongevityPay.ThousandsSeparator = true; nudLongevityPay.Name = "nudLongevityPay";
+            Pos(nudLongevityPay, rFx, pad + rh * 3, rFw); nudLongevityPay.TabIndex = 11;
+
+            int grpCH = pad + rh * 3 + ch + 10, grpCTop = grpETop + grpEH + 6;
+            grpComp.Text = "Compensation & Leave Credits"; grpComp.Font = f9b;
+            grpComp.Location = new System.Drawing.Point(10, grpCTop); grpComp.Size = new System.Drawing.Size(597, grpCH);
+            grpComp.Controls.AddRange(new System.Windows.Forms.Control[]{
+                Lbl("Monthly Salary *",lx,pad), nudSalary,
+                Lbl("Rate Per Day",lx,pad+rh), nudRatePerDay,
+                Lbl("VL Credits",lx,pad+rh*2), nudVL, Lbl("SL Credits",rLx,pad+rh*2,rLw), nudSL,
+                Lbl("Allowance",lx,pad+rh*3), nudAllowance, Lbl("Longevity Pay",rLx,pad+rh*3,rLw), nudLongevityPay,
+            });
+
+            // ── grpRemarks ────────────────────────────────────────────────
+            txtRemarks.Font = f9; txtRemarks.Multiline = true; txtRemarks.Name = "txtRemarks";
+            txtRemarks.Location = new System.Drawing.Point(12, 18); txtRemarks.Size = new System.Drawing.Size(569, 44); txtRemarks.TabIndex = 1;
+            int grpRTop = grpCTop + grpCH + 6;
+            grpRemarks.Text = "Edit Remarks *  (required — reason for editing)"; grpRemarks.Font = f9b;
+            grpRemarks.Location = new System.Drawing.Point(10, grpRTop); grpRemarks.Size = new System.Drawing.Size(597, 74);
             grpRemarks.Controls.Add(txtRemarks);
-            grpRemarks.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            grpRemarks.ForeColor = Color.FromArgb(180, 0, 0);
-            grpRemarks.Location = new Point(10, 486);
-            grpRemarks.Name = "grpRemarks";
-            grpRemarks.Size = new Size(595, 80);
-            grpRemarks.TabIndex = 4;
-            grpRemarks.TabStop = false;
-            grpRemarks.Text = "Edit Remarks *  (required — reason for editing)";
-            // 
-            // FrmEditEmployee
-            // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(620, 700);
-            Controls.Add(pnlHeader);
-            Controls.Add(grpPersonal);
-            Controls.Add(grpEmployment);
-            Controls.Add(grpComp);
-            Controls.Add(grpRemarks);
-            Controls.Add(btnSave);
-            Controls.Add(btnCancel);
-            MaximizeBox = false;
-            MinimizeBox = false;
-            Name = "FrmEditEmployee";
-            StartPosition = FormStartPosition.CenterParent;
-            Text = "Edit Employee";
-            ((System.ComponentModel.ISupportInitialize)nudSalary).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudRatePerDay).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudVL).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudSL).EndInit();
-            pnlHeader.ResumeLayout(false);
-            pnlHeader.PerformLayout();
-            grpPersonal.ResumeLayout(false);
-            grpPersonal.PerformLayout();
-            grpEmployment.ResumeLayout(false);
-            grpEmployment.PerformLayout();
-            grpComp.ResumeLayout(false);
-            grpComp.PerformLayout();
-            grpRemarks.ResumeLayout(false);
-            grpRemarks.PerformLayout();
+
+            // ── Buttons ───────────────────────────────────────────────────
+            int btnTop = grpRTop + 74 + 8;
+            btnSave.BackColor = System.Drawing.Color.FromArgb(40, 167, 69); btnSave.FlatStyle = FlatStyle.Flat; btnSave.FlatAppearance.BorderSize = 0;
+            btnSave.Font = f9b; btnSave.ForeColor = System.Drawing.Color.White;
+            btnSave.Location = new System.Drawing.Point(372, btnTop); btnSave.Size = new System.Drawing.Size(130, 30);
+            btnSave.Text = "Save Changes"; btnSave.Click += btnSave_Click;
+            btnCancel.BackColor = System.Drawing.Color.FromArgb(220, 53, 69); btnCancel.FlatStyle = FlatStyle.Flat; btnCancel.FlatAppearance.BorderSize = 0;
+            btnCancel.Font = f9; btnCancel.ForeColor = System.Drawing.Color.White;
+            btnCancel.Location = new System.Drawing.Point(510, btnTop); btnCancel.Size = new System.Drawing.Size(97, 30);
+            btnCancel.Text = "Cancel"; btnCancel.Click += btnCancel_Click;
+
+            // ── Form ──────────────────────────────────────────────────────
+            AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F); AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new System.Drawing.Size(620, btnTop + 30 + 10);
+            Controls.AddRange(new System.Windows.Forms.Control[] { pnlHeader, grpPersonal, grpEmployment, grpComp, grpRemarks, btnSave, btnCancel });
+            FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false; MinimizeBox = false;
+            StartPosition = FormStartPosition.CenterParent; Text = "Edit Employee"; Name = "FrmEditEmployee";
+
+            foreach (var n in new[] { nudSalary, nudRatePerDay, nudVL, nudSL, nudAllowance, nudLongevityPay })
+                ((System.ComponentModel.ISupportInitialize)n).EndInit();
             ResumeLayout(false);
         }
 
-        // ── Control declarations ──────────────────────────────────────────
-        private System.Windows.Forms.TextBox txtEmployeeNumber;
-        private System.Windows.Forms.TextBox txtFirstName;
-        private System.Windows.Forms.TextBox txtMiddleName;
-        private System.Windows.Forms.TextBox txtSurname;
-        private System.Windows.Forms.DateTimePicker dtpBirthDate;
-        private System.Windows.Forms.TextBox txtDepartment;
-        private System.Windows.Forms.TextBox txtPosition;
-        private System.Windows.Forms.ComboBox cboEmployeeType;
-        private System.Windows.Forms.ComboBox cboTaxStatus;
-        private System.Windows.Forms.NumericUpDown nudSalary;
-        private System.Windows.Forms.NumericUpDown nudRatePerDay;
-        private System.Windows.Forms.NumericUpDown nudVL;
-        private System.Windows.Forms.NumericUpDown nudSL;
-        private System.Windows.Forms.ComboBox cboStatus;
-        private System.Windows.Forms.TextBox txtRemarks;
-        private System.Windows.Forms.Button btnSave;
-        private System.Windows.Forms.Button btnCancel;
-        private Panel pnlHeader;
-        private Label lblHeader;
-        private GroupBox grpPersonal;
-        private Label lblEmpNo;
-        private Label lblFirst;
-        private Label lblMiddle;
-        private Label lblSurname;
-        private Label lblBirth;
-        private Label lblDept;
-        private Label lblPos;
-        private GroupBox grpEmployment;
-        private Label lblType;
-        private Label lblTax;
-        private Label lblActive;
-        private GroupBox grpComp;
-        private Label lblSal;
-        private Label lblRate;
-        private Label lblAutoCalc;
-        private Label lblVL;
-        private Label lblSL;
-        private GroupBox grpRemarks;
+        private TextBox txtEmployeeNumber, txtFirstName, txtMiddleName, txtSurname, txtDepartment, txtPosition, txtRemarks;
+        private DateTimePicker dtpBirthDate, dtpHireDate;
+        private ComboBox cboEmployeeType, cboTaxStatus, cboStatus, cboPayrollType;
+        private NumericUpDown nudSalary, nudRatePerDay, nudVL, nudSL, nudAllowance, nudLongevityPay;
+        private Button btnSave, btnCancel;
+        private System.Windows.Forms.Panel pnlHeader; private System.Windows.Forms.Label lblHeader;
+        private GroupBox grpPersonal, grpEmployment, grpComp, grpRemarks;
+        private Label lblActive, lblEmpNo, lblFirst, lblMiddle, lblSurname, lblBirth, lblDept, lblPos;
+        private Label lblType, lblTax, lblSal, lblRate, lblAutoCalc, lblVL, lblSL;
     }
 }

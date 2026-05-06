@@ -1,4 +1,5 @@
-﻿using PayrollPH.Data;
+﻿using PayrollPH.Common.Enums;
+using PayrollPH.Data;
 using PayrollPH.Data.Entities;
 using PayrollPH.Services.Payroll;
 using PayrollPH.WinForms;
@@ -15,7 +16,6 @@ namespace PayrollPH.Winforms
         private PayrollResult _computed;
 
         public FrmPayrollComputation() { InitializeComponent(); }
-
         public FrmPayrollComputation(PayrollDbContext db, int employeeId) : this()
         {
             _db = db;
@@ -28,13 +28,10 @@ namespace PayrollPH.Winforms
             _employee = _db.Employees.Find(_employeeId);
             if (_employee == null)
             {
-                MessageBox.Show("Employee not found.", "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-                this.Close();
-                return;
+                MessageBox.Show("Employee not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Close(); return;
             }
 
-            // Employee banner
             lblEmpName.Text = _employee.FullName;
             lblEmpNo.Text = _employee.EmployeeNumber;
             lblDept.Text = _employee.Department;
@@ -42,46 +39,94 @@ namespace PayrollPH.Winforms
             lblSalary.Text = $"₱{_employee.MonthlyBasicSalary:N2}";
             lblRateDay.Text = $"₱{_employee.RatePerDay:N2}";
             lblTaxStatus.Text = _employee.TaxStatus;
+            lblPayrollType.Text = _employee.PayrollType == PayrollType.SemiMonthly
+                ? "Semi-Monthly" : "Monthly";
 
-            // ── Detach events during setup ─────────────────────────────
-            cboYear.SelectedIndexChanged -= cboYear_SelectedIndexChanged;
-            cboMonth.SelectedIndexChanged -= cboMonth_SelectedIndexChanged;
+            // Suppress events during setup
+            cboYear.SelectedIndexChanged -= OnPeriodChanged;
+            cboMonth.SelectedIndexChanged -= OnPeriodChanged;
+            cboPeriod.SelectedIndexChanged -= OnPeriodChanged;
 
-            // ── Populate year items ────────────────────────────────────
             cboYear.Items.Clear();
             for (int yr = DateTime.Now.Year - 2; yr <= DateTime.Now.Year + 1; yr++)
                 cboYear.Items.Add(yr);
 
-            // ── Populate month items ───────────────────────────────────
+            string[] months = { "January","February","March","April","May","June",
+                "July","August","September","October","November","December" };
             cboMonth.Items.Clear();
-            string[] monthNames = {
-                "January","February","March","April","May","June",
-                "July","August","September","October","November","December"
-            };
-            foreach (var mn in monthNames)
-                cboMonth.Items.Add(mn);
+            foreach (var m in months) cboMonth.Items.Add(m);
 
-            // ── Set default period = current month/year ────────────────
+            cboPeriod.Items.Clear();
+            if (_employee.PayrollType == PayrollType.SemiMonthly)
+            {
+                cboPeriod.Items.Add("Period 1  (1st – 15th)");
+                cboPeriod.Items.Add("Period 2  (16th – End)");
+                cboPeriod.Visible = true;
+                lblPeriodLbl.Visible = true;
+            }
+            else
+            {
+                cboPeriod.Items.Add("Full Month");
+                cboPeriod.Visible = false;
+                lblPeriodLbl.Visible = false;
+            }
+
             cboYear.SelectedItem = DateTime.Now.Year;
             cboMonth.SelectedIndex = DateTime.Now.Month - 1;
+            cboPeriod.SelectedIndex = 0;
 
-            // ── Reattach events ────────────────────────────────────────
-            cboYear.SelectedIndexChanged += cboYear_SelectedIndexChanged;
-            cboMonth.SelectedIndexChanged += cboMonth_SelectedIndexChanged;
+            cboYear.SelectedIndexChanged += OnPeriodChanged;
+            cboMonth.SelectedIndexChanged += OnPeriodChanged;
+            cboPeriod.SelectedIndexChanged += OnPeriodChanged;
 
             PreFillContributions();
+            UpdatePeriodDates();
             LoadExistingPayroll();
         }
 
-        private int SelectedMonth => cboMonth.SelectedIndex + 1; // convert 0-based to 1-based
+        // ── Period helpers ─────────────────────────────────────────────────
+
         private int SelectedYear => cboYear.SelectedItem != null ? (int)cboYear.SelectedItem : DateTime.Now.Year;
+        private int SelectedMonth => cboMonth.SelectedIndex + 1;
+        private int SelectedPeriod => cboPeriod.SelectedIndex + 1;
+
+        private void OnPeriodChanged(object sender, EventArgs e)
+        {
+            UpdatePeriodDates();
+            LoadExistingPayroll();
+        }
+
+        private void UpdatePeriodDates()
+        {
+            if (cboYear.SelectedItem == null || cboMonth.SelectedIndex < 0) return;
+            int y = SelectedYear, m = SelectedMonth;
+            int daysInMonth = DateTime.DaysInMonth(y, m);
+
+            if (_employee.PayrollType == PayrollType.SemiMonthly && SelectedPeriod == 1)
+            {
+                dtpStart.Value = new DateTime(y, m, 1);
+                dtpEnd.Value = new DateTime(y, m, 15);
+            }
+            else if (_employee.PayrollType == PayrollType.SemiMonthly && SelectedPeriod == 2)
+            {
+                dtpStart.Value = new DateTime(y, m, 16);
+                dtpEnd.Value = new DateTime(y, m, daysInMonth);
+            }
+            else
+            {
+                dtpStart.Value = new DateTime(y, m, 1);
+                dtpEnd.Value = new DateTime(y, m, daysInMonth);
+            }
+        }
 
         private void PreFillContributions()
         {
             if (_employee == null) return;
-            txtSSS.Text = PayrollService.ComputeSSS(_employee.MonthlyBasicSalary).ToString("N2");
-            txtPhilHealth.Text = PayrollService.ComputePhilHealth(_employee.MonthlyBasicSalary).ToString("N2");
-            txtPagIBIG.Text = PayrollService.ComputePagIBIG(_employee.MonthlyBasicSalary).ToString("N2");
+            // For semi-monthly, gov deductions are taken every period
+            decimal divisor = _employee.PayrollType == PayrollType.SemiMonthly ? 2m : 1m;
+            txtSSS.Text = Math.Round(PayrollService.ComputeSSS(_employee.MonthlyBasicSalary) / divisor, 2).ToString("N2");
+            txtPhilHealth.Text = Math.Round(PayrollService.ComputePhilHealth(_employee.MonthlyBasicSalary) / divisor, 2).ToString("N2");
+            txtPagIBIG.Text = Math.Round(PayrollService.ComputePagIBIG(_employee.MonthlyBasicSalary) / divisor, 2).ToString("N2");
         }
 
         private void LoadExistingPayroll()
@@ -89,56 +134,72 @@ namespace PayrollPH.Winforms
             if (cboYear.SelectedItem == null || cboMonth.SelectedIndex < 0) return;
 
             var svc = new PayrollService(_db);
-            var existing = svc.GetExisting(_employeeId, SelectedYear, SelectedMonth);
+            var existing = svc.GetExisting(_employeeId, SelectedYear, SelectedMonth, SelectedPeriod);
+
             if (existing == null)
             {
-                // Reset to defaults for new period
-                nudDaysPresent.Value = 0;
-                nudOTHours.Value = 0;
-                nudVL.Value = 0;
-                nudSL.Value = 0;
-                nudEL.Value = 0;
-                txtOtherDeductions.Text = "0.00";
-                txtWithholdingTax.Text = "0.00";
-                txtRemarks.Text = string.Empty;
-                lblBasicPay.Text = "₱0.00";
-                lblOTPay.Text = "₱0.00";
-                lblLeavePay.Text = "₱0.00";
-                lblGrossPay.Text = "₱0.00";
-                lblTotalDeductions.Text = "₱0.00";
-                lblNetPay.Text = "₱0.00";
-                lblStatus.Text = string.Empty;
-                btnSave.Enabled = false;
+                ResetInputs();
                 PreFillContributions();
+                nudAllowance.Value = _employee.Allowance;
                 return;
             }
 
-            // Populate inputs
+            // Populate inputs from existing
             nudDaysPresent.Value = Math.Min(existing.DaysPresent, nudDaysPresent.Maximum);
-            nudOTHours.Value = Math.Min(existing.OTHours, nudOTHours.Maximum);
-            nudVL.Value = Math.Min(existing.VLUsed, nudVL.Maximum);
-            nudSL.Value = Math.Min(existing.SLUsed, nudSL.Maximum);
-            nudEL.Value = Math.Min(existing.ELUsed, nudEL.Maximum);
+            nudAllowance.Value = Math.Min(existing.Allowance, nudAllowance.Maximum);
+
+            nudHolidayHours.Value = Math.Min(existing.HolidayHours, nudHolidayHours.Maximum);
+            nudNDHours.Value = Math.Min(existing.NightDifferentialHours, nudNDHours.Maximum);
+
+            nudRegOTHours.Value = Math.Min(existing.RegularOTHours, nudRegOTHours.Maximum);
+            nudRstOTHours.Value = Math.Min(existing.RestdayOTHours, nudRstOTHours.Maximum);
+            nudHolOTHours.Value = Math.Min(existing.HolidayOTHours, nudHolOTHours.Maximum);
+
             txtSSS.Text = existing.SSS.ToString("N2");
             txtPhilHealth.Text = existing.PhilHealth.ToString("N2");
             txtPagIBIG.Text = existing.PagIBIG.ToString("N2");
-            txtWithholdingTax.Text = existing.WithholdingTax.ToString("N2");
-            txtOtherDeductions.Text = existing.OtherDeductions.ToString("N2");
+            txtSSSRefund.Text = existing.SSSRefund.ToString("N2");
+
+            txtSSSLoan.Text = existing.SSSLoan.ToString("N2");
+            txtCashAdvance.Text = existing.CashAdvance.ToString("N2");
+            txtSSSAdjustment.Text = existing.SSSAdjustment.ToString("N2");
+            txtMealLodging.Text = existing.MealLodging.ToString("N2");
+
+            txtEarnAdjust.Text = existing.EarnAdjustment.ToString("N2");
+            txtDeductAdjust.Text = existing.DeductionAdjustment.ToString("N2");
+
             txtRemarks.Text = existing.Remarks ?? string.Empty;
 
-            DisplayResults(existing);
+            dtpStart.Value = existing.PeriodStart;
+            dtpEnd.Value = existing.PeriodEnd;
 
+            DisplayResults(existing);
             bool locked = existing.Status == PayrollStatus.Locked;
             lblStatus.Text = $"Status: {existing.Status}";
-            lblStatus.ForeColor = locked
-                ? System.Drawing.Color.Red
-                : System.Drawing.Color.DarkGreen;
+            lblStatus.ForeColor = locked ? System.Drawing.Color.Red : System.Drawing.Color.DarkGreen;
             btnSave.Enabled = !locked;
             btnExport.Enabled = true;
         }
 
-        private void cboYear_SelectedIndexChanged(object sender, EventArgs e) => LoadExistingPayroll();
-        private void cboMonth_SelectedIndexChanged(object sender, EventArgs e) => LoadExistingPayroll();
+        private void ResetInputs()
+        {
+            nudDaysPresent.Value = 0; nudAllowance.Value = 0;
+            nudHolidayHours.Value = 0; nudNDHours.Value = 0;
+            nudRegOTHours.Value = 0; nudRstOTHours.Value = 0; nudHolOTHours.Value = 0;
+            txtSSSRefund.Text = "0.00";
+            txtSSSLoan.Text = "0.00"; txtCashAdvance.Text = "0.00";
+            txtSSSAdjustment.Text = "0.00"; txtMealLodging.Text = "0.00";
+            txtEarnAdjust.Text = "0.00"; txtDeductAdjust.Text = "0.00";
+            txtRemarks.Text = string.Empty;
+            lblBasicPay.Text = "₱0.00"; lblLongevityPay.Text = "₱0.00";
+            lblHolidayPay.Text = "₱0.00"; lblNDPay.Text = "₱0.00";
+            lblRegOTPay.Text = "₱0.00"; lblRstOTPay.Text = "₱0.00"; lblHolOTPay.Text = "₱0.00";
+            lblGrossPay.Text = "₱0.00"; lblTotalDed.Text = "₱0.00"; lblNetPay.Text = "₱0.00";
+            lblStatus.Text = string.Empty;
+            btnSave.Enabled = false; btnExport.Enabled = false;
+        }
+
+        // ── Compute ────────────────────────────────────────────────────────
 
         private void btnCompute_Click(object sender, EventArgs e)
         {
@@ -151,77 +212,93 @@ namespace PayrollPH.Winforms
 
             try
             {
+                var inp = BuildInputs();
                 var svc = new PayrollService(_db);
-                decimal otherDed = ParseDecimal(txtOtherDeductions.Text);
+                _computed = svc.Compute(_employee, SelectedYear, SelectedMonth, inp);
 
-                _computed = svc.Compute(
-                    _employee,
-                    SelectedYear, SelectedMonth,
-                    nudDaysPresent.Value,
-                    nudOTHours.Value,
-                    nudVL.Value, nudSL.Value, nudEL.Value,
-                    otherDed,
-                    txtRemarks.Text.Trim()
-                );
-
-                // Allow manual override of contributions
-                decimal sss = ParseDecimal(txtSSS.Text);
-                decimal philHealth = ParseDecimal(txtPhilHealth.Text);
-                decimal pagIBIG = ParseDecimal(txtPagIBIG.Text);
-
-                _computed.SSS = sss;
-                _computed.PhilHealth = philHealth;
-                _computed.PagIBIG = pagIBIG;
-                _computed.OtherDeductions = otherDed;
-                _computed.TotalDeductions = sss + philHealth + pagIBIG
-                                          + _computed.WithholdingTax + otherDed;
-                _computed.NetPay = _computed.GrossPay - _computed.TotalDeductions;
-
-                txtWithholdingTax.Text = _computed.WithholdingTax.ToString("N2");
                 DisplayResults(_computed);
                 btnSave.Enabled = true;
                 lblStatus.Text = string.Empty;
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Computation error: {ex.Message}", "Error",
+                MessageBox.Show($"Computation error:\n{ex.Message}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private PayrollInputs BuildInputs() => new PayrollInputs
+        {
+            Period = SelectedPeriod,
+            PeriodStart = dtpStart.Value.Date,
+            PeriodEnd = dtpEnd.Value.Date,
+            DaysPresent = nudDaysPresent.Value,
+            Allowance = nudAllowance.Value,
+            HolidayHours = nudHolidayHours.Value,
+            NightDifferentialHours = nudNDHours.Value,
+            RegularOTHours = nudRegOTHours.Value,
+            RestdayOTHours = nudRstOTHours.Value,
+            HolidayOTHours = nudHolOTHours.Value,
+            SSS = D(txtSSS.Text),
+            PhilHealth = D(txtPhilHealth.Text),
+            PagIBIG = D(txtPagIBIG.Text),
+            SSSRefund = D(txtSSSRefund.Text),
+            SSSLoan = D(txtSSSLoan.Text),
+            CashAdvance = D(txtCashAdvance.Text),
+            SSSAdjustment = D(txtSSSAdjustment.Text),
+            MealLodging = D(txtMealLodging.Text),
+            EarnAdjustment = D(txtEarnAdjust.Text),
+            DeductionAdjustment = D(txtDeductAdjust.Text),
+            Remarks = txtRemarks.Text.Trim()
+        };
+
+        private void DisplayResults(PayrollResult r)
+        {
+            lblBasicPay.Text = $"₱{r.BasicPay:N2}";
+            lblLongevityPay.Text = $"₱{r.LongevityPay:N2}";
+            lblHolidayPay.Text = $"₱{r.HolidayPay:N2}";
+            lblNDPay.Text = $"₱{r.NightDifferentialPay:N2}";
+            lblRegOTPay.Text = $"₱{r.RegularOTPay:N2}";
+            lblRstOTPay.Text = $"₱{r.RestdayOTPay:N2}";
+            lblHolOTPay.Text = $"₱{r.HolidayOTPay:N2}";
+            lblGrossPay.Text = $"₱{r.GrossPay:N2}";
+            lblTotalDed.Text = $"₱{r.TotalDeductions:N2}";
+            lblNetPay.Text = $"₱{r.NetPay:N2}";
+        }
+
+        // ── Save ───────────────────────────────────────────────────────────
 
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (_computed == null)
             {
-                MessageBox.Show("Please click Compute first before saving.", "Notice",
+                MessageBox.Show("Please click Compute first.", "Notice",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-
             try
             {
                 var svc = new PayrollService(_db);
                 var saved = svc.Save(_computed, UserSession.UserId, UserSession.EmployeeId);
-
-                MessageBox.Show(
-                    $"Payroll saved successfully!\n\nNet Pay: ₱{saved.NetPay:N2}",
+                MessageBox.Show($"Payroll saved!\n\nNet Pay: ₱{saved.NetPay:N2}",
                     "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
                 lblStatus.Text = $"Status: {saved.Status}";
                 lblStatus.ForeColor = System.Drawing.Color.DarkGreen;
                 btnExport.Enabled = true;
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Save error: {ex.Message}", "Error",
+                MessageBox.Show($"Save error:\n{ex.Message}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
+        // ── Export ─────────────────────────────────────────────────────────
+
         private void btnExport_Click(object sender, EventArgs e)
         {
             var svc = new PayrollService(_db);
-            var existing = svc.GetExisting(_employeeId, SelectedYear, SelectedMonth);
+            var existing = svc.GetExisting(_employeeId, SelectedYear, SelectedMonth, SelectedPeriod);
 
             if (existing == null)
             {
@@ -234,7 +311,7 @@ namespace PayrollPH.Winforms
             {
                 Title = "Save Payroll Slip",
                 Filter = "PDF File (*.pdf)|*.pdf",
-                FileName = $"PayrollSlip_{_employee.EmployeeNumber}_{existing.Year}{existing.Month:D2}.pdf",
+                FileName = $"PayrollSlip_{_employee.EmployeeNumber}_{existing.Year}{existing.Month:D2}_P{existing.Period}.pdf",
                 DefaultExt = "pdf"
             };
 
@@ -242,17 +319,17 @@ namespace PayrollPH.Winforms
 
             try
             {
-                string outputFolder = System.IO.Path.GetDirectoryName(dlg.FileName);
-                string exportPath = PayrollPH.Services.Export.PayrollSlipExporter
-                    .Export(_employee, existing, outputFolder);
+                string folder = System.IO.Path.GetDirectoryName(dlg.FileName);
+                string path = PayrollPH.Services.Export.PayrollSlipExporter
+                    .Export(_employee, existing, folder);
 
                 var open = MessageBox.Show(this,
-                    $"Payroll slip exported!\n\n{exportPath}\n\nOpen it now?",
+                    $"Exported!\n\n{path}\n\nOpen it now?",
                     "Exported", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
 
                 if (open == DialogResult.Yes)
                     System.Diagnostics.Process.Start(
-                        new System.Diagnostics.ProcessStartInfo(exportPath) { UseShellExecute = true });
+                        new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
             }
             catch (Exception ex)
             {
@@ -261,40 +338,17 @@ namespace PayrollPH.Winforms
             }
             finally
             {
-                // ✅ Restore focus after nested dialogs inside a ShowDialog form
-                this.Activate();
-                this.BringToFront();
+                this.Activate(); this.BringToFront();
             }
         }
 
+        private void btnResetContributions_Click(object sender, EventArgs e) => PreFillContributions();
         private void btnClose_Click(object sender, EventArgs e) => this.Close();
 
-        private void btnResetContributions_Click(object sender, EventArgs e)
+        private static decimal D(string s)
         {
-            PreFillContributions();
-            txtWithholdingTax.Text = "0.00";
-            txtOtherDeductions.Text = "0.00";
-        }
-
-        private void DisplayResults(PayrollResult r)
-        {
-            lblBasicPay.Text = $"₱{r.BasicPay:N2}";
-            lblOTPay.Text = $"₱{r.OTPay:N2}";
-            lblLeavePay.Text = $"₱{r.LeavePay:N2}";
-            lblGrossPay.Text = $"₱{r.GrossPay:N2}";
-            txtSSS.Text = r.SSS.ToString("N2");
-            txtPhilHealth.Text = r.PhilHealth.ToString("N2");
-            txtPagIBIG.Text = r.PagIBIG.ToString("N2");
-            txtWithholdingTax.Text = r.WithholdingTax.ToString("N2");
-            txtOtherDeductions.Text = r.OtherDeductions.ToString("N2");
-            lblTotalDeductions.Text = $"₱{r.TotalDeductions:N2}";
-            lblNetPay.Text = $"₱{r.NetPay:N2}";
-        }
-
-        private static decimal ParseDecimal(string text)
-        {
-            text = text.Replace(",", "").Trim();
-            return decimal.TryParse(text, out decimal val) ? val : 0m;
+            s = s.Replace(",", "").Trim();
+            return decimal.TryParse(s, out decimal v) ? v : 0m;
         }
     }
 }

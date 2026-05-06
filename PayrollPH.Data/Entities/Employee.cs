@@ -17,18 +17,22 @@ namespace PayrollPH.Data.Entities
         public string? MiddleName { get; set; }
         public string Surname { get; set; }
         public DateTime? BirthDate { get; set; }
+        public DateTime HireDate { get; set; }
 
         public string Department { get; set; }
         public string Position { get; set; }
 
         public EmployeeType EmployeeType { get; set; }
         public EmployeeStatus Status { get; set; } = EmployeeStatus.Active;
+        public PayrollType PayrollType { get; set; } = PayrollType.SemiMonthly;
 
-        // Convenience helper — not mapped to DB
+        // Computed — not mapped to DB
         public bool IsActive => Status == EmployeeStatus.Active;
 
         public decimal MonthlyBasicSalary { get; set; }
         public decimal RatePerDay { get; set; }
+        public decimal Allowance { get; set; }
+        public decimal LongevityPay { get; set; }
 
         public string TaxStatus { get; set; }
 
@@ -39,6 +43,7 @@ namespace PayrollPH.Data.Entities
 
         public decimal VLCredit { get; set; }
         public decimal SLCredit { get; set; }
+
         public DateTime CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }
 

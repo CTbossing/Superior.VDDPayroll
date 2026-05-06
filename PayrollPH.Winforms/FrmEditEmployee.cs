@@ -52,8 +52,14 @@ namespace PayrollPH.Winforms
             cboStatus.Items.Add("Retired");
             cboStatus.Items.Add("Deleted");
 
+            cboPayrollType.Items.Clear();
+            cboPayrollType.Items.Add("Semi-Monthly");
+            cboPayrollType.Items.Add("Monthly");
+
             nudSalary.Maximum = 9_999_999;
             nudRatePerDay.Maximum = 999_999;
+            nudAllowance.Maximum = 999_999;
+            nudLongevityPay.Maximum = 999_999;
             nudVL.Maximum = 999;
             nudSL.Maximum = 999;
 
@@ -119,8 +125,14 @@ namespace PayrollPH.Winforms
                 _employee.TaxStatus = cboTaxStatus.SelectedItem?.ToString();
                 _employee.MonthlyBasicSalary = nudSalary.Value;
                 _employee.RatePerDay = nudRatePerDay.Value;
+                _employee.Allowance = nudAllowance.Value;
+                _employee.LongevityPay = nudLongevityPay.Value;
                 _employee.VLCredit = nudVL.Value;
                 _employee.SLCredit = nudSL.Value;
+                _employee.HireDate = dtpHireDate.Value.Date;
+                _employee.PayrollType = cboPayrollType.SelectedIndex == 0
+                    ? PayrollPH.Common.Enums.PayrollType.SemiMonthly
+                    : PayrollPH.Common.Enums.PayrollType.Monthly;
                 _employee.Status = Enum.Parse<PayrollPH.Common.Enums.EmployeeStatus>(cboStatus.SelectedItem.ToString());
                 _employee.UpdatedAt = DateTime.Now;
 

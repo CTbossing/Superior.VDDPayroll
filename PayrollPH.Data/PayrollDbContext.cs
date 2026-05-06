@@ -34,6 +34,11 @@ namespace PayrollPH.Data
                 .Ignore(e => e.FullName)
                 .Ignore(e => e.IsActive);
 
+            // PayrollResult — composite key is (EmployeeId, Year, Month, Period)
+            modelBuilder.Entity<PayrollResult>()
+                .HasIndex(p => new { p.EmployeeId, p.Year, p.Month, p.Period })
+                .IsUnique();
+
             // User → Employee (one-to-one)
             modelBuilder.Entity<User>()
                 .HasOne(u => u.Employee)
