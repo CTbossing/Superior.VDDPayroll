@@ -111,6 +111,7 @@ namespace PayrollPH.Winforms
         private void LoadEmployees()
         {
             var employees = _db.Employees
+                .Where(e => e.Status != PayrollPH.Common.Enums.EmployeeStatus.Deleted)
                 .Select(e => new
                 {
                     e.EmployeeId,
@@ -121,8 +122,8 @@ namespace PayrollPH.Winforms
                     e.Department,
                     e.Position,
                     e.EmployeeType,
+                    e.Status,
                     e.MonthlyBasicSalary,
-                    e.IsActive,
                     e.UpdatedAt,
                     e.CreatedAt
                 })
@@ -137,11 +138,12 @@ namespace PayrollPH.Winforms
                     e.Department,
                     e.Position,
                     EmployeeType = e.EmployeeType.ToString(),
+                    Status = e.Status.ToString(),
                     e.MonthlyBasicSalary,
-                    e.IsActive,
                     LastUpdated = e.UpdatedAt ?? e.CreatedAt
                 })
-                .OrderBy(e => e.EmployeeNumber)
+                .OrderBy(e => e.Status == "Inactive" || e.Status == "Retired" ? 1 : 0)
+                .ThenBy(e => e.EmployeeNumber)
                 .ToList();
 
             dgvEmployees.DataSource = employees;
@@ -157,6 +159,7 @@ namespace PayrollPH.Winforms
             if (dgvEmployees.DataSource == null) return;
 
             var employees = _db.Employees
+                .Where(e => e.Status != PayrollPH.Common.Enums.EmployeeStatus.Deleted)
                 .Select(e => new
                 {
                     e.EmployeeId,
@@ -167,8 +170,8 @@ namespace PayrollPH.Winforms
                     e.Department,
                     e.Position,
                     e.EmployeeType,
+                    e.Status,
                     e.MonthlyBasicSalary,
-                    e.IsActive,
                     e.UpdatedAt,
                     e.CreatedAt
                 })
@@ -183,11 +186,12 @@ namespace PayrollPH.Winforms
                     e.Department,
                     e.Position,
                     EmployeeType = e.EmployeeType.ToString(),
+                    Status = e.Status.ToString(),
                     e.MonthlyBasicSalary,
-                    e.IsActive,
                     LastUpdated = e.UpdatedAt ?? e.CreatedAt
                 })
-                .OrderBy(e => e.EmployeeNumber)
+                .OrderBy(e => e.Status == "Inactive" || e.Status == "Retired" ? 1 : 0)
+                .ThenBy(e => e.EmployeeNumber)
                 .ToList();
 
             if (!string.IsNullOrWhiteSpace(keyword))
@@ -308,7 +312,6 @@ namespace PayrollPH.Winforms
             LoadEmployees();
         }
 
-        private void mnuEmployees_Click(object sender, EventArgs e) => LoadEmployees();
 
         private void mnuPayrollSummary_Click(object sender, EventArgs e)
         {

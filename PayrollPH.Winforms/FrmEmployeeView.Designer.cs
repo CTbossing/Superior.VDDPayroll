@@ -95,20 +95,19 @@
             txtEmployeeType = MakeField(y); y += rowH;
             var lblTax = MakeLabel("Tax Status:", y);
             txtTaxStatus = MakeField(y); y += rowH;
-            var lblActive = MakeLabel("Active:", y);
-            chkIsActive = new System.Windows.Forms.CheckBox
+            var lblActive = MakeLabel("Status:", y);
+            lblActiveStatus = new System.Windows.Forms.Label
             {
                 Left = fieldX,
                 Top = y,
                 AutoSize = true,
-                Enabled = false,
-                Font = new System.Drawing.Font("Segoe UI", 9f)
+                Font = new System.Drawing.Font("Segoe UI", 9f, System.Drawing.FontStyle.Bold)
             };
 
             grpEmployment.Controls.AddRange(new System.Windows.Forms.Control[]
             { lblDept, txtDepartment, lblPos, txtPosition,
               lblType, txtEmployeeType, lblTax, txtTaxStatus,
-              lblActive, chkIsActive });
+              lblActive, lblActiveStatus });
 
             // ── Compensation ─────────────────────────────────────────────────
             var grpComp = new System.Windows.Forms.GroupBox
@@ -175,7 +174,7 @@
         private System.Windows.Forms.TextBox txtPosition;
         private System.Windows.Forms.TextBox txtEmployeeType;
         private System.Windows.Forms.TextBox txtTaxStatus;
-        private System.Windows.Forms.CheckBox chkIsActive;
+        private System.Windows.Forms.Label lblActiveStatus;
         private System.Windows.Forms.TextBox txtSalary;
         private System.Windows.Forms.TextBox txtRatePerDay;
         private System.Windows.Forms.TextBox txtVLCredit;

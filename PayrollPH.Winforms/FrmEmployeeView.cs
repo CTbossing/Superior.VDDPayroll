@@ -56,7 +56,7 @@ namespace PayrollPH.Winforms
             txtRatePerDay.Text = _employee.RatePerDay.ToString("N2");
             txtVLCredit.Text = _employee.VLCredit.ToString("N2");
             txtSLCredit.Text = _employee.SLCredit.ToString("N2");
-            chkIsActive.Checked = _employee.IsActive;
+            lblActiveStatus.Text = _employee.Status.ToString();
         }
 
         private void btnClose_Click(object sender, EventArgs e)

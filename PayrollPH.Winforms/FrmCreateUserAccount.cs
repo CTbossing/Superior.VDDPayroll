@@ -53,7 +53,8 @@ namespace PayrollPH.Winforms
             if (string.IsNullOrWhiteSpace(empNo)) return;
 
             var employee = _db.Employees
-                .FirstOrDefault(emp => emp.EmployeeNumber == empNo && emp.IsActive);
+                .FirstOrDefault(emp => emp.EmployeeNumber == empNo &&
+                    emp.Status == PayrollPH.Common.Enums.EmployeeStatus.Active);
 
             if (employee == null)
             {
@@ -90,7 +91,8 @@ namespace PayrollPH.Winforms
             {
                 string empNo = txtEmployeeNumber.Text.Trim().ToUpper();
                 var employee = _db.Employees
-                    .First(emp => emp.EmployeeNumber == empNo && emp.IsActive);
+                    .First(emp => emp.EmployeeNumber == empNo &&
+                        emp.Status == PayrollPH.Common.Enums.EmployeeStatus.Active);
 
                 var role = (Role)cboRole.SelectedItem;
 
@@ -150,7 +152,8 @@ namespace PayrollPH.Winforms
 
             string empNo = txtEmployeeNumber.Text.Trim().ToUpper();
             var employee = _db.Employees
-                .FirstOrDefault(emp => emp.EmployeeNumber == empNo && emp.IsActive);
+                .FirstOrDefault(emp => emp.EmployeeNumber == empNo &&
+                    emp.Status == PayrollPH.Common.Enums.EmployeeStatus.Active);
 
             if (employee == null)
             { ShowWarning("No active employee found with that employee number."); txtEmployeeNumber.Focus(); return false; }

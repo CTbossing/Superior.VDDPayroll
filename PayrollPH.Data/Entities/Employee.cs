@@ -8,7 +8,6 @@ namespace PayrollPH.Data.Entities
         public int EmployeeId { get; set; }
         public string EmployeeNumber { get; set; }
 
-        // ✅ Computed — not stored in DB, always stays in sync with name parts
         public string FullName =>
             string.IsNullOrWhiteSpace(MiddleName)
                 ? $"{FirstName} {Surname}"
@@ -23,15 +22,16 @@ namespace PayrollPH.Data.Entities
         public string Position { get; set; }
 
         public EmployeeType EmployeeType { get; set; }
-        public bool EmploymentStatus { get; set; }
-        public bool IsActive { get; set; }
+        public EmployeeStatus Status { get; set; } = EmployeeStatus.Active;
+
+        // Convenience helper — not mapped to DB
+        public bool IsActive => Status == EmployeeStatus.Active;
 
         public decimal MonthlyBasicSalary { get; set; }
         public decimal RatePerDay { get; set; }
 
         public string TaxStatus { get; set; }
 
-        // ── Government IDs ────────────────────────────────────────────────
         public string SSSNumber { get; set; }
         public string PhilHealthNumber { get; set; }
         public string PagIBIGNumber { get; set; }

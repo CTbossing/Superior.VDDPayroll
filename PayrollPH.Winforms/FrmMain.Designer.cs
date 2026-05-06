@@ -19,7 +19,6 @@
             menuStrip1 = new MenuStrip();
             mnuAdmin = new ToolStripMenuItem();
             mnuCreateUserAccount = new ToolStripMenuItem();
-            mnuEmployees = new ToolStripMenuItem();
             mnuPayroll = new ToolStripMenuItem();
             mnuExportAllPayslips = new ToolStripMenuItem();
             mnuPayrollSummary = new ToolStripMenuItem();
@@ -64,7 +63,7 @@
             // 
             // menuStrip1
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuAdmin, mnuEmployees, mnuPayroll, mnuHR, mnuLogout });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuAdmin, mnuPayroll, mnuHR, mnuLogout });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(1100, 24);
@@ -83,13 +82,6 @@
             mnuCreateUserAccount.Size = new Size(185, 22);
             mnuCreateUserAccount.Text = "Create User Account";
             mnuCreateUserAccount.Click += mnuCreateUserAccount_Click;
-            // 
-            // mnuEmployees
-            // 
-            mnuEmployees.Name = "mnuEmployees";
-            mnuEmployees.Size = new Size(118, 20);
-            mnuEmployees.Text = "Refresh Employees";
-            mnuEmployees.Click += mnuEmployees_Click;
             // 
             // mnuPayroll
             // 
@@ -243,7 +235,6 @@
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem mnuAdmin;
         private System.Windows.Forms.ToolStripMenuItem mnuCreateUserAccount;
-        private System.Windows.Forms.ToolStripMenuItem mnuEmployees;
         private System.Windows.Forms.ToolStripMenuItem mnuPayroll;
         private System.Windows.Forms.ToolStripMenuItem mnuExportAllPayslips;
         private System.Windows.Forms.ToolStripMenuItem mnuPayrollSummary;

@@ -71,7 +71,7 @@ namespace PayrollPH.Winforms
                     EmployeeType = cboEmployeeType.SelectedIndex == 0
                                             ? EmployeeType.Regular
                                             : EmployeeType.Contractual,
-                    EmploymentStatus = true,
+                    Status = PayrollPH.Common.Enums.EmployeeStatus.Active,
                     MonthlyBasicSalary = nudSalary.Value,
                     RatePerDay = nudRatePerDay.Value,
                     TaxStatus = cboTaxStatus.SelectedItem?.ToString(),

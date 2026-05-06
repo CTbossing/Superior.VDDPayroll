@@ -29,9 +29,10 @@ namespace PayrollPH.Data
             modelBuilder.Entity<SSSBracket>().ToTable("tbl_SSSBrackets");
             modelBuilder.Entity<ContributionSetting>().ToTable("tbl_ContributionSettings");
 
-            // ✅ FullName is computed — do not map it to a DB column
+            // Computed properties — not mapped to DB columns
             modelBuilder.Entity<Employee>()
-                .Ignore(e => e.FullName);
+                .Ignore(e => e.FullName)
+                .Ignore(e => e.IsActive);
 
             // User → Employee (one-to-one)
             modelBuilder.Entity<User>()

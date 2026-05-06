@@ -25,7 +25,7 @@
             nudRatePerDay = new NumericUpDown();
             nudVL = new NumericUpDown();
             nudSL = new NumericUpDown();
-            chkIsActive = new CheckBox();
+            cboStatus = new ComboBox();
             txtRemarks = new TextBox();
             btnSave = new Button();
             btnCancel = new Button();
@@ -178,15 +178,14 @@
             nudSL.Size = new Size(118, 31);
             nudSL.TabIndex = 8;
             // 
-            // chkIsActive
+            // cboStatus
             // 
-            chkIsActive.AutoSize = true;
-            chkIsActive.Font = new Font("Segoe UI", 9F);
-            chkIsActive.Location = new Point(160, 62);
-            chkIsActive.Name = "chkIsActive";
-            chkIsActive.Size = new Size(186, 29);
-            chkIsActive.TabIndex = 5;
-            chkIsActive.Text = "Employee is Active";
+            cboStatus.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboStatus.Font = new Font("Segoe UI", 9F);
+            cboStatus.Location = new Point(160, 62);
+            cboStatus.Name = "cboStatus";
+            cboStatus.Size = new Size(186, 29);
+            cboStatus.TabIndex = 5;
             // 
             // txtRemarks
             // 
@@ -343,7 +342,7 @@
             grpEmployment.Controls.Add(lblTax);
             grpEmployment.Controls.Add(cboTaxStatus);
             grpEmployment.Controls.Add(lblActive);
-            grpEmployment.Controls.Add(chkIsActive);
+            grpEmployment.Controls.Add(cboStatus);
             grpEmployment.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             grpEmployment.Location = new Point(10, 240);
             grpEmployment.Name = "grpEmployment";
@@ -505,7 +504,7 @@
         private System.Windows.Forms.NumericUpDown nudRatePerDay;
         private System.Windows.Forms.NumericUpDown nudVL;
         private System.Windows.Forms.NumericUpDown nudSL;
-        private System.Windows.Forms.CheckBox chkIsActive;
+        private System.Windows.Forms.ComboBox cboStatus;
         private System.Windows.Forms.TextBox txtRemarks;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnCancel;

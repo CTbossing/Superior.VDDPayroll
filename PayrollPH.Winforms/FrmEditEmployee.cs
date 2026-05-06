@@ -46,6 +46,12 @@ namespace PayrollPH.Winforms
             cboTaxStatus.Items.AddRange(new object[]
             { "S", "S1", "S2", "S3", "S4", "ME", "ME1", "ME2", "ME3", "ME4" });
 
+            cboStatus.Items.Clear();
+            cboStatus.Items.Add("Active");
+            cboStatus.Items.Add("Inactive");
+            cboStatus.Items.Add("Retired");
+            cboStatus.Items.Add("Deleted");
+
             nudSalary.Maximum = 9_999_999;
             nudRatePerDay.Maximum = 999_999;
             nudVL.Maximum = 999;
@@ -80,7 +86,8 @@ namespace PayrollPH.Winforms
             nudRatePerDay.Value = _employee.RatePerDay;
             nudVL.Value = _employee.VLCredit;
             nudSL.Value = _employee.SLCredit;
-            chkIsActive.Checked = _employee.IsActive;
+            cboStatus.SelectedItem = _employee.Status.ToString();
+            if (cboStatus.SelectedIndex < 0) cboStatus.SelectedIndex = 0;
 
             txtRemarks.Clear();
         }
@@ -114,7 +121,7 @@ namespace PayrollPH.Winforms
                 _employee.RatePerDay = nudRatePerDay.Value;
                 _employee.VLCredit = nudVL.Value;
                 _employee.SLCredit = nudSL.Value;
-                _employee.IsActive = chkIsActive.Checked;
+                _employee.Status = Enum.Parse<PayrollPH.Common.Enums.EmployeeStatus>(cboStatus.SelectedItem.ToString());
                 _employee.UpdatedAt = DateTime.Now;
 
                 _employeeService.UpdateEmployee(
