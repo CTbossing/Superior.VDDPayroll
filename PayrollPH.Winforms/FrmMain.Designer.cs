@@ -19,12 +19,15 @@
             menuStrip1 = new MenuStrip();
             mnuAdmin = new ToolStripMenuItem();
             mnuCreateUserAccount = new ToolStripMenuItem();
+            mnuResetUserPassword = new ToolStripMenuItem();
             mnuPayroll = new ToolStripMenuItem();
             mnuExportAllPayslips = new ToolStripMenuItem();
             mnuPayrollSummary = new ToolStripMenuItem();
             mnuHR = new ToolStripMenuItem();
             mnuCreateAccount = new ToolStripMenuItem();
             mnuContributionRates = new ToolStripMenuItem();
+            mnuMyAccount = new ToolStripMenuItem();
+            mnuChangePassword = new ToolStripMenuItem();
             mnuLogout = new ToolStripMenuItem();
             pnlTop = new Panel();
             lblTitle = new Label();
@@ -63,7 +66,7 @@
             // 
             // menuStrip1
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuAdmin, mnuPayroll, mnuHR, mnuLogout });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuAdmin, mnuPayroll, mnuHR, mnuMyAccount, mnuLogout });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(1100, 24);
@@ -71,7 +74,7 @@
             // 
             // mnuAdmin
             // 
-            mnuAdmin.DropDownItems.AddRange(new ToolStripItem[] { mnuCreateUserAccount });
+            mnuAdmin.DropDownItems.AddRange(new ToolStripItem[] { mnuCreateUserAccount, mnuResetUserPassword });
             mnuAdmin.Name = "mnuAdmin";
             mnuAdmin.Size = new Size(55, 20);
             mnuAdmin.Text = "Admin";
@@ -82,6 +85,13 @@
             mnuCreateUserAccount.Size = new Size(185, 22);
             mnuCreateUserAccount.Text = "Create User Account";
             mnuCreateUserAccount.Click += mnuCreateUserAccount_Click;
+            // 
+            // mnuResetUserPassword
+            // 
+            mnuResetUserPassword.Name = "mnuResetUserPassword";
+            mnuResetUserPassword.Size = new Size(185, 22);
+            mnuResetUserPassword.Text = "Reset User Password";
+            mnuResetUserPassword.Click += mnuResetUserPassword_Click;
             // 
             // mnuPayroll
             // 
@@ -124,6 +134,20 @@
             mnuContributionRates.Size = new Size(185, 22);
             mnuContributionRates.Text = "Contribution Rates";
             mnuContributionRates.Click += mnuContributionRates_Click;
+            // 
+            // mnuMyAccount
+            // 
+            mnuMyAccount.DropDownItems.AddRange(new ToolStripItem[] { mnuChangePassword });
+            mnuMyAccount.Name = "mnuMyAccount";
+            mnuMyAccount.Size = new Size(80, 20);
+            mnuMyAccount.Text = "My Account";
+            // 
+            // mnuChangePassword
+            // 
+            mnuChangePassword.Name = "mnuChangePassword";
+            mnuChangePassword.Size = new Size(185, 22);
+            mnuChangePassword.Text = "Change Password";
+            mnuChangePassword.Click += mnuChangePassword_Click;
             // 
             // mnuLogout
             // 
@@ -235,12 +259,15 @@
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem mnuAdmin;
         private System.Windows.Forms.ToolStripMenuItem mnuCreateUserAccount;
+        private System.Windows.Forms.ToolStripMenuItem mnuResetUserPassword;
         private System.Windows.Forms.ToolStripMenuItem mnuPayroll;
         private System.Windows.Forms.ToolStripMenuItem mnuExportAllPayslips;
         private System.Windows.Forms.ToolStripMenuItem mnuPayrollSummary;
         private System.Windows.Forms.ToolStripMenuItem mnuHR;
         private System.Windows.Forms.ToolStripMenuItem mnuCreateAccount;
         private System.Windows.Forms.ToolStripMenuItem mnuContributionRates;
+        private System.Windows.Forms.ToolStripMenuItem mnuMyAccount;
+        private System.Windows.Forms.ToolStripMenuItem mnuChangePassword;
         private System.Windows.Forms.ToolStripMenuItem mnuLogout;
         private System.Windows.Forms.Panel pnlTop;
         private System.Windows.Forms.Label lblTitle;

@@ -481,6 +481,24 @@ namespace PayrollPH.Winforms
             }
         }
 
+        private void mnuResetUserPassword_Click(object sender, EventArgs e)
+        {
+            if (!Roles.CanAccessAdminMenu(UserSession.RoleName))
+            {
+                MessageBox.Show("You do not have permission to reset passwords.",
+                    "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            var frm = new FrmResetUserPassword();
+            frm.ShowDialog(this);
+        }
+
+        private void mnuChangePassword_Click(object sender, EventArgs e)
+        {
+            var frm = new FrmChangePassword(UserSession.UserId);
+            frm.ShowDialog(this);
+        }
+
         private void mnuLogout_Click(object sender, EventArgs e)
         {
             var confirm = MessageBox.Show("Are you sure you want to logout?", "Logout",
