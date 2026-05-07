@@ -70,13 +70,22 @@ namespace PayrollPH.Services.Payroll
             decimal basicPay = Math.Round(ratePerDay * inp.DaysPresent, 2);
 
             // ── Premium Pay ────────────────────────────────────────────────
-            // Longevity: Period 2 only, and employee must have 2+ years
+            // ── Longevity Pay — auto-calculated
+            // Paid on last period of month: Period 2 (Semi-Monthly) or Period 1 (Monthly)
+            // Must be Active. Scale: ₱150 at 2yrs, +₱50 every additional 2 years.
+            // Formula: ₱100 + (floor(years / 2) × ₱50)
             decimal longevityPay = 0m;
-            if (inp.Period == 2 && employee.LongevityPay > 0)
+            bool isLastPeriod = employee.PayrollType == PayrollPH.Common.Enums.PayrollType.Monthly
+                             || (employee.PayrollType == PayrollPH.Common.Enums.PayrollType.SemiMonthly
+                                 && inp.Period == 2);
+            if (isLastPeriod
+                && employee.Status == PayrollPH.Common.Enums.EmployeeStatus.Active
+                && employee.HireDate != default)
             {
-                var yearsEmployed = (inp.PeriodEnd - employee.HireDate).TotalDays / 365.25;
-                if (yearsEmployed >= 2)
-                    longevityPay = employee.LongevityPay;
+                double yearsEmployed = (inp.PeriodEnd - employee.HireDate).TotalDays / 365.25;
+                int tiers = (int)(yearsEmployed / 2);
+                if (tiers >= 1)
+                    longevityPay = 100m + tiers * 50m;
             }
 
             decimal holidayPay = Math.Round(inp.HolidayHours * ratePerHour, 2);
