@@ -33,6 +33,7 @@ namespace PayrollPH.Services.Payroll
         public decimal PhilHealth { get; set; }
         public decimal PagIBIG { get; set; }
         public decimal SSSRefund { get; set; }
+        public decimal WithholdingTax { get; set; } // auto-computed, included for Save override
 
         // Loans & Other
         public decimal SSSLoan { get; set; }
@@ -61,7 +62,8 @@ namespace PayrollPH.Services.Payroll
         // ── Computation ────────────────────────────────────────────────────
 
         /// <summary>Computes payroll from inputs. Does NOT save to DB.</summary>
-        public PayrollResult Compute(Employee employee, int year, int month, PayrollInputs inp)
+        public PayrollResult Compute(Employee employee, int year, int month, PayrollInputs inp,
+            System.Collections.Generic.IReadOnlyList<PayrollPH.Data.Entities.WithholdingTaxBracket> taxBrackets = null)
         {
             decimal ratePerDay = employee.RatePerDay;
             decimal ratePerHour = ratePerDay / 8m;
@@ -103,8 +105,14 @@ namespace PayrollPH.Services.Payroll
                              + inp.EarnAdjustment;
 
             // ── Total Deductions ───────────────────────────────────────────
+            // Withholding Tax — TRAIN Law 2023
+            // Taxable = gross earnings minus mandatory contributions (non-taxable)
+            decimal taxableIncome = Math.Max(0m, grossPay - inp.SSS - inp.PhilHealth - inp.PagIBIG);
+            decimal withholdingTax = ComputeWithholdingTax(taxableIncome, employee.PayrollType, taxBrackets);
+
             decimal totalDeductions =
                 inp.SSS + inp.PhilHealth + inp.PagIBIG
+                + withholdingTax
                 - inp.SSSRefund
                 + inp.SSSLoan + inp.CashAdvance + inp.SSSAdjustment + inp.MealLodging
                 + inp.DeductionAdjustment;
@@ -142,6 +150,7 @@ namespace PayrollPH.Services.Payroll
                 PhilHealth = inp.PhilHealth,
                 PagIBIG = inp.PagIBIG,
                 SSSRefund = inp.SSSRefund,
+                WithholdingTax = withholdingTax,
 
                 SSSLoan = inp.SSSLoan,
                 CashAdvance = inp.CashAdvance,
@@ -198,6 +207,7 @@ namespace PayrollPH.Services.Payroll
                 existing.PhilHealth = result.PhilHealth;
                 existing.PagIBIG = result.PagIBIG;
                 existing.SSSRefund = result.SSSRefund;
+                existing.WithholdingTax = result.WithholdingTax;
 
                 existing.SSSLoan = result.SSSLoan;
                 existing.CashAdvance = result.CashAdvance;
@@ -274,58 +284,65 @@ namespace PayrollPH.Services.Payroll
 
         // ── PH Contribution Calculators ────────────────────────────────────
 
-        /// <summary>SSS Employee Share — 4.5% of MSC (2024)</summary>
+        /// <summary>SSS Employee Share — 5.0% of MSC (2025, SSS Circular 2024-006)
+        /// Min MSC ₱5,000 | Max MSC ₱35,000 | Employee share 5%</summary>
         public static decimal ComputeSSS(decimal monthlySalary)
         {
-            decimal msc;
-            if (monthlySalary < 4_250) msc = 4_000;
-            else if (monthlySalary < 4_750) msc = 4_500;
-            else if (monthlySalary < 5_250) msc = 5_000;
-            else if (monthlySalary < 5_750) msc = 5_500;
-            else if (monthlySalary < 6_250) msc = 6_000;
-            else if (monthlySalary < 6_750) msc = 6_500;
-            else if (monthlySalary < 7_250) msc = 7_000;
-            else if (monthlySalary < 7_750) msc = 7_500;
-            else if (monthlySalary < 8_250) msc = 8_000;
-            else if (monthlySalary < 8_750) msc = 8_500;
-            else if (monthlySalary < 9_250) msc = 9_000;
-            else if (monthlySalary < 9_750) msc = 9_500;
-            else if (monthlySalary < 10_250) msc = 10_000;
-            else if (monthlySalary < 10_750) msc = 10_500;
-            else if (monthlySalary < 11_250) msc = 11_000;
-            else if (monthlySalary < 11_750) msc = 11_500;
-            else if (monthlySalary < 12_250) msc = 12_000;
-            else if (monthlySalary < 12_750) msc = 12_500;
-            else if (monthlySalary < 13_250) msc = 13_000;
-            else if (monthlySalary < 13_750) msc = 13_500;
-            else if (monthlySalary < 14_250) msc = 14_000;
-            else if (monthlySalary < 14_750) msc = 14_500;
-            else if (monthlySalary < 15_250) msc = 15_000;
-            else if (monthlySalary < 15_750) msc = 15_500;
-            else if (monthlySalary < 16_250) msc = 16_000;
-            else if (monthlySalary < 16_750) msc = 16_500;
-            else if (monthlySalary < 17_250) msc = 17_000;
-            else if (monthlySalary < 17_750) msc = 17_500;
-            else if (monthlySalary < 18_250) msc = 18_000;
-            else if (monthlySalary < 18_750) msc = 18_500;
-            else if (monthlySalary < 19_250) msc = 19_000;
-            else if (monthlySalary < 19_750) msc = 19_500;
-            else msc = 20_000;
-
-            return Math.Round(msc * 0.045m, 2);
+            // Clamp salary to MSC range, then snap to nearest ₱500
+            decimal clamped = Math.Max(5_000m, Math.Min(35_000m, monthlySalary));
+            decimal msc = Math.Floor((clamped + 250m) / 500m) * 500m;
+            msc = Math.Max(5_000m, Math.Min(35_000m, msc));
+            return Math.Round(msc * 0.05m, 2);
         }
 
-        /// <summary>PhilHealth Employee Share — 2.5% of basic, min ₱250, max ₱2,500 (2024)</summary>
+
+        /// <summary>PhilHealth Employee Share — 2.5% (half of 5% total, 2025)
+        /// Floor: ₱10,000 salary → min ₱500 | Ceiling: ₱100,000 salary → max ₱5,000</summary>
         public static decimal ComputePhilHealth(decimal monthlySalary)
         {
-            decimal contribution = monthlySalary * 0.025m;
-            if (contribution < 250m) contribution = 250m;
-            if (contribution > 2500m) contribution = 2500m;
-            return Math.Round(contribution, 2);
+            decimal clamped = Math.Max(10_000m, Math.Min(100_000m, monthlySalary));
+            return Math.Round(clamped * 0.025m, 2); // employee share = 2.5%
         }
 
         /// <summary>Pag-IBIG Employee Share — 2% of salary, max ₱200</summary>
         public static decimal ComputePagIBIG(decimal monthlySalary)
             => Math.Round(Math.Min(monthlySalary * 0.02m, 200m), 2);
+
+        /// <summary>BIR Withholding Tax — uses DB brackets (TRAIN Law).
+        /// Pass brackets from ContributionService; falls back to hardcoded if null/empty.
+        /// Taxable income must already have mandatory contributions deducted.</summary>
+        public static decimal ComputeWithholdingTax(
+            decimal periodTaxableIncome,
+            PayrollPH.Common.Enums.PayrollType payrollType,
+            System.Collections.Generic.IReadOnlyList<PayrollPH.Data.Entities.WithholdingTaxBracket> brackets = null)
+        {
+            if (periodTaxableIncome <= 0m) return 0m;
+
+            int periods = payrollType == PayrollPH.Common.Enums.PayrollType.SemiMonthly ? 24 : 12;
+            decimal annual = periodTaxableIncome * periods;
+            decimal annualTax = 0m;
+
+            if (brackets != null && brackets.Count > 0)
+            {
+                // Use DB brackets — find the highest bracket whose MinIncome < annual
+                PayrollPH.Data.Entities.WithholdingTaxBracket match = null;
+                foreach (var b in brackets)
+                    if (annual > b.MinIncome) match = b;
+                if (match != null)
+                    annualTax = match.BaseTax + (annual - match.MinIncome) * match.Rate;
+            }
+            else
+            {
+                // Fallback — hardcoded TRAIN Law 2023 brackets
+                if (annual <= 250_000m) annualTax = 0m;
+                else if (annual <= 400_000m) annualTax = (annual - 250_000m) * 0.15m;
+                else if (annual <= 800_000m) annualTax = 22_500m + (annual - 400_000m) * 0.20m;
+                else if (annual <= 2_000_000m) annualTax = 102_500m + (annual - 800_000m) * 0.25m;
+                else if (annual <= 8_000_000m) annualTax = 402_500m + (annual - 2_000_000m) * 0.30m;
+                else annualTax = 2_202_500m + (annual - 8_000_000m) * 0.35m;
+            }
+
+            return Math.Round(annualTax / periods, 2);
+        }
     }
 }

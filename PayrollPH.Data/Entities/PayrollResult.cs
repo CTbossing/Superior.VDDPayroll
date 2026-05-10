@@ -41,6 +41,7 @@ namespace PayrollPH.Data.Entities
         public decimal PhilHealth { get; set; }
         public decimal PagIBIG { get; set; }
         public decimal SSSRefund { get; set; }  // reduces deductions
+        public decimal WithholdingTax { get; set; }  // auto-computed BIR TRAIN Law
 
         // ── Loans & Other Deductions ──────────────────────────────────────
         public decimal SSSLoan { get; set; }

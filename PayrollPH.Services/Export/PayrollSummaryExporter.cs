@@ -52,7 +52,7 @@ namespace PayrollPH.Services.Export
                         decimal totalSSS = records.Sum(r => r.Payroll.SSS);
                         decimal totalPH = records.Sum(r => r.Payroll.PhilHealth);
                         decimal totalPag = records.Sum(r => r.Payroll.PagIBIG);
-                        decimal totalTax = 0m;
+                        decimal totalTax = records.Sum(r => r.Payroll.WithholdingTax);
                         decimal totalOther = records.Sum(r => r.Payroll.SSSLoan + r.Payroll.CashAdvance + r.Payroll.SSSAdjustment + r.Payroll.MealLodging);
                         decimal totalDed = records.Sum(r => r.Payroll.TotalDeductions);
                         decimal totalNet = records.Sum(r => r.Payroll.NetPay);

@@ -56,6 +56,8 @@ namespace PayrollPH.Winforms
             txtPhilHealth = new TextBox();
             txtPagIBIG = new TextBox();
             txtSSSRefund = new TextBox();
+            txtWithholdingTax = new TextBox();
+            lblWHTax = new Label();
             txtSSSLoan = new TextBox();
             txtCashAdvance = new TextBox();
             txtSSSAdjustment = new TextBox();
@@ -373,6 +375,16 @@ namespace PayrollPH.Winforms
             txtPagIBIG.Left = 160; txtPagIBIG.Top = 64; txtPagIBIG.Width = 140; txtPagIBIG.Height = 20;
             txtPagIBIG.Font = f9; txtPagIBIG.TextAlign = HorizontalAlignment.Right; txtPagIBIG.Name = "txtPagIBIG"; txtPagIBIG.TabIndex = 13;
 
+            // Withholding Tax row (row 4 of grpGovDed at y=90)
+            lblWHTax.Text = "Withholding Tax :"; lblWHTax.Left = 12; lblWHTax.Top = 90;
+            lblWHTax.Width = 146; lblWHTax.Height = 20; lblWHTax.Font = f9; lblWHTax.AutoSize = false;
+            txtWithholdingTax.Left = 160; txtWithholdingTax.Top = 88; txtWithholdingTax.Width = 140; txtWithholdingTax.Height = 20;
+            txtWithholdingTax.Font = f9; txtWithholdingTax.TextAlign = HorizontalAlignment.Right;
+            txtWithholdingTax.Name = "txtWithholdingTax"; txtWithholdingTax.TabIndex = 14;
+            var lblAutoTax = new Label(); lblAutoTax.Text = "(auto-computed, editable)";
+            lblAutoTax.Left = 308; lblAutoTax.Top = 90; lblAutoTax.Width = 180; lblAutoTax.Height = 16;
+            lblAutoTax.Font = new Font("Segoe UI", 7.5F); lblAutoTax.ForeColor = gray; lblAutoTax.AutoSize = false;
+
             btnResetContributions.BackColor = Color.FromArgb(230, 230, 230);
             btnResetContributions.Font = f8; btnResetContributions.FlatStyle = FlatStyle.Flat;
             btnResetContributions.FlatAppearance.BorderSize = 1;
@@ -381,10 +393,11 @@ namespace PayrollPH.Winforms
             btnResetContributions.Click += btnResetContributions_Click;
 
             grpGovDed.Text = "4. Government Deductions"; grpGovDed.Font = f9b;
-            grpGovDed.Location = new Point(548, 134); grpGovDed.Size = new Size(528, 94); grpGovDed.Name = "grpGovDed";
+            grpGovDed.Location = new Point(548, 134); grpGovDed.Size = new Size(528, 118); grpGovDed.Name = "grpGovDed";
             grpGovDed.Controls.AddRange(new Control[] {
                 lblSSSTxt, txtSSS, lblRefLbl, txtSSSRefund,
-                lblPHTxt, txtPhilHealth, lblRefNote, lblPIBTxt, txtPagIBIG, btnResetContributions });
+                lblPHTxt, txtPhilHealth, lblRefNote, lblPIBTxt, txtPagIBIG, btnResetContributions,
+                lblWHTax, txtWithholdingTax, lblAutoTax });
 
             // ── grpLoans (top=234 h=70) ────────────────────────────────────
             lblSLTxt.Text = "SSS Loan :"; lblSLTxt.Left = 12; lblSLTxt.Top = 18;
@@ -412,7 +425,7 @@ namespace PayrollPH.Winforms
             txtMealLodging.Font = f9; txtMealLodging.TextAlign = HorizontalAlignment.Right; txtMealLodging.Name = "txtMealLodging"; txtMealLodging.TabIndex = 17;
 
             grpLoans.Text = "5. Loans & Other Deductions"; grpLoans.Font = f9b;
-            grpLoans.Location = new Point(548, 234); grpLoans.Size = new Size(528, 70); grpLoans.Name = "grpLoans";
+            grpLoans.Location = new Point(548, 258); grpLoans.Size = new Size(528, 70); grpLoans.Name = "grpLoans";
             grpLoans.Controls.AddRange(new Control[] {
                 lblSLTxt, txtSSSLoan, lblSAdjTxt, txtSSSAdjustment,
                 lblCATxt, txtCashAdvance, lblMLTxt, txtMealLodging });
@@ -431,7 +444,7 @@ namespace PayrollPH.Winforms
             txtDeductAdjust.Font = f9; txtDeductAdjust.TextAlign = HorizontalAlignment.Right; txtDeductAdjust.Name = "txtDeductAdjust"; txtDeductAdjust.TabIndex = 19;
 
             grpAdj.Text = "6. Adjustments"; grpAdj.Font = f9b;
-            grpAdj.Location = new Point(548, 310); grpAdj.Size = new Size(528, 46); grpAdj.Name = "grpAdj";
+            grpAdj.Location = new Point(548, 334); grpAdj.Size = new Size(528, 46); grpAdj.Name = "grpAdj";
             grpAdj.Controls.AddRange(new Control[] { lblEATxt, txtEarnAdjust, lblDATxt, txtDeductAdjust });
 
             // ── grpSummary (top=362 h=134) ────────────────────────────────
@@ -459,35 +472,35 @@ namespace PayrollPH.Winforms
             lblNetPay.Text = "₱0.00"; lblNetPay.AutoSize = false; lblNetPay.Name = "lblNetPay";
 
             grpSummary.Text = "Summary"; grpSummary.Font = f9b;
-            grpSummary.Location = new Point(548, 362); grpSummary.Size = new Size(528, 134); grpSummary.Name = "grpSummary";
+            grpSummary.Location = new Point(548, 386); grpSummary.Size = new Size(528, 134); grpSummary.Name = "grpSummary";
             grpSummary.Controls.AddRange(new Control[] {
                 lblGrossLbl, lblGrossPay, lblTotalLbl, lblTotalDed, pnlSep, lblNPLbl, lblNetPay });
 
             // ── Buttons (btnY=506) ─────────────────────────────────────────
             btnCompute.BackColor = blue; btnCompute.FlatStyle = FlatStyle.Flat; btnCompute.FlatAppearance.BorderSize = 0;
             btnCompute.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold); btnCompute.ForeColor = Color.White;
-            btnCompute.Location = new Point(570, 506); btnCompute.Size = new Size(115, 34);
+            btnCompute.Location = new Point(570, 530); btnCompute.Size = new Size(115, 34);
             btnCompute.Text = "Compute"; btnCompute.Name = "btnCompute"; btnCompute.Click += btnCompute_Click;
 
             btnSave.BackColor = Color.FromArgb(40, 167, 69); btnSave.FlatStyle = FlatStyle.Flat; btnSave.FlatAppearance.BorderSize = 0;
             btnSave.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold); btnSave.ForeColor = Color.White;
-            btnSave.Location = new Point(693, 506); btnSave.Size = new Size(115, 34);
+            btnSave.Location = new Point(693, 530); btnSave.Size = new Size(115, 34);
             btnSave.Text = "Save"; btnSave.Enabled = false; btnSave.Name = "btnSave"; btnSave.Click += btnSave_Click;
 
             btnExport.BackColor = Color.FromArgb(108, 117, 125); btnExport.FlatStyle = FlatStyle.Flat; btnExport.FlatAppearance.BorderSize = 0;
             btnExport.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold); btnExport.ForeColor = Color.White;
-            btnExport.Location = new Point(816, 506); btnExport.Size = new Size(115, 34);
+            btnExport.Location = new Point(816, 530); btnExport.Size = new Size(115, 34);
             btnExport.Text = "Export PDF"; btnExport.Enabled = false; btnExport.Name = "btnExport"; btnExport.Click += btnExport_Click;
 
             btnClose.BackColor = Color.FromArgb(220, 53, 69); btnClose.FlatStyle = FlatStyle.Flat; btnClose.FlatAppearance.BorderSize = 0;
             btnClose.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold); btnClose.ForeColor = Color.White;
-            btnClose.Location = new Point(939, 506); btnClose.Size = new Size(115, 34);
+            btnClose.Location = new Point(939, 530); btnClose.Size = new Size(115, 34);
             btnClose.Text = "Close"; btnClose.Name = "btnClose"; btnClose.Click += btnClose_Click;
 
             // ── Form ──────────────────────────────────────────────────────
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1100, 552);
+            ClientSize = new Size(1100, 576);
             Controls.AddRange(new Control[] {
                 pnlEmp, pnlPeriod,
                 grpBasic, grpPremium, grpOT, grpRemarks,
@@ -531,14 +544,14 @@ namespace PayrollPH.Winforms
         private Label lblDP, lblAW, lblAWRes;
         private Label lblLP, lblHH, lblND;
         private Label lblReg, lblRst, lblHOT;
-        private Label lblSSSTxt, lblRefLbl, lblPHTxt, lblRefNote, lblPIBTxt;
+        private Label lblSSSTxt, lblRefLbl, lblPHTxt, lblRefNote, lblPIBTxt, lblWHTax;
         private Label lblSLTxt, lblSAdjTxt, lblCATxt, lblMLTxt;
         private Label lblEATxt, lblDATxt;
         private Label lblGrossLbl, lblTotalLbl, lblNPLbl;
         private Panel pnlSep;
         private NumericUpDown nudDaysPresent, nudAllowance, nudHolidayHours, nudNDHours;
         private NumericUpDown nudRegOTHours, nudRstOTHours, nudHolOTHours;
-        private TextBox txtSSS, txtPhilHealth, txtPagIBIG, txtSSSRefund;
+        private TextBox txtSSS, txtPhilHealth, txtPagIBIG, txtSSSRefund, txtWithholdingTax;
         private TextBox txtSSSLoan, txtCashAdvance, txtSSSAdjustment, txtMealLodging;
         private TextBox txtEarnAdjust, txtDeductAdjust, txtRemarks;
         private Label lblBasicPay, lblLongevityPay, lblHolidayPay, lblNDPay;

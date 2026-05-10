@@ -12,6 +12,10 @@
 
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             dgvSSS = new DataGridView();
             colMin = new DataGridViewTextBoxColumn();
             colMax = new DataGridViewTextBoxColumn();
@@ -34,6 +38,17 @@
             btnPhilHealthSave = new Button();
             btnPagIBIGSave = new Button();
             btnClose = new Button();
+            tabWithholdingTax = new TabPage();
+            lblTaxNote = new Label();
+            lblTaxYear = new Label();
+            nudTaxYear = new NumericUpDown();
+            btnSaveTax = new Button();
+            btnResetTax = new Button();
+            dgvTax = new DataGridView();
+            colTaxMin = new DataGridViewTextBoxColumn();
+            colTaxMax = new DataGridViewTextBoxColumn();
+            colTaxBase = new DataGridViewTextBoxColumn();
+            colTaxRate = new DataGridViewTextBoxColumn();
             pnlHeader = new Panel();
             lblHeader = new Label();
             tabControl = new TabControl();
@@ -60,6 +75,9 @@
             ((System.ComponentModel.ISupportInitialize)nudPagIBIGYear).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudPagIBIGRate).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudPagIBIGMax).BeginInit();
+            tabWithholdingTax.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)nudTaxYear).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvTax).BeginInit();
             pnlHeader.SuspendLayout();
             tabControl.SuspendLayout();
             tabSSS.SuspendLayout();
@@ -318,6 +336,134 @@
             btnClose.UseVisualStyleBackColor = false;
             btnClose.Click += btnClose_Click;
             // 
+            // tabWithholdingTax
+            // 
+            tabWithholdingTax.Controls.Add(lblTaxNote);
+            tabWithholdingTax.Controls.Add(lblTaxYear);
+            tabWithholdingTax.Controls.Add(nudTaxYear);
+            tabWithholdingTax.Controls.Add(btnSaveTax);
+            tabWithholdingTax.Controls.Add(btnResetTax);
+            tabWithholdingTax.Controls.Add(dgvTax);
+            tabWithholdingTax.Location = new Point(4, 34);
+            tabWithholdingTax.Name = "tabWithholdingTax";
+            tabWithholdingTax.Padding = new Padding(5);
+            tabWithholdingTax.Size = new Size(808, 412);
+            tabWithholdingTax.TabIndex = 3;
+            tabWithholdingTax.Text = "Withholding Tax";
+            // 
+            // lblTaxNote
+            // 
+            lblTaxNote.AutoSize = true;
+            lblTaxNote.Font = new Font("Segoe UI", 8.5F, FontStyle.Italic);
+            lblTaxNote.ForeColor = Color.DimGray;
+            lblTaxNote.Location = new Point(5, 8);
+            lblTaxNote.Name = "lblTaxNote";
+            lblTaxNote.Size = new Size(746, 23);
+            lblTaxNote.TabIndex = 0;
+            lblTaxNote.Text = "BIR TRAIN Law (RA 10963) — Editable annual brackets. Changes apply on next payroll computation.";
+            // 
+            // lblTaxYear
+            // 
+            lblTaxYear.AutoSize = true;
+            lblTaxYear.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblTaxYear.Location = new Point(5, 40);
+            lblTaxYear.Name = "lblTaxYear";
+            lblTaxYear.Size = new Size(138, 25);
+            lblTaxYear.TabIndex = 1;
+            lblTaxYear.Text = "Effective Year :";
+            // 
+            // nudTaxYear
+            // 
+            nudTaxYear.Font = new Font("Segoe UI", 9F);
+            nudTaxYear.Location = new Point(150, 38);
+            nudTaxYear.Maximum = new decimal(new int[] { 2099, 0, 0, 0 });
+            nudTaxYear.Minimum = new decimal(new int[] { 2023, 0, 0, 0 });
+            nudTaxYear.Name = "nudTaxYear";
+            nudTaxYear.Size = new Size(80, 31);
+            nudTaxYear.TabIndex = 1;
+            nudTaxYear.Value = new decimal(new int[] { 2026, 0, 0, 0 });
+            nudTaxYear.ValueChanged += nudTaxYear_ValueChanged;
+            // 
+            // btnSaveTax
+            // 
+            btnSaveTax.BackColor = Color.FromArgb(40, 167, 69);
+            btnSaveTax.FlatAppearance.BorderSize = 0;
+            btnSaveTax.FlatStyle = FlatStyle.Flat;
+            btnSaveTax.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnSaveTax.ForeColor = Color.White;
+            btnSaveTax.Location = new Point(600, 36);
+            btnSaveTax.Name = "btnSaveTax";
+            btnSaveTax.Size = new Size(100, 33);
+            btnSaveTax.TabIndex = 2;
+            btnSaveTax.Text = "Save Brackets";
+            btnSaveTax.UseVisualStyleBackColor = false;
+            btnSaveTax.Click += btnSaveTax_Click;
+            // 
+            // btnResetTax
+            // 
+            btnResetTax.BackColor = Color.FromArgb(108, 117, 125);
+            btnResetTax.FlatAppearance.BorderSize = 0;
+            btnResetTax.FlatStyle = FlatStyle.Flat;
+            btnResetTax.Font = new Font("Segoe UI", 9F);
+            btnResetTax.ForeColor = Color.White;
+            btnResetTax.Location = new Point(706, 36);
+            btnResetTax.Name = "btnResetTax";
+            btnResetTax.Size = new Size(95, 33);
+            btnResetTax.TabIndex = 2;
+            btnResetTax.Text = "Reset Default";
+            btnResetTax.UseVisualStyleBackColor = false;
+            btnResetTax.Click += btnResetTax_Click;
+            // 
+            // dgvTax
+            // 
+            dgvTax.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvTax.BackgroundColor = Color.White;
+            dgvTax.ColumnHeadersHeight = 34;
+            dgvTax.Columns.AddRange(new DataGridViewColumn[] { colTaxMin, colTaxMax, colTaxBase, colTaxRate });
+            dgvTax.Font = new Font("Segoe UI", 9F);
+            dgvTax.Location = new Point(5, 85);
+            dgvTax.Name = "dgvTax";
+            dgvTax.RowHeadersVisible = false;
+            dgvTax.RowHeadersWidth = 62;
+            dgvTax.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvTax.Size = new Size(795, 276);
+            dgvTax.TabIndex = 3;
+            // 
+            // colTaxMin
+            // 
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colTaxMin.DefaultCellStyle = dataGridViewCellStyle1;
+            colTaxMin.FillWeight = 80F;
+            colTaxMin.HeaderText = "Annual Income From (₱)";
+            colTaxMin.MinimumWidth = 8;
+            colTaxMin.Name = "colTaxMin";
+            // 
+            // colTaxMax
+            // 
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colTaxMax.DefaultCellStyle = dataGridViewCellStyle2;
+            colTaxMax.HeaderText = "Annual Income To (₱)  (0 = No Limit)";
+            colTaxMax.MinimumWidth = 8;
+            colTaxMax.Name = "colTaxMax";
+            // 
+            // colTaxBase
+            // 
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colTaxBase.DefaultCellStyle = dataGridViewCellStyle3;
+            colTaxBase.FillWeight = 80F;
+            colTaxBase.HeaderText = "Base Tax (₱)";
+            colTaxBase.MinimumWidth = 8;
+            colTaxBase.Name = "colTaxBase";
+            // 
+            // colTaxRate
+            // 
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colTaxRate.DefaultCellStyle = dataGridViewCellStyle4;
+            colTaxRate.FillWeight = 50F;
+            colTaxRate.HeaderText = "Rate (%)";
+            colTaxRate.MinimumWidth = 8;
+            colTaxRate.Name = "colTaxRate";
+            // 
             // pnlHeader
             // 
             pnlHeader.BackColor = Color.FromArgb(0, 122, 204);
@@ -343,6 +489,7 @@
             tabControl.Controls.Add(tabSSS);
             tabControl.Controls.Add(tabPhilHealth);
             tabControl.Controls.Add(tabPagIBIG);
+            tabControl.Controls.Add(tabWithholdingTax);
             tabControl.Font = new Font("Segoe UI", 9F);
             tabControl.Location = new Point(10, 58);
             tabControl.Name = "tabControl";
@@ -533,6 +680,10 @@
             ((System.ComponentModel.ISupportInitialize)nudPagIBIGYear).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudPagIBIGRate).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudPagIBIGMax).EndInit();
+            tabWithholdingTax.ResumeLayout(false);
+            tabWithholdingTax.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)nudTaxYear).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvTax).EndInit();
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             tabControl.ResumeLayout(false);
@@ -569,6 +720,12 @@
         private DataGridViewTextBoxColumn colRate;
         private DataGridViewTextBoxColumn colContrib;
         private Panel pnlHeader;
+        private TabPage tabWithholdingTax;
+        private System.Windows.Forms.DataGridView dgvTax;
+        private DataGridViewTextBoxColumn colTaxMin, colTaxMax, colTaxBase, colTaxRate;
+        private Label lblTaxYear; private NumericUpDown nudTaxYear;
+        private Button btnSaveTax, btnResetTax;
+        private Label lblTaxNote;
         private Label lblHeader;
         private TabControl tabControl;
         private TabPage tabSSS;

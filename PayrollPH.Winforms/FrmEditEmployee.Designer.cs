@@ -94,6 +94,7 @@
             Pos(nudSalary, fx, pad, fw); nudSalary.TabIndex = 1; nudSalary.ValueChanged += nudSalary_ValueChanged;
             nudRatePerDay.DecimalPlaces = 2; nudRatePerDay.Font = f9; nudRatePerDay.ThousandsSeparator = true;
             Pos(nudRatePerDay, fx, pad + rh, fw); nudRatePerDay.TabIndex = 3;
+            nudRatePerDay.ValueChanged += nudRatePerDay_ValueChanged;
             nudVL.DecimalPlaces = 2; nudVL.Font = f9; Pos(nudVL, fx, pad + rh * 2, fw); nudVL.TabIndex = 5;
             nudSL.DecimalPlaces = 2; nudSL.Font = f9; Pos(nudSL, rFx, pad + rh * 2, rFw); nudSL.TabIndex = 7;
             nudAllowance.DecimalPlaces = 2; nudAllowance.Font = f9; nudAllowance.ThousandsSeparator = true; nudAllowance.Name = "nudAllowance";

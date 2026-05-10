@@ -1,4 +1,5 @@
 ﻿using PayrollPH.Common.Enums;
+using System.Linq;
 using PayrollPH.Data;
 using PayrollPH.Data.Entities;
 using PayrollPH.Services.Payroll;
@@ -11,6 +12,7 @@ namespace PayrollPH.Winforms
     public partial class FrmPayrollComputation : Form
     {
         private readonly PayrollDbContext _db;
+        private System.Collections.Generic.List<PayrollPH.Data.Entities.WithholdingTaxBracket> _taxBrackets;
         private readonly int _employeeId;
         private Employee _employee;
         private PayrollResult _computed;
@@ -79,6 +81,7 @@ namespace PayrollPH.Winforms
             cboMonth.SelectedIndexChanged += OnPeriodChanged;
             cboPeriod.SelectedIndexChanged += OnPeriodChanged;
 
+            LoadTaxBrackets();
             PreFillContributions();
             UpdatePeriodDates();
             LoadExistingPayroll();
@@ -119,6 +122,21 @@ namespace PayrollPH.Winforms
             }
         }
 
+        private void LoadTaxBrackets()
+        {
+            int year = DateTime.Now.Year;
+            _taxBrackets = _db.WithholdingTaxBrackets
+                .Where(b => b.EffectiveYear == year)
+                .OrderBy(b => b.OrderIndex)
+                .ToList();
+            // Fall back to previous year if current year not seeded
+            if (_taxBrackets.Count == 0)
+                _taxBrackets = _db.WithholdingTaxBrackets
+                    .OrderByDescending(b => b.EffectiveYear)
+                    .ThenBy(b => b.OrderIndex)
+                    .ToList();
+        }
+
         private void PreFillContributions()
         {
             if (_employee == null) return;
@@ -127,6 +145,10 @@ namespace PayrollPH.Winforms
             txtSSS.Text = Math.Round(PayrollService.ComputeSSS(_employee.MonthlyBasicSalary) / divisor, 2).ToString("N2");
             txtPhilHealth.Text = Math.Round(PayrollService.ComputePhilHealth(_employee.MonthlyBasicSalary) / divisor, 2).ToString("N2");
             txtPagIBIG.Text = Math.Round(PayrollService.ComputePagIBIG(_employee.MonthlyBasicSalary) / divisor, 2).ToString("N2");
+            // Withholding tax pre-fill based on basic salary only (will recompute on Compute click)
+            decimal estTaxable = Math.Max(0m, (_employee.MonthlyBasicSalary / divisor)
+                - D(txtSSS.Text) - D(txtPhilHealth.Text) - D(txtPagIBIG.Text));
+            txtWithholdingTax.Text = PayrollService.ComputeWithholdingTax(estTaxable, _employee.PayrollType, _taxBrackets).ToString("N2");
         }
 
         private void LoadExistingPayroll()
@@ -159,6 +181,7 @@ namespace PayrollPH.Winforms
             txtPhilHealth.Text = existing.PhilHealth.ToString("N2");
             txtPagIBIG.Text = existing.PagIBIG.ToString("N2");
             txtSSSRefund.Text = existing.SSSRefund.ToString("N2");
+            txtWithholdingTax.Text = existing.WithholdingTax.ToString("N2");
 
             txtSSSLoan.Text = existing.SSSLoan.ToString("N2");
             txtCashAdvance.Text = existing.CashAdvance.ToString("N2");
@@ -187,6 +210,8 @@ namespace PayrollPH.Winforms
             nudHolidayHours.Value = 0; nudNDHours.Value = 0;
             nudRegOTHours.Value = 0; nudRstOTHours.Value = 0; nudHolOTHours.Value = 0;
             txtSSSRefund.Text = "0.00";
+            txtWithholdingTax.Text = "0.00";
+            lblAWRes.Text = "₱0.00";
             txtSSSLoan.Text = "0.00"; txtCashAdvance.Text = "0.00";
             txtSSSAdjustment.Text = "0.00"; txtMealLodging.Text = "0.00";
             txtEarnAdjust.Text = "0.00"; txtDeductAdjust.Text = "0.00";
@@ -243,6 +268,7 @@ namespace PayrollPH.Winforms
             PhilHealth = D(txtPhilHealth.Text),
             PagIBIG = D(txtPagIBIG.Text),
             SSSRefund = D(txtSSSRefund.Text),
+            WithholdingTax = D(txtWithholdingTax.Text),
             SSSLoan = D(txtSSSLoan.Text),
             CashAdvance = D(txtCashAdvance.Text),
             SSSAdjustment = D(txtSSSAdjustment.Text),
@@ -254,7 +280,9 @@ namespace PayrollPH.Winforms
 
         private void DisplayResults(PayrollResult r)
         {
+            txtWithholdingTax.Text = r.WithholdingTax.ToString("N2");
             lblBasicPay.Text = $"₱{r.BasicPay:N2}";
+            lblAWRes.Text = $"₱{r.Allowance:N2}";
             lblLongevityPay.Text = $"₱{r.LongevityPay:N2}";
             lblHolidayPay.Text = $"₱{r.HolidayPay:N2}";
             lblNDPay.Text = $"₱{r.NightDifferentialPay:N2}";

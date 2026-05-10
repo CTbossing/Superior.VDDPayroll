@@ -147,6 +147,7 @@ namespace PayrollPH.Services.Export
                                 DedRow(ded, "Meal & Lodging", $"Ph {payroll.MealLodging:N2}", "#FFF5F5");
                                 DedRow(ded, "Earn Adjustment", $"Ph {payroll.EarnAdjustment:N2}");
                                 DedRow(ded, "Ded. Adjustment", $"Ph {payroll.DeductionAdjustment:N2}", "#FFF5F5");
+                                DedRow(ded, "Withholding Tax", $"Ph {payroll.WithholdingTax:N2}");
 
                                 ded.Item().Background("#F8D7DA").Padding(5).Row(r =>
                                 {

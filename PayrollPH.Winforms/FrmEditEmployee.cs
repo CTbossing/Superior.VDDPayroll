@@ -11,6 +11,7 @@ namespace PayrollPH.Winforms
     public partial class FrmEditEmployee : Form
     {
         private readonly PayrollDbContext _db;
+        private bool _syncing = false; // prevents circular update between salary and rate
         private readonly int _employeeId;
         private readonly EmployeeService _employeeService;
         private Employee _employee;
@@ -95,13 +96,34 @@ namespace PayrollPH.Winforms
             cboStatus.SelectedItem = _employee.Status.ToString();
             if (cboStatus.SelectedIndex < 0) cboStatus.SelectedIndex = 0;
 
+            cboPayrollType.SelectedIndex = _employee.PayrollType ==
+                PayrollPH.Common.Enums.PayrollType.SemiMonthly ? 0 : 1;
+
+            dtpHireDate.Value = _employee.HireDate == default
+                ? DateTime.Today : _employee.HireDate;
+
+            nudAllowance.Value = _employee.Allowance;
+            nudLongevityPay.Value = _employee.LongevityPay;
+
             txtRemarks.Clear();
         }
 
         private void nudSalary_ValueChanged(object sender, EventArgs e)
         {
+            if (_syncing) return;
+            _syncing = true;
             if (nudSalary.Value > 0)
                 nudRatePerDay.Value = Math.Round(nudSalary.Value / 22m, 2);
+            _syncing = false;
+        }
+
+        private void nudRatePerDay_ValueChanged(object sender, EventArgs e)
+        {
+            if (_syncing) return;
+            _syncing = true;
+            if (nudRatePerDay.Value > 0)
+                nudSalary.Value = Math.Round(nudRatePerDay.Value * 22m, 2);
+            _syncing = false;
         }
 
         private void btnSave_Click(object sender, EventArgs e)

@@ -9,6 +9,7 @@ namespace PayrollPH.Data
         public DbSet<Employee> Employees { get; set; }
         public DbSet<Role> Roles { get; set; }
         public DbSet<AuditLog> AuditLogs { get; set; }
+        public DbSet<WithholdingTaxBracket> WithholdingTaxBrackets { get; set; }
         public DbSet<PayrollResult> PayrollResults { get; set; }
         public DbSet<SSSBracket> SSSBrackets { get; set; }
         public DbSet<ContributionSetting> ContributionSettings { get; set; }
@@ -28,6 +29,7 @@ namespace PayrollPH.Data
             modelBuilder.Entity<PayrollResult>().ToTable("tbl_PayrollResults");
             modelBuilder.Entity<SSSBracket>().ToTable("tbl_SSSBrackets");
             modelBuilder.Entity<ContributionSetting>().ToTable("tbl_ContributionSettings");
+            modelBuilder.Entity<WithholdingTaxBracket>().ToTable("tbl_WithholdingTaxBrackets");
 
             // Computed properties — not mapped to DB columns
             modelBuilder.Entity<Employee>()
@@ -37,6 +39,10 @@ namespace PayrollPH.Data
             // PayrollResult — composite key is (EmployeeId, Year, Month, Period)
             modelBuilder.Entity<PayrollResult>()
                 .HasIndex(p => new { p.EmployeeId, p.Year, p.Month, p.Period })
+                .IsUnique();
+
+            modelBuilder.Entity<WithholdingTaxBracket>()
+                .HasIndex(b => new { b.EffectiveYear, b.OrderIndex })
                 .IsUnique();
 
             // User → Employee (one-to-one)
