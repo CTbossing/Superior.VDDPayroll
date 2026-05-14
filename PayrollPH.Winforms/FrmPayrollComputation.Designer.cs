@@ -76,6 +76,9 @@ namespace PayrollPH.Winforms
             lblTotalDed = new Label();
             lblNetPay = new Label();
             lblRemarks = new Label();
+            nudOtherEarning = new NumericUpDown();
+            chkOtherEarningTaxable = new CheckBox();
+            lblOtherEarnLbl = new Label();
             btnCompute = new Button();
             btnSave = new Button();
             btnExport = new Button();
@@ -114,6 +117,7 @@ namespace PayrollPH.Winforms
             pnlSep = new Panel();
 
             ((System.ComponentModel.ISupportInitialize)nudDaysPresent).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudOtherEarning).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudAllowance).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudHolidayHours).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudNDHours).BeginInit();
@@ -255,11 +259,23 @@ namespace PayrollPH.Winforms
             lblAWRes.Font = f9b; lblAWRes.TextAlign = ContentAlignment.MiddleRight;
             lblAWRes.Text = "₱0.00"; lblAWRes.AutoSize = false;
 
-            grpBasic.Text = "1. Basic Pay"; grpBasic.Font = f9b;
-            grpBasic.Location = new Point(10, 134); grpBasic.Size = new Size(528, 70); grpBasic.Name = "grpBasic";
-            grpBasic.Controls.AddRange(new Control[] { lblDP, nudDaysPresent, lblBasicPay, lblAW, nudAllowance, lblAWRes });
+            lblOtherEarnLbl.Text = "Other Earning :"; lblOtherEarnLbl.Left = 12; lblOtherEarnLbl.Top = 66;
+            lblOtherEarnLbl.Width = 175; lblOtherEarnLbl.Height = 20; lblOtherEarnLbl.Font = f9; lblOtherEarnLbl.AutoSize = false;
 
-            // ── grpPremium (top=210 h=94) ──────────────────────────────────
+            nudOtherEarning.Left = 190; nudOtherEarning.Top = 64; nudOtherEarning.Width = 120; nudOtherEarning.Height = 20;
+            nudOtherEarning.Font = f9; nudOtherEarning.DecimalPlaces = 2; nudOtherEarning.Maximum = 999999; nudOtherEarning.Increment = 100;
+            nudOtherEarning.ThousandsSeparator = true; nudOtherEarning.Name = "nudOtherEarning"; nudOtherEarning.TabIndex = 3;
+
+            chkOtherEarningTaxable.Text = "Taxable"; chkOtherEarningTaxable.Left = 318; chkOtherEarningTaxable.Top = 65;
+            chkOtherEarningTaxable.Width = 90; chkOtherEarningTaxable.Height = 20; chkOtherEarningTaxable.Font = f9;
+            chkOtherEarningTaxable.Checked = false; chkOtherEarningTaxable.Name = "chkOtherEarningTaxable";
+
+            grpBasic.Text = "1. Basic Pay"; grpBasic.Font = f9b;
+            grpBasic.Location = new Point(10, 134); grpBasic.Size = new Size(528, 94); grpBasic.Name = "grpBasic";
+            grpBasic.Controls.AddRange(new Control[] { lblDP, nudDaysPresent, lblBasicPay, lblAW, nudAllowance, lblAWRes,
+                lblOtherEarnLbl, nudOtherEarning, chkOtherEarningTaxable });
+
+            // ── grpPremium (top=278 h=94) ──────────────────────────────────
             lblLP.Text = "Longevity Pay :"; lblLP.Left = 12; lblLP.Top = 18;
             lblLP.Width = 175; lblLP.Height = 20; lblLP.Font = f9; lblLP.AutoSize = false;
 
@@ -290,7 +306,7 @@ namespace PayrollPH.Winforms
             lblNDPay.Text = "₱0.00"; lblNDPay.AutoSize = false; lblNDPay.Name = "lblNDPay";
 
             grpPremium.Text = "2. Premium Pay"; grpPremium.Font = f9b;
-            grpPremium.Location = new Point(10, 210); grpPremium.Size = new Size(528, 94); grpPremium.Name = "grpPremium";
+            grpPremium.Location = new Point(10, 234); grpPremium.Size = new Size(528, 94); grpPremium.Name = "grpPremium";
             grpPremium.Controls.AddRange(new Control[] {
                 lblLP, lblLongevityPay, lblHH, nudHolidayHours, lblHolidayPay, lblND, nudNDHours, lblNDPay });
 
@@ -329,7 +345,7 @@ namespace PayrollPH.Winforms
             lblHolOTPay.Text = "₱0.00"; lblHolOTPay.AutoSize = false; lblHolOTPay.Name = "lblHolOTPay";
 
             grpOT.Text = "3. Overtime Pay"; grpOT.Font = f9b;
-            grpOT.Location = new Point(10, 310); grpOT.Size = new Size(528, 94); grpOT.Name = "grpOT";
+            grpOT.Location = new Point(10, 334); grpOT.Size = new Size(528, 94); grpOT.Name = "grpOT";
             grpOT.Controls.AddRange(new Control[] {
                 lblReg, nudRegOTHours, lblRegOTPay,
                 lblRst, nudRstOTHours, lblRstOTPay,
@@ -344,7 +360,7 @@ namespace PayrollPH.Winforms
             lblRemarks.Size = new Size(0, 0); lblRemarks.Name = "lblRemarks";
 
             grpRemarks.Text = "Remarks"; grpRemarks.Font = f9b;
-            grpRemarks.Location = new Point(10, 410); grpRemarks.Size = new Size(528, 74); grpRemarks.Name = "grpRemarks";
+            grpRemarks.Location = new Point(10, 434); grpRemarks.Size = new Size(528, 74); grpRemarks.Name = "grpRemarks";
             grpRemarks.Controls.Add(txtRemarks);
 
             // ── grpGovDed (top=134 h=94) ───────────────────────────────────
@@ -513,6 +529,7 @@ namespace PayrollPH.Winforms
             Name = "FrmPayrollComputation"; Text = "Payroll Computation";
 
             ((System.ComponentModel.ISupportInitialize)nudDaysPresent).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudOtherEarning).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudAllowance).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudHolidayHours).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudNDHours).EndInit();
@@ -541,6 +558,9 @@ namespace PayrollPH.Winforms
         private ComboBox cboYear, cboMonth, cboPeriod;
         private DateTimePicker dtpStart, dtpEnd;
         private GroupBox grpBasic, grpPremium, grpOT, grpGovDed, grpLoans, grpAdj, grpSummary, grpRemarks;
+        private NumericUpDown nudOtherEarning;
+        private CheckBox chkOtherEarningTaxable;
+        private Label lblOtherEarnLbl;
         private Label lblDP, lblAW, lblAWRes;
         private Label lblLP, lblHH, lblND;
         private Label lblReg, lblRst, lblHOT;

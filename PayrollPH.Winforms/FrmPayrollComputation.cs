@@ -1,10 +1,11 @@
-﻿using PayrollPH.Common.Enums;
-using System.Linq;
+﻿using Microsoft.EntityFrameworkCore;
+using PayrollPH.Common.Enums;
 using PayrollPH.Data;
 using PayrollPH.Data.Entities;
 using PayrollPH.Services.Payroll;
 using PayrollPH.WinForms;
 using System;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace PayrollPH.Winforms
@@ -27,7 +28,11 @@ namespace PayrollPH.Winforms
 
         private void FrmPayrollComputation_Load(object sender, EventArgs e)
         {
-            _employee = _db.Employees.Find(_employeeId);
+            // AsNoTracking forces a fresh DB read — bypasses EF Core identity map cache
+            // Important: HireDate, PayrollType changes in FrmEditEmployee must reflect immediately
+            _employee = _db.Employees
+                .AsNoTracking()
+                .FirstOrDefault(e => e.EmployeeId == _employeeId);
             if (_employee == null)
             {
                 MessageBox.Show("Employee not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -84,6 +89,7 @@ namespace PayrollPH.Winforms
             LoadTaxBrackets();
             PreFillContributions();
             UpdatePeriodDates();
+            UpdateLongevityDisplay();
             LoadExistingPayroll();
         }
 
@@ -96,6 +102,7 @@ namespace PayrollPH.Winforms
         private void OnPeriodChanged(object sender, EventArgs e)
         {
             UpdatePeriodDates();
+            UpdateLongevityDisplay();
             LoadExistingPayroll();
         }
 
@@ -151,6 +158,44 @@ namespace PayrollPH.Winforms
             txtWithholdingTax.Text = PayrollService.ComputeWithholdingTax(estTaxable, _employee.PayrollType, _taxBrackets).ToString("N2");
         }
 
+        private void UpdateLongevityDisplay()
+        {
+            if (_employee == null) return;
+
+            bool isLastPeriod =
+                _employee.PayrollType == PayrollType.Monthly ||
+                (_employee.PayrollType == PayrollType.SemiMonthly && SelectedPeriod == 2);
+
+            if (!isLastPeriod)
+            {
+                lblLongevityPay.Text = "₱0.00  (Period 1)";
+                return;
+            }
+            if (_employee.Status != PayrollPH.Common.Enums.EmployeeStatus.Active)
+            {
+                lblLongevityPay.Text = "₱0.00  (Inactive)";
+                return;
+            }
+            if (_employee.HireDate == default)
+            {
+                lblLongevityPay.Text = "₱0.00  (No HireDate)";
+                return;
+            }
+
+            DateTime periodEnd = dtpEnd.Value.Date;
+            double years = (periodEnd - _employee.HireDate).TotalDays / 365.25;
+            int tiers = (int)(years / 2);
+
+            if (tiers < 1)
+            {
+                lblLongevityPay.Text = $"₱0.00  ({years:F1} yrs — needs 2)";
+                return;
+            }
+
+            decimal amount = 100m + tiers * 50m;
+            lblLongevityPay.Text = $"₱{amount:N2}  ({years:F1} yrs)";
+        }
+
         private void LoadExistingPayroll()
         {
             if (cboYear.SelectedItem == null || cboMonth.SelectedIndex < 0) return;
@@ -163,12 +208,16 @@ namespace PayrollPH.Winforms
                 ResetInputs();
                 PreFillContributions();
                 nudAllowance.Value = _employee.Allowance;
+                nudOtherEarning.Value = 0;
+                chkOtherEarningTaxable.Checked = false;
                 return;
             }
 
             // Populate inputs from existing
             nudDaysPresent.Value = Math.Min(existing.DaysPresent, nudDaysPresent.Maximum);
             nudAllowance.Value = Math.Min(existing.Allowance, nudAllowance.Maximum);
+            nudOtherEarning.Value = Math.Min(existing.OtherEarning, nudOtherEarning.Maximum);
+            chkOtherEarningTaxable.Checked = existing.OtherEarningTaxable;
 
             nudHolidayHours.Value = Math.Min(existing.HolidayHours, nudHolidayHours.Maximum);
             nudNDHours.Value = Math.Min(existing.NightDifferentialHours, nudNDHours.Maximum);
@@ -207,6 +256,7 @@ namespace PayrollPH.Winforms
         private void ResetInputs()
         {
             nudDaysPresent.Value = 0; nudAllowance.Value = 0;
+            nudOtherEarning.Value = 0; chkOtherEarningTaxable.Checked = false;
             nudHolidayHours.Value = 0; nudNDHours.Value = 0;
             nudRegOTHours.Value = 0; nudRstOTHours.Value = 0; nudHolOTHours.Value = 0;
             txtSSSRefund.Text = "0.00";
@@ -216,7 +266,8 @@ namespace PayrollPH.Winforms
             txtSSSAdjustment.Text = "0.00"; txtMealLodging.Text = "0.00";
             txtEarnAdjust.Text = "0.00"; txtDeductAdjust.Text = "0.00";
             txtRemarks.Text = string.Empty;
-            lblBasicPay.Text = "₱0.00"; lblLongevityPay.Text = "₱0.00";
+            lblBasicPay.Text = "₱0.00";
+            UpdateLongevityDisplay();
             lblHolidayPay.Text = "₱0.00"; lblNDPay.Text = "₱0.00";
             lblRegOTPay.Text = "₱0.00"; lblRstOTPay.Text = "₱0.00"; lblHolOTPay.Text = "₱0.00";
             lblGrossPay.Text = "₱0.00"; lblTotalDed.Text = "₱0.00"; lblNetPay.Text = "₱0.00";
@@ -259,6 +310,8 @@ namespace PayrollPH.Winforms
             PeriodEnd = dtpEnd.Value.Date,
             DaysPresent = nudDaysPresent.Value,
             Allowance = nudAllowance.Value,
+            OtherEarning = nudOtherEarning.Value,
+            OtherEarningTaxable = chkOtherEarningTaxable.Checked,
             HolidayHours = nudHolidayHours.Value,
             NightDifferentialHours = nudNDHours.Value,
             RegularOTHours = nudRegOTHours.Value,
@@ -283,7 +336,9 @@ namespace PayrollPH.Winforms
             txtWithholdingTax.Text = r.WithholdingTax.ToString("N2");
             lblBasicPay.Text = $"₱{r.BasicPay:N2}";
             lblAWRes.Text = $"₱{r.Allowance:N2}";
-            lblLongevityPay.Text = $"₱{r.LongevityPay:N2}";
+            lblLongevityPay.Text = r.LongevityPay > 0
+                ? $"₱{r.LongevityPay:N2}"
+                : lblLongevityPay.Text; // keep the reason text if 0
             lblHolidayPay.Text = $"₱{r.HolidayPay:N2}";
             lblNDPay.Text = $"₱{r.NightDifferentialPay:N2}";
             lblRegOTPay.Text = $"₱{r.RegularOTPay:N2}";

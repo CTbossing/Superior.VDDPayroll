@@ -18,6 +18,8 @@ namespace PayrollPH.Services.Payroll
         // Basic Pay
         public decimal DaysPresent { get; set; }
         public decimal Allowance { get; set; }
+        public decimal OtherEarning { get; set; }
+        public bool OtherEarningTaxable { get; set; }
 
         // Premium Pay
         public decimal HolidayHours { get; set; }
@@ -99,7 +101,7 @@ namespace PayrollPH.Services.Payroll
             decimal holidayOTPay = Math.Round(inp.HolidayOTHours * ratePerHour * 2.60m, 2);
 
             // ── Gross Pay ──────────────────────────────────────────────────
-            decimal grossPay = basicPay + inp.Allowance + longevityPay
+            decimal grossPay = basicPay + inp.Allowance + inp.OtherEarning + longevityPay
                              + holidayPay + nightDifferentialPay
                              + regularOTPay + restdayOTPay + holidayOTPay
                              + inp.EarnAdjustment;
@@ -107,7 +109,14 @@ namespace PayrollPH.Services.Payroll
             // ── Total Deductions ───────────────────────────────────────────
             // Withholding Tax — TRAIN Law 2023
             // Taxable = gross earnings minus mandatory contributions (non-taxable)
-            decimal taxableIncome = Math.Max(0m, grossPay - inp.SSS - inp.PhilHealth - inp.PagIBIG);
+            // OtherEarning is included in tax only if checkbox is ticked
+            decimal taxableIncome = Math.Max(0m,
+                basicPay + inp.Allowance + longevityPay
+                + holidayPay + nightDifferentialPay
+                + regularOTPay + restdayOTPay + holidayOTPay
+                + inp.EarnAdjustment
+                + (inp.OtherEarningTaxable ? inp.OtherEarning : 0m)
+                - inp.SSS - inp.PhilHealth - inp.PagIBIG);
             decimal withholdingTax = ComputeWithholdingTax(taxableIncome, employee.PayrollType, taxBrackets);
 
             decimal totalDeductions =
@@ -132,6 +141,8 @@ namespace PayrollPH.Services.Payroll
                 RatePerDay = ratePerDay,
                 BasicPay = basicPay,
                 Allowance = inp.Allowance,
+                OtherEarning = inp.OtherEarning,
+                OtherEarningTaxable = inp.OtherEarningTaxable,
 
                 LongevityPay = longevityPay,
                 HolidayHours = inp.HolidayHours,
@@ -189,6 +200,8 @@ namespace PayrollPH.Services.Payroll
                 existing.RatePerDay = result.RatePerDay;
                 existing.BasicPay = result.BasicPay;
                 existing.Allowance = result.Allowance;
+                existing.OtherEarning = result.OtherEarning;
+                existing.OtherEarningTaxable = result.OtherEarningTaxable;
 
                 existing.LongevityPay = result.LongevityPay;
                 existing.HolidayHours = result.HolidayHours;

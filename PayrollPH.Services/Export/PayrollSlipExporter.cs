@@ -22,21 +22,21 @@ namespace PayrollPH.Services.Export
                 container.Page(page =>
                 {
                     page.Size(PageSizes.A4.Landscape());
-                    page.Margin(18);
-                    page.DefaultTextStyle(x => x.FontFamily("Arial").FontSize(8));
+                    page.Margin(10);
+                    page.DefaultTextStyle(x => x.FontFamily("Arial").FontSize(6));
 
                     // ── Header ────────────────────────────────────────────
                     page.Header().Column(col =>
                     {
-                        col.Item().Background("#0D6EFD").Padding(8).Row(row =>
+                        col.Item().Background("#0D6EFD").Padding(5).Row(row =>
                         {
                             row.RelativeItem().Text("PAYROLL SLIP")
-                                .FontSize(14).Bold().FontColor("#FFFFFF");
+                                .FontSize(10).Bold().FontColor("#FFFFFF");
                             row.RelativeItem().AlignRight().Text(monthName)
-                                .FontSize(12).Bold().FontColor("#FFFFFF");
+                                .FontSize(9).Bold().FontColor("#FFFFFF");
                         });
 
-                        col.Item().PaddingTop(4).Row(row =>
+                        col.Item().PaddingTop(2).Row(row =>
                         {
                             // Left — personal info
                             row.RelativeItem(3).Column(c =>
@@ -96,11 +96,11 @@ namespace PayrollPH.Services.Export
                             });
                         });
 
-                        col.Item().PaddingTop(4).LineHorizontal(1).LineColor("#0D6EFD");
+                        col.Item().PaddingTop(2).LineHorizontal(1).LineColor("#0D6EFD");
                     });
 
                     // ── Content ───────────────────────────────────────────
-                    page.Content().PaddingTop(8).Column(col =>
+                    page.Content().PaddingTop(4).Column(col =>
                     {
                         // Earnings | Deductions side by side
                         col.Item().Row(row =>
@@ -108,24 +108,26 @@ namespace PayrollPH.Services.Export
                             // ── Earnings ──────────────────────────────────
                             row.RelativeItem().Column(earn =>
                             {
-                                earn.Item().Background("#E8F4E8").Padding(4)
-                                    .Text("EARNINGS").Bold().FontSize(9).FontColor("#155724");
+                                earn.Item().Background("#E8F4E8").Padding(2)
+                                    .Text("EARNINGS").Bold().FontSize(7).FontColor("#155724");
 
                                 EarnRow(earn, "Monthly Basic Salary", $"Ph {employee.MonthlyBasicSalary:N2}");
                                 EarnRow(earn, $"Basic Pay ({payroll.DaysPresent:N1} days)", $"Ph {payroll.BasicPay:N2}", "#F5F5F5");
                                 EarnRow(earn, "Allowance", $"Ph {payroll.Allowance:N2}");
-                                EarnRow(earn, "Longevity Pay", $"Ph {payroll.LongevityPay:N2}", "#F5F5F5");
+                                var otherTax = payroll.OtherEarningTaxable ? " (Taxable)" : " (Non-taxable)";
+                                EarnRow(earn, $"Other Earning{otherTax}", $"Ph {payroll.OtherEarning:N2}", "#F5F5F5");
+                                EarnRow(earn, "Longevity Pay", $"Ph {payroll.LongevityPay:N2}");
                                 EarnRow(earn, $"Holiday Pay ({payroll.HolidayHours:N2} hrs)", $"Ph {payroll.HolidayPay:N2}");
                                 EarnRow(earn, $"Night Diff. ({payroll.NightDifferentialHours:N2} hrs)", $"Ph {payroll.NightDifferentialPay:N2}", "#F5F5F5");
                                 EarnRow(earn, $"Regular OT ({payroll.RegularOTHours:N2} hrs)", $"Ph {payroll.RegularOTPay:N2}");
                                 EarnRow(earn, $"Rest Day OT ({payroll.RestdayOTHours:N2} hrs)", $"Ph {payroll.RestdayOTPay:N2}", "#F5F5F5");
                                 EarnRow(earn, $"Holiday OT ({payroll.HolidayOTHours:N2} hrs)", $"Ph {payroll.HolidayOTPay:N2}");
 
-                                earn.Item().Background("#D4EDDA").Padding(5).Row(r =>
+                                earn.Item().Background("#D4EDDA").Padding(3).Row(r =>
                                 {
-                                    r.RelativeItem().Text("GROSS PAY").Bold().FontSize(9).FontColor("#155724");
-                                    r.ConstantItem(110).AlignRight()
-                                        .Text($"Ph {payroll.GrossPay:N2}").Bold().FontSize(9).FontColor("#155724");
+                                    r.RelativeItem().Text("GROSS PAY").Bold().FontSize(7).FontColor("#155724");
+                                    r.ConstantItem(90).AlignRight()
+                                        .Text($"Ph {payroll.GrossPay:N2}").Bold().FontSize(7).FontColor("#155724");
                                 });
                             });
 
@@ -134,8 +136,8 @@ namespace PayrollPH.Services.Export
                             // ── Deductions ────────────────────────────────
                             row.RelativeItem().Column(ded =>
                             {
-                                ded.Item().Background("#FFE8E8").Padding(4)
-                                    .Text("DEDUCTIONS").Bold().FontSize(9).FontColor("#721C24");
+                                ded.Item().Background("#FFE8E8").Padding(2)
+                                    .Text("DEDUCTIONS").Bold().FontSize(7).FontColor("#721C24");
 
                                 DedRow(ded, "SSS", $"Ph {payroll.SSS:N2}");
                                 DedRow(ded, "PhilHealth", $"Ph {payroll.PhilHealth:N2}", "#FFF5F5");
@@ -149,28 +151,28 @@ namespace PayrollPH.Services.Export
                                 DedRow(ded, "Ded. Adjustment", $"Ph {payroll.DeductionAdjustment:N2}", "#FFF5F5");
                                 DedRow(ded, "Withholding Tax", $"Ph {payroll.WithholdingTax:N2}");
 
-                                ded.Item().Background("#F8D7DA").Padding(5).Row(r =>
+                                ded.Item().Background("#F8D7DA").Padding(3).Row(r =>
                                 {
-                                    r.RelativeItem().Text("TOTAL DEDUCTIONS").Bold().FontSize(9).FontColor("#721C24");
-                                    r.ConstantItem(110).AlignRight()
-                                        .Text($"Ph {payroll.TotalDeductions:N2}").Bold().FontSize(9).FontColor("#721C24");
+                                    r.RelativeItem().Text("TOTAL DEDUCTIONS").Bold().FontSize(7).FontColor("#721C24");
+                                    r.ConstantItem(90).AlignRight()
+                                        .Text($"Ph {payroll.TotalDeductions:N2}").Bold().FontSize(7).FontColor("#721C24");
                                 });
                             });
                         });
 
                         // ── Net Pay ───────────────────────────────────────
-                        col.Item().PaddingTop(10)
-                            .BorderTop(2).BorderColor("#0D6EFD")
+                        col.Item().PaddingTop(5)
+                            .BorderTop(1).BorderColor("#0D6EFD")
                             .PaddingTop(5).AlignRight()
                             .Text($"NET PAY:  Ph {payroll.NetPay:N2}")
-                            .Bold().FontSize(20).FontColor("#0D6EFD");
+                            .Bold().FontSize(13).FontColor("#0D6EFD");
 
                         // ── Signature block ───────────────────────────────
-                        col.Item().PaddingTop(20).Row(row =>
+                        col.Item().PaddingTop(10).Row(row =>
                         {
                             row.RelativeItem().Column(c =>
                             {
-                                c.Item().Height(35);
+                                c.Item().Height(22);
                                 c.Item().BorderBottom(1).BorderColor("#333333");
                                 c.Item().PaddingTop(3).Text("Employee Signature")
                                     .FontSize(7).FontColor("#555555");
@@ -178,7 +180,7 @@ namespace PayrollPH.Services.Export
                             row.ConstantItem(80);
                             row.RelativeItem().Column(c =>
                             {
-                                c.Item().Height(35);
+                                c.Item().Height(22);
                                 c.Item().BorderBottom(1).BorderColor("#333333");
                                 c.Item().PaddingTop(3).Text("Authorized by")
                                     .FontSize(7).FontColor("#555555");
@@ -201,19 +203,19 @@ namespace PayrollPH.Services.Export
 
         private static void EarnRow(ColumnDescriptor col, string label, string value, string bg = "#FFFFFF")
         {
-            col.Item().Background(bg).Padding(3).Row(r =>
+            col.Item().Background(bg).Padding(1.5f).Row(r =>
             {
-                r.RelativeItem().Text(label).FontSize(8);
-                r.ConstantItem(110).AlignRight().Text(value).FontSize(8);
+                r.RelativeItem().Text(label).FontSize(6);
+                r.ConstantItem(90).AlignRight().Text(value).FontSize(6);
             });
         }
 
         private static void DedRow(ColumnDescriptor col, string label, string value, string bg = "#FFFFFF")
         {
-            col.Item().Background(bg).Padding(3).Row(r =>
+            col.Item().Background(bg).Padding(1.5f).Row(r =>
             {
-                r.RelativeItem().Text(label).FontSize(8);
-                r.ConstantItem(110).AlignRight().Text(value).FontSize(8);
+                r.RelativeItem().Text(label).FontSize(6);
+                r.ConstantItem(90).AlignRight().Text(value).FontSize(6);
             });
         }
     }

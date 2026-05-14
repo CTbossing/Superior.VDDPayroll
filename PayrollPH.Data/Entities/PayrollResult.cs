@@ -20,6 +20,8 @@ namespace PayrollPH.Data.Entities
         public decimal RatePerDay { get; set; }
         public decimal BasicPay { get; set; }   // RatePerDay * DaysPresent
         public decimal Allowance { get; set; }
+        public decimal OtherEarning { get; set; }
+        public bool OtherEarningTaxable { get; set; }
 
         // ── Premium Pay ───────────────────────────────────────────────────
         public decimal LongevityPay { get; set; }

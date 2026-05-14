@@ -60,6 +60,10 @@ namespace PayrollPH.Services.Employees
             existing.VLCredit = employee.VLCredit;
             existing.SLCredit = employee.SLCredit;
             existing.BirthDate = employee.BirthDate;
+            existing.HireDate = employee.HireDate;
+            existing.PayrollType = employee.PayrollType;
+            existing.Allowance = employee.Allowance;
+            existing.LongevityPay = employee.LongevityPay;
             existing.UpdatedAt = DateTime.Now;
 
             _db.SaveChanges();
