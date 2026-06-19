@@ -19,6 +19,7 @@ namespace PayrollPH.Data.Entities
         public decimal DaysPresent { get; set; }
         public decimal RatePerDay { get; set; }
         public decimal BasicPay { get; set; }   // RatePerDay * DaysPresent
+        public decimal AllowanceDays { get; set; }
         public decimal Allowance { get; set; }
         public decimal OtherEarning { get; set; }
         public bool OtherEarningTaxable { get; set; }

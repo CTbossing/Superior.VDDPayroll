@@ -24,6 +24,8 @@
             pnlHeader = new Panel(); lblHeader = new Label();
             grpPersonal = new GroupBox(); grpEmployment = new GroupBox();
             grpComp = new GroupBox(); grpRemarks = new GroupBox();
+            txtBankAccount = new TextBox(); txtBranch = new TextBox();
+            chkHasSSS = new CheckBox(); chkHasPhilHealth = new CheckBox(); chkHasPagIBIG = new CheckBox();
 
             foreach (var n in new[] { nudSalary, nudRatePerDay, nudVL, nudSL, nudAllowance, nudLongevityPay })
                 ((System.ComponentModel.ISupportInitialize)n).BeginInit();
@@ -56,8 +58,9 @@
             Pos(dtpBirthDate, fx, pad + rh * 3, fw); dtpBirthDate.TabIndex = 9;
             txtDepartment.Font = f9; Pos(txtDepartment, fx, pad + rh * 4, fw); txtDepartment.TabIndex = 11;
             txtPosition.Font = f9; Pos(txtPosition, rFx, pad + rh * 4, rFw); txtPosition.TabIndex = 13;
+            txtBankAccount.Font = f9; Pos(txtBankAccount, fx, pad + rh * 5, fw); txtBankAccount.TabIndex = 15; txtBankAccount.Name = "txtBankAccount";
 
-            int grpPH = pad + rh * 4 + ch + 10;
+            int grpPH = pad + rh * 5 + ch + 10;
             grpPersonal.Text = "Personal Information"; grpPersonal.Font = f9b;
             grpPersonal.Location = new System.Drawing.Point(10, 56); grpPersonal.Size = new System.Drawing.Size(597, grpPH);
             grpPersonal.Controls.AddRange(new System.Windows.Forms.Control[]{
@@ -66,6 +69,7 @@
                 Lbl("Surname *",lx,pad+rh*2), txtSurname,
                 Lbl("Birth Date",lx,pad+rh*3), dtpBirthDate,
                 Lbl("Department *",lx,pad+rh*4), txtDepartment, Lbl("Position *",rLx,pad+rh*4,rLw), txtPosition,
+                Lbl("Bank Account",lx,pad+rh*5), txtBankAccount,
             });
 
             // ── grpEmployment ─────────────────────────────────────────────
@@ -79,14 +83,15 @@
             Pos(cboPayrollType, rFx, pad + rh, rFw); cboPayrollType.TabIndex = 7;
             dtpHireDate.Font = f9; dtpHireDate.Format = DateTimePickerFormat.Short; dtpHireDate.Name = "dtpHireDate";
             Pos(dtpHireDate, fx, pad + rh * 2, fw); dtpHireDate.TabIndex = 9;
+            txtBranch.Font = f9; Pos(txtBranch, rFx, pad + rh * 2, rFw); txtBranch.TabIndex = 11; txtBranch.Name = "txtBranch";
 
-            int grpEH = pad + rh * 2 + ch + 10, grpETop = 56 + grpPH + 6;
+            int grpEH = pad + rh * 3 + ch + 10, grpETop = 56 + grpPH + 6;
             grpEmployment.Text = "Employment Details"; grpEmployment.Font = f9b;
             grpEmployment.Location = new System.Drawing.Point(10, grpETop); grpEmployment.Size = new System.Drawing.Size(597, grpEH);
             grpEmployment.Controls.AddRange(new System.Windows.Forms.Control[]{
                 Lbl("Employee Type *",lx,pad), cboEmployeeType, Lbl("Tax Status *",rLx,pad,rLw), cboTaxStatus,
                 Lbl("Employment Status *",lx,pad+rh), cboStatus, Lbl("Payroll Type",rLx,pad+rh,rLw), cboPayrollType,
-                Lbl("Hire Date",lx,pad+rh*2), dtpHireDate,
+                Lbl("Hire Date",lx,pad+rh*2), dtpHireDate, Lbl("Branch",rLx,pad+rh*2,rLw), txtBranch,
             });
 
             // ── grpComp ───────────────────────────────────────────────────
@@ -101,15 +106,23 @@
             Pos(nudAllowance, fx, pad + rh * 3, fw); nudAllowance.TabIndex = 9;
             nudLongevityPay.DecimalPlaces = 2; nudLongevityPay.Font = f9; nudLongevityPay.ThousandsSeparator = true; nudLongevityPay.Name = "nudLongevityPay";
             Pos(nudLongevityPay, rFx, pad + rh * 3, rFw); nudLongevityPay.TabIndex = 11;
+            var f8b = new System.Drawing.Font("Segoe UI", 8.5F);
+            chkHasSSS.Text = "SSS"; chkHasSSS.Font = f8b; chkHasSSS.Checked = true; chkHasSSS.Name = "chkHasSSS";
+            chkHasSSS.Left = fx; chkHasSSS.Top = pad + rh * 4; chkHasSSS.Width = 60; chkHasSSS.Height = ch;
+            chkHasPhilHealth.Text = "PhilHealth"; chkHasPhilHealth.Font = f8b; chkHasPhilHealth.Checked = true; chkHasPhilHealth.Name = "chkHasPhilHealth";
+            chkHasPhilHealth.Left = fx + 65; chkHasPhilHealth.Top = pad + rh * 4; chkHasPhilHealth.Width = 95; chkHasPhilHealth.Height = ch;
+            chkHasPagIBIG.Text = "Pag-IBIG"; chkHasPagIBIG.Font = f8b; chkHasPagIBIG.Checked = true; chkHasPagIBIG.Name = "chkHasPagIBIG";
+            chkHasPagIBIG.Left = fx + 165; chkHasPagIBIG.Top = pad + rh * 4; chkHasPagIBIG.Width = 90; chkHasPagIBIG.Height = ch;
 
-            int grpCH = pad + rh * 3 + ch + 10, grpCTop = grpETop + grpEH + 6;
+            int grpCH = pad + rh * 4 + ch + 10, grpCTop = grpETop + grpEH + 6;
             grpComp.Text = "Compensation & Leave Credits"; grpComp.Font = f9b;
             grpComp.Location = new System.Drawing.Point(10, grpCTop); grpComp.Size = new System.Drawing.Size(597, grpCH);
             grpComp.Controls.AddRange(new System.Windows.Forms.Control[]{
                 Lbl("Monthly Salary *",lx,pad), nudSalary,
                 Lbl("Rate Per Day",lx,pad+rh), nudRatePerDay,
                 Lbl("VL Credits",lx,pad+rh*2), nudVL, Lbl("SL Credits",rLx,pad+rh*2,rLw), nudSL,
-                Lbl("Allowance",lx,pad+rh*3), nudAllowance, Lbl("Longevity Pay",rLx,pad+rh*3,rLw), nudLongevityPay,
+                Lbl("Daily Allow. Rate",lx,pad+rh*3), nudAllowance, Lbl("Longevity Pay",rLx,pad+rh*3,rLw), nudLongevityPay,
+                Lbl("Gov. Benefits",lx,pad+rh*4), chkHasSSS, chkHasPhilHealth, chkHasPagIBIG,
             });
 
             // ── grpRemarks ────────────────────────────────────────────────
@@ -144,6 +157,8 @@
         }
 
         private TextBox txtEmployeeNumber, txtFirstName, txtMiddleName, txtSurname, txtDepartment, txtPosition, txtRemarks;
+        private System.Windows.Forms.TextBox txtBankAccount, txtBranch;
+        private System.Windows.Forms.CheckBox chkHasSSS, chkHasPhilHealth, chkHasPagIBIG;
         private DateTimePicker dtpBirthDate, dtpHireDate;
         private ComboBox cboEmployeeType, cboTaxStatus, cboStatus, cboPayrollType;
         private NumericUpDown nudSalary, nudRatePerDay, nudVL, nudSL, nudAllowance, nudLongevityPay;

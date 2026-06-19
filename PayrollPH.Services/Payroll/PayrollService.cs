@@ -17,6 +17,7 @@ namespace PayrollPH.Services.Payroll
 
         // Basic Pay
         public decimal DaysPresent { get; set; }
+        public decimal AllowanceDays { get; set; }
         public decimal Allowance { get; set; }
         public decimal OtherEarning { get; set; }
         public bool OtherEarningTaxable { get; set; }
@@ -101,7 +102,8 @@ namespace PayrollPH.Services.Payroll
             decimal holidayOTPay = Math.Round(inp.HolidayOTHours * ratePerHour * 2.60m, 2);
 
             // ── Gross Pay ──────────────────────────────────────────────────
-            decimal grossPay = basicPay + inp.Allowance + inp.OtherEarning + longevityPay
+            decimal allowanceTotal = Math.Round(employee.Allowance * inp.AllowanceDays, 2);
+            decimal grossPay = basicPay + allowanceTotal + inp.OtherEarning + longevityPay
                              + holidayPay + nightDifferentialPay
                              + regularOTPay + restdayOTPay + holidayOTPay
                              + inp.EarnAdjustment;
@@ -111,7 +113,7 @@ namespace PayrollPH.Services.Payroll
             // Taxable = gross earnings minus mandatory contributions (non-taxable)
             // OtherEarning is included in tax only if checkbox is ticked
             decimal taxableIncome = Math.Max(0m,
-                basicPay + inp.Allowance + longevityPay
+                basicPay + allowanceTotal + longevityPay
                 + holidayPay + nightDifferentialPay
                 + regularOTPay + restdayOTPay + holidayOTPay
                 + inp.EarnAdjustment
@@ -140,7 +142,8 @@ namespace PayrollPH.Services.Payroll
                 DaysPresent = inp.DaysPresent,
                 RatePerDay = ratePerDay,
                 BasicPay = basicPay,
-                Allowance = inp.Allowance,
+                AllowanceDays = inp.AllowanceDays,
+                Allowance = allowanceTotal,
                 OtherEarning = inp.OtherEarning,
                 OtherEarningTaxable = inp.OtherEarningTaxable,
 
@@ -199,6 +202,7 @@ namespace PayrollPH.Services.Payroll
                 existing.DaysPresent = result.DaysPresent;
                 existing.RatePerDay = result.RatePerDay;
                 existing.BasicPay = result.BasicPay;
+                existing.AllowanceDays = result.AllowanceDays;
                 existing.Allowance = result.Allowance;
                 existing.OtherEarning = result.OtherEarning;
                 existing.OtherEarningTaxable = result.OtherEarningTaxable;

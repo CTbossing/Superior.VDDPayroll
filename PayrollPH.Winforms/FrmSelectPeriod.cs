@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Linq;
 using System.Windows.Forms;
+using PayrollPH.Data;
 
 namespace PayrollPH.Winforms
 {
@@ -7,25 +9,52 @@ namespace PayrollPH.Winforms
     {
         public int SelectedYear { get; private set; }
         public int SelectedMonth { get; private set; }
+        public int SelectedPeriod { get; private set; } // 0 = All, 1 = P1, 2 = P2
+        public string SelectedBranch { get; private set; } // null = All Branches
 
-        public FrmSelectPeriod() { InitializeComponent(); }
+        private readonly PayrollDbContext _db;
+
+        public FrmSelectPeriod(PayrollDbContext db)
+        {
+            _db = db;
+            InitializeComponent();
+        }
 
         private void FrmSelectPeriod_Load(object sender, EventArgs e)
         {
-            // Populate years
             cboYear.Items.Clear();
             for (int y = DateTime.Now.Year - 2; y <= DateTime.Now.Year + 1; y++)
                 cboYear.Items.Add(y);
             cboYear.SelectedItem = DateTime.Now.Year;
 
-            // Populate months
             cboMonth.Items.Clear();
-            string[] months = {
+            foreach (var m in new[] {
                 "January","February","March","April","May","June",
-                "July","August","September","October","November","December"
-            };
-            foreach (var m in months) cboMonth.Items.Add(m);
+                "July","August","September","October","November","December" })
+                cboMonth.Items.Add(m);
             cboMonth.SelectedIndex = DateTime.Now.Month - 1;
+
+            cboPeriod.Items.Clear();
+            cboPeriod.Items.Add("All Periods");
+            cboPeriod.Items.Add("Period 1  (1st - 15th)");
+            cboPeriod.Items.Add("Period 2  (16th - End of Month)");
+            cboPeriod.SelectedIndex = 0;
+
+            cboBranch.Items.Clear();
+            cboBranch.Items.Add("All Branches");
+            if (_db != null)
+            {
+                var branches = _db.Employees
+                    .Where(emp => emp.Status != PayrollPH.Common.Enums.EmployeeStatus.Deleted
+                               && !string.IsNullOrEmpty(emp.Branch))
+                    .Select(emp => emp.Branch)
+                    .Distinct()
+                    .OrderBy(b => b)
+                    .ToList();
+                foreach (var b in branches)
+                    cboBranch.Items.Add(b);
+            }
+            cboBranch.SelectedIndex = 0;
         }
 
         private void btnOK_Click(object sender, EventArgs e)
@@ -39,14 +68,13 @@ namespace PayrollPH.Winforms
 
             SelectedYear = (int)cboYear.SelectedItem;
             SelectedMonth = cboMonth.SelectedIndex + 1;
+            SelectedPeriod = cboPeriod.SelectedIndex;
+            SelectedBranch = cboBranch.SelectedIndex <= 0 ? null : cboBranch.SelectedItem?.ToString();
+
             this.DialogResult = DialogResult.OK;
-            // ✅ No Close() needed — setting DialogResult on a ShowDialog form closes it automatically
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
-        {
-            this.DialogResult = DialogResult.Cancel;
-            // ✅ No Close() needed
-        }
+            => this.DialogResult = DialogResult.Cancel;
     }
 }

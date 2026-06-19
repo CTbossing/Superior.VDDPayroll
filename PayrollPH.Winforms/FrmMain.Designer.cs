@@ -23,6 +23,7 @@
             mnuPayroll = new ToolStripMenuItem();
             mnuExportAllPayslips = new ToolStripMenuItem();
             mnuPayrollSummary = new ToolStripMenuItem();
+            mnuExportBdoBank = new ToolStripMenuItem();
             mnuHR = new ToolStripMenuItem();
             mnuCreateAccount = new ToolStripMenuItem();
             mnuContributionRates = new ToolStripMenuItem();
@@ -95,7 +96,7 @@
             // 
             // mnuPayroll
             // 
-            mnuPayroll.DropDownItems.AddRange(new ToolStripItem[] { mnuExportAllPayslips, mnuPayrollSummary });
+            mnuPayroll.DropDownItems.AddRange(new ToolStripItem[] { mnuExportAllPayslips, mnuPayrollSummary, mnuExportBdoBank });
             mnuPayroll.Name = "mnuPayroll";
             mnuPayroll.Size = new Size(55, 20);
             mnuPayroll.Text = "Payroll";
@@ -113,6 +114,13 @@
             mnuPayrollSummary.Size = new Size(185, 22);
             mnuPayrollSummary.Text = "Export Payroll Summary (PDF)";
             mnuPayrollSummary.Click += mnuPayrollSummary_Click;
+            // 
+            // mnuExportBdoBank
+            // 
+            mnuExportBdoBank.Name = "mnuExportBdoBank";
+            mnuExportBdoBank.Size = new Size(185, 22);
+            mnuExportBdoBank.Text = "Export BDO Bank File (Excel)";
+            mnuExportBdoBank.Click += mnuExportBdoBank_Click;
             // 
             // mnuHR
             // 
@@ -263,6 +271,7 @@
         private System.Windows.Forms.ToolStripMenuItem mnuPayroll;
         private System.Windows.Forms.ToolStripMenuItem mnuExportAllPayslips;
         private System.Windows.Forms.ToolStripMenuItem mnuPayrollSummary;
+        private System.Windows.Forms.ToolStripMenuItem mnuExportBdoBank;
         private System.Windows.Forms.ToolStripMenuItem mnuHR;
         private System.Windows.Forms.ToolStripMenuItem mnuCreateAccount;
         private System.Windows.Forms.ToolStripMenuItem mnuContributionRates;

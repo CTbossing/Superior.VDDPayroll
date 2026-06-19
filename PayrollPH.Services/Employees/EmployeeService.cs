@@ -64,6 +64,11 @@ namespace PayrollPH.Services.Employees
             existing.PayrollType = employee.PayrollType;
             existing.Allowance = employee.Allowance;
             existing.LongevityPay = employee.LongevityPay;
+            existing.Branch = employee.Branch;
+            existing.BankAccount = employee.BankAccount;
+            existing.HasSSS = employee.HasSSS;
+            existing.HasPhilHealth = employee.HasPhilHealth;
+            existing.HasPagIBIG = employee.HasPagIBIG;
             existing.UpdatedAt = DateTime.Now;
 
             _db.SaveChanges();

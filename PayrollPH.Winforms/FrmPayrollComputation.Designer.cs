@@ -46,7 +46,8 @@ namespace PayrollPH.Winforms
             grpSummary = new GroupBox();
             grpRemarks = new GroupBox();
             nudDaysPresent = new NumericUpDown();
-            nudAllowance = new NumericUpDown();
+            nudAllowanceDays = new NumericUpDown();
+            lblAWRateHint = new Label();
             nudHolidayHours = new NumericUpDown();
             nudNDHours = new NumericUpDown();
             nudRegOTHours = new NumericUpDown();
@@ -118,7 +119,7 @@ namespace PayrollPH.Winforms
 
             ((System.ComponentModel.ISupportInitialize)nudDaysPresent).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudOtherEarning).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudAllowance).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudAllowanceDays).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudHolidayHours).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudNDHours).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudRegOTHours).BeginInit();
@@ -248,12 +249,17 @@ namespace PayrollPH.Winforms
             lblBasicPay.Font = f9b; lblBasicPay.TextAlign = ContentAlignment.MiddleRight;
             lblBasicPay.Text = "₱0.00"; lblBasicPay.AutoSize = false; lblBasicPay.Name = "lblBasicPay";
 
-            lblAW.Text = "Allowance :"; lblAW.Left = 12; lblAW.Top = 42;
-            lblAW.Width = 175; lblAW.Height = 20; lblAW.Font = f9; lblAW.AutoSize = false;
+            lblAW.Text = "Allow. Days :"; lblAW.Left = 12; lblAW.Top = 42;
+            lblAW.Width = 130; lblAW.Height = 20; lblAW.Font = f9; lblAW.AutoSize = false;
 
-            nudAllowance.Left = 190; nudAllowance.Top = 40; nudAllowance.Width = 120; nudAllowance.Height = 20;
-            nudAllowance.Font = f9; nudAllowance.DecimalPlaces = 2; nudAllowance.Maximum = 999999; nudAllowance.Increment = 100;
-            nudAllowance.ThousandsSeparator = true; nudAllowance.Name = "nudAllowance"; nudAllowance.TabIndex = 2;
+            nudAllowanceDays.Left = 146; nudAllowanceDays.Top = 40; nudAllowanceDays.Width = 70; nudAllowanceDays.Height = 20;
+            nudAllowanceDays.Font = f9; nudAllowanceDays.DecimalPlaces = 1; nudAllowanceDays.Maximum = 31; nudAllowanceDays.Increment = 0.5m;
+            nudAllowanceDays.Name = "nudAllowanceDays"; nudAllowanceDays.TabIndex = 2;
+            nudAllowanceDays.ValueChanged += nudAllowanceDays_ValueChanged;
+
+            lblAWRateHint.Left = 224; lblAWRateHint.Top = 42; lblAWRateHint.Width = 90; lblAWRateHint.Height = 18;
+            lblAWRateHint.Font = new Font("Segoe UI", 7.5F, FontStyle.Italic); lblAWRateHint.ForeColor = System.Drawing.Color.Gray;
+            lblAWRateHint.Text = "₱0.00/day × 0"; lblAWRateHint.AutoSize = false;
 
             lblAWRes.Left = 318; lblAWRes.Top = 42; lblAWRes.Width = 196; lblAWRes.Height = 20;
             lblAWRes.Font = f9b; lblAWRes.TextAlign = ContentAlignment.MiddleRight;
@@ -272,7 +278,7 @@ namespace PayrollPH.Winforms
 
             grpBasic.Text = "1. Basic Pay"; grpBasic.Font = f9b;
             grpBasic.Location = new Point(10, 134); grpBasic.Size = new Size(528, 94); grpBasic.Name = "grpBasic";
-            grpBasic.Controls.AddRange(new Control[] { lblDP, nudDaysPresent, lblBasicPay, lblAW, nudAllowance, lblAWRes,
+            grpBasic.Controls.AddRange(new Control[] { lblDP, nudDaysPresent, lblBasicPay, lblAW, nudAllowanceDays, lblAWRateHint, lblAWRes,
                 lblOtherEarnLbl, nudOtherEarning, chkOtherEarningTaxable });
 
             // ── grpPremium (top=278 h=94) ──────────────────────────────────
@@ -530,7 +536,7 @@ namespace PayrollPH.Winforms
 
             ((System.ComponentModel.ISupportInitialize)nudDaysPresent).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudOtherEarning).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudAllowance).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudAllowanceDays).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudHolidayHours).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudNDHours).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudRegOTHours).EndInit();
@@ -561,7 +567,7 @@ namespace PayrollPH.Winforms
         private NumericUpDown nudOtherEarning;
         private CheckBox chkOtherEarningTaxable;
         private Label lblOtherEarnLbl;
-        private Label lblDP, lblAW, lblAWRes;
+        private Label lblDP, lblAW, lblAWRes, lblAWRateHint;
         private Label lblLP, lblHH, lblND;
         private Label lblReg, lblRst, lblHOT;
         private Label lblSSSTxt, lblRefLbl, lblPHTxt, lblRefNote, lblPIBTxt, lblWHTax;
@@ -569,7 +575,7 @@ namespace PayrollPH.Winforms
         private Label lblEATxt, lblDATxt;
         private Label lblGrossLbl, lblTotalLbl, lblNPLbl;
         private Panel pnlSep;
-        private NumericUpDown nudDaysPresent, nudAllowance, nudHolidayHours, nudNDHours;
+        private NumericUpDown nudDaysPresent, nudAllowanceDays, nudHolidayHours, nudNDHours;
         private NumericUpDown nudRegOTHours, nudRstOTHours, nudHolOTHours;
         private TextBox txtSSS, txtPhilHealth, txtPagIBIG, txtSSSRefund, txtWithholdingTax;
         private TextBox txtSSSLoan, txtCashAdvance, txtSSSAdjustment, txtMealLodging;

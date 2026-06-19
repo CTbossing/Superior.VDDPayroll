@@ -93,6 +93,11 @@ namespace PayrollPH.Winforms
                     HireDate = dtpHireDate.Value.Date,
                     Allowance = nudAllowance.Value,
                     LongevityPay = nudLongevityPay.Value,
+                    Branch = txtBranchCreate.Text.Trim(),
+                    BankAccount = txtBankAccount.Text.Trim(),
+                    HasSSS = chkHasSSS.Checked,
+                    HasPhilHealth = chkHasPhilHealth.Checked,
+                    HasPagIBIG = chkHasPagIBIG.Checked,
                 };
 
                 int newId = _employeeService.CreateEmployee(

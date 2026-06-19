@@ -149,9 +149,15 @@ namespace PayrollPH.Winforms
             if (_employee == null) return;
             // For semi-monthly, gov deductions are taken every period
             decimal divisor = _employee.PayrollType == PayrollType.SemiMonthly ? 2m : 1m;
-            txtSSS.Text = Math.Round(PayrollService.ComputeSSS(_employee.MonthlyBasicSalary) / divisor, 2).ToString("N2");
-            txtPhilHealth.Text = Math.Round(PayrollService.ComputePhilHealth(_employee.MonthlyBasicSalary) / divisor, 2).ToString("N2");
-            txtPagIBIG.Text = Math.Round(PayrollService.ComputePagIBIG(_employee.MonthlyBasicSalary) / divisor, 2).ToString("N2");
+            txtSSS.Text = _employee.HasSSS
+                ? Math.Round(PayrollService.ComputeSSS(_employee.MonthlyBasicSalary) / divisor, 2).ToString("N2") : "0.00";
+            txtSSS.Enabled = _employee.HasSSS;
+            txtPhilHealth.Text = _employee.HasPhilHealth
+                ? Math.Round(PayrollService.ComputePhilHealth(_employee.MonthlyBasicSalary) / divisor, 2).ToString("N2") : "0.00";
+            txtPhilHealth.Enabled = _employee.HasPhilHealth;
+            txtPagIBIG.Text = _employee.HasPagIBIG
+                ? Math.Round(PayrollService.ComputePagIBIG(_employee.MonthlyBasicSalary) / divisor, 2).ToString("N2") : "0.00";
+            txtPagIBIG.Enabled = _employee.HasPagIBIG;
             // Withholding tax pre-fill based on basic salary only (will recompute on Compute click)
             decimal estTaxable = Math.Max(0m, (_employee.MonthlyBasicSalary / divisor)
                 - D(txtSSS.Text) - D(txtPhilHealth.Text) - D(txtPagIBIG.Text));
@@ -207,15 +213,16 @@ namespace PayrollPH.Winforms
             {
                 ResetInputs();
                 PreFillContributions();
-                nudAllowance.Value = _employee.Allowance;
+                nudAllowanceDays.Value = nudDaysPresent.Value;
                 nudOtherEarning.Value = 0;
                 chkOtherEarningTaxable.Checked = false;
+                UpdateAllowanceLabel();
                 return;
             }
 
             // Populate inputs from existing
             nudDaysPresent.Value = Math.Min(existing.DaysPresent, nudDaysPresent.Maximum);
-            nudAllowance.Value = Math.Min(existing.Allowance, nudAllowance.Maximum);
+            nudAllowanceDays.Value = Math.Min(existing.AllowanceDays, nudAllowanceDays.Maximum);
             nudOtherEarning.Value = Math.Min(existing.OtherEarning, nudOtherEarning.Maximum);
             chkOtherEarningTaxable.Checked = existing.OtherEarningTaxable;
 
@@ -255,13 +262,14 @@ namespace PayrollPH.Winforms
 
         private void ResetInputs()
         {
-            nudDaysPresent.Value = 0; nudAllowance.Value = 0;
+            nudDaysPresent.Value = 0; nudAllowanceDays.Value = 0;
             nudOtherEarning.Value = 0; chkOtherEarningTaxable.Checked = false;
             nudHolidayHours.Value = 0; nudNDHours.Value = 0;
             nudRegOTHours.Value = 0; nudRstOTHours.Value = 0; nudHolOTHours.Value = 0;
             txtSSSRefund.Text = "0.00";
             txtWithholdingTax.Text = "0.00";
             lblAWRes.Text = "₱0.00";
+            UpdateAllowanceLabel();
             txtSSSLoan.Text = "0.00"; txtCashAdvance.Text = "0.00";
             txtSSSAdjustment.Text = "0.00"; txtMealLodging.Text = "0.00";
             txtEarnAdjust.Text = "0.00"; txtDeductAdjust.Text = "0.00";
@@ -309,7 +317,8 @@ namespace PayrollPH.Winforms
             PeriodStart = dtpStart.Value.Date,
             PeriodEnd = dtpEnd.Value.Date,
             DaysPresent = nudDaysPresent.Value,
-            Allowance = nudAllowance.Value,
+            AllowanceDays = nudAllowanceDays.Value,
+            Allowance = _employee != null ? Math.Round(_employee.Allowance * nudAllowanceDays.Value, 2) : 0m,
             OtherEarning = nudOtherEarning.Value,
             OtherEarningTaxable = chkOtherEarningTaxable.Checked,
             HolidayHours = nudHolidayHours.Value,
@@ -330,6 +339,17 @@ namespace PayrollPH.Winforms
             DeductionAdjustment = D(txtDeductAdjust.Text),
             Remarks = txtRemarks.Text.Trim()
         };
+
+        private void UpdateAllowanceLabel()
+        {
+            if (_employee == null) return;
+            decimal days = nudAllowanceDays.Value;
+            decimal rate = _employee.Allowance;
+            lblAWRes.Text = $"₱{Math.Round(rate * days, 2):N2}";
+            lblAWRateHint.Text = $"₱{rate:N2}/day × {days:N1} days";
+        }
+
+        private void nudAllowanceDays_ValueChanged(object sender, EventArgs e) => UpdateAllowanceLabel();
 
         private void DisplayResults(PayrollResult r)
         {

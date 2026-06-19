@@ -323,32 +323,42 @@ namespace PayrollPH.Winforms
                 return;
             }
 
-            using var periodFrm = new FrmSelectPeriod();
+            using var periodFrm = new FrmSelectPeriod(_db);
             if (periodFrm.ShowDialog(this) != DialogResult.OK) return;
 
             int year = periodFrm.SelectedYear;
             int month = periodFrm.SelectedMonth;
+            int period = periodFrm.SelectedPeriod;
+            string branch = periodFrm.SelectedBranch;
 
             var records = _db.PayrollResults
                 .Include(p => p.Employee)
                 .Where(p => p.Year == year && p.Month == month)
+                .Where(p => period == 0 || p.Period == period)
                 .Select(p => new { p.Employee, Payroll = p })
                 .AsEnumerable()
                 .Where(x => x.Employee != null)
+                .Where(x => branch == null || x.Employee.Branch == branch)
                 .Select(x => (x.Employee, x.Payroll))
                 .OrderBy(x => x.Employee.EmployeeNumber)
+                .ThenBy(x => x.Payroll.Period)
                 .ToList();
 
             if (records.Count == 0)
             {
+                string fmsg = $"{new DateTime(year, month, 1):MMMM yyyy}";
+                if (period > 0) fmsg += $" Period {period}";
+                if (branch != null) fmsg += $" - {branch}";
                 MessageBox.Show(
-                    $"No payroll records found for {new DateTime(year, month, 1):MMMM yyyy}.\n\n"
+                    $"No payroll records found for {fmsg}.\n\n"
                     + "Please ensure payroll has been computed and saved.",
                     "No Records", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            string defaultName = $"PayrollSummary_{year}{month:D2}.pdf";
+            string periodTag = period == 0 ? "AllPeriods" : $"P{period}";
+            string branchTag = branch == null ? "" : $"_{branch.Replace(" ", "")}";
+            string defaultName = $"PayrollSummary_{year}{month:D2}_{periodTag}{branchTag}.pdf";
             using var saveDlg = new SaveFileDialog
             {
                 Title = "Save Payroll Summary",
@@ -407,32 +417,42 @@ namespace PayrollPH.Winforms
                 return;
             }
 
-            using var periodFrm = new FrmSelectPeriod();
+            using var periodFrm = new FrmSelectPeriod(_db);
             if (periodFrm.ShowDialog(this) != DialogResult.OK) return;
 
             int year = periodFrm.SelectedYear;
             int month = periodFrm.SelectedMonth;
+            int period = periodFrm.SelectedPeriod;
+            string branch = periodFrm.SelectedBranch;
 
             var records = _db.PayrollResults
                 .Include(p => p.Employee)
                 .Where(p => p.Year == year && p.Month == month)
+                .Where(p => period == 0 || p.Period == period)
                 .Select(p => new { p.Employee, Payroll = p })
                 .AsEnumerable()
                 .Where(x => x.Employee != null)
+                .Where(x => branch == null || x.Employee.Branch == branch)
                 .Select(x => (x.Employee, x.Payroll))
                 .OrderBy(x => x.Employee.EmployeeNumber)
+                .ThenBy(x => x.Payroll.Period)
                 .ToList();
 
             if (records.Count == 0)
             {
+                string fmsg = $"{new DateTime(year, month, 1):MMMM yyyy}";
+                if (period > 0) fmsg += $" Period {period}";
+                if (branch != null) fmsg += $" - {branch}";
                 MessageBox.Show(
-                    $"No payroll records found for {new DateTime(year, month, 1):MMMM yyyy}.\n\n"
+                    $"No payroll records found for {fmsg}.\n\n"
                     + "Please ensure payroll has been computed and saved for this period.",
                     "No Records", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            string defaultFileName = $"AllPayslips_{year}{month:D2}.pdf";
+            string periodTag = period == 0 ? "AllPeriods" : $"P{period}";
+            string branchTag = branch == null ? "" : $"_{branch.Replace(" ", "")}";
+            string defaultFileName = $"AllPayslips_{year}{month:D2}_{periodTag}{branchTag}.pdf";
             using var saveDlg = new SaveFileDialog
             {
                 Title = "Save All Payslips PDF",
@@ -478,6 +498,84 @@ namespace PayrollPH.Winforms
                 }
                 MessageBox.Show($"Export error:\n{ex.Message}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void mnuExportBdoBank_Click(object sender, EventArgs e)
+        {
+            if (!Roles.CanProcessPayroll(UserSession.RoleName) &&
+                !Roles.CanAccessAdminMenu(UserSession.RoleName))
+            {
+                MessageBox.Show("You do not have permission to export bank files.",
+                    "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using var periodFrm = new FrmSelectPeriod(_db);
+            if (periodFrm.ShowDialog(this) != DialogResult.OK) return;
+
+            int year = periodFrm.SelectedYear;
+            int month = periodFrm.SelectedMonth;
+            int period = periodFrm.SelectedPeriod;
+            string branch = periodFrm.SelectedBranch;
+
+            var records = _db.PayrollResults
+                .Include(p => p.Employee)
+                .Where(p => p.Year == year && p.Month == month)
+                .Where(p => period == 0 || p.Period == period)
+                .Select(p => new { p.Employee, Payroll = p })
+                .AsEnumerable()
+                .Where(x => x.Employee != null)
+                .Where(x => branch == null || x.Employee.Branch == branch)
+                .Select(x => (x.Employee, x.Payroll))
+                .OrderBy(x => x.Employee.EmployeeNumber)
+                .ThenBy(x => x.Payroll.Period)
+                .ToList();
+
+            if (records.Count == 0)
+            {
+                MessageBox.Show("No payroll records found for the selected period/branch.",
+                    "No Records", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            int missingBank = records.Count(r => string.IsNullOrWhiteSpace(r.Employee.BankAccount));
+            if (missingBank > 0)
+            {
+                var proceed = MessageBox.Show(
+                    $"{missingBank} employee(s) have no bank account number.\n\n"
+                    + "Their ACCOUNT # column will be blank. Continue?",
+                    "Missing Bank Accounts", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (proceed != DialogResult.Yes) return;
+            }
+
+            string periodTag = period == 0 ? "AllPeriods" : $"P{period}";
+            string branchTag = branch == null ? "" : $"_{branch.Replace(" ", "")}";
+            string defaultFileName = $"BDO_Upload_{year}{month:D2}_{periodTag}{branchTag}.xlsx";
+            using var saveDlg = new SaveFileDialog
+            {
+                Title = "Save BDO Bank Upload File",
+                Filter = "Excel File (*.xlsx)|*.xlsx",
+                FileName = defaultFileName,
+                DefaultExt = "xlsx"
+            };
+            if (saveDlg.ShowDialog(this) != DialogResult.OK) return;
+
+            try
+            {
+                Cursor = Cursors.WaitCursor;
+                string xlsxPath = PayrollPH.Services.Export.BdoBankExporter.Export(records, saveDlg.FileName);
+                Cursor = Cursors.Default;
+                var open = MessageBox.Show(
+                    $"BDO bank file exported successfully!\n\n{records.Count} employee(s)\n\n{xlsxPath}\n\nOpen it now?",
+                    "Exported", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                if (open == DialogResult.Yes)
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(xlsxPath) { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                Cursor = Cursors.Default;
+                MessageBox.Show($"Export error:\n{ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

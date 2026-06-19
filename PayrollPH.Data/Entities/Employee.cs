@@ -35,10 +35,15 @@ namespace PayrollPH.Data.Entities
         public decimal LongevityPay { get; set; }
 
         public string TaxStatus { get; set; }
+        public string? Branch { get; set; }
+        public bool HasSSS { get; set; } = true;
+        public bool HasPhilHealth { get; set; } = true;
+        public bool HasPagIBIG { get; set; } = true;
 
         public string SSSNumber { get; set; }
         public string PhilHealthNumber { get; set; }
         public string PagIBIGNumber { get; set; }
+        public string? BankAccount { get; set; }
         public string TIN { get; set; }
 
         public decimal VLCredit { get; set; }

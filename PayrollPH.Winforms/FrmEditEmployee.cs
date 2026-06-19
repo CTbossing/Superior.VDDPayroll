@@ -105,6 +105,17 @@ namespace PayrollPH.Winforms
             nudAllowance.Value = _employee.Allowance;
             nudLongevityPay.Value = _employee.LongevityPay;
 
+            // Branch — HR/SuperAdmin only
+            bool canManage = PayrollPH.Common.Roles.CanManageEmployees(UserSession.RoleName);
+            txtBranch.Enabled = canManage;
+            txtBranch.Text = _employee.Branch ?? string.Empty;
+            txtBankAccount.Enabled = canManage;
+            txtBankAccount.Text = _employee.BankAccount ?? string.Empty;
+
+            chkHasSSS.Checked = _employee.HasSSS;
+            chkHasPhilHealth.Checked = _employee.HasPhilHealth;
+            chkHasPagIBIG.Checked = _employee.HasPagIBIG;
+
             txtRemarks.Clear();
         }
 
@@ -152,6 +163,11 @@ namespace PayrollPH.Winforms
                 _employee.VLCredit = nudVL.Value;
                 _employee.SLCredit = nudSL.Value;
                 _employee.HireDate = dtpHireDate.Value.Date;
+                if (txtBranch.Enabled) _employee.Branch = txtBranch.Text.Trim();
+                if (txtBankAccount.Enabled) _employee.BankAccount = txtBankAccount.Text.Trim();
+                _employee.HasSSS = chkHasSSS.Checked;
+                _employee.HasPhilHealth = chkHasPhilHealth.Checked;
+                _employee.HasPagIBIG = chkHasPagIBIG.Checked;
                 _employee.PayrollType = cboPayrollType.SelectedIndex == 0
                     ? PayrollPH.Common.Enums.PayrollType.SemiMonthly
                     : PayrollPH.Common.Enums.PayrollType.Monthly;
