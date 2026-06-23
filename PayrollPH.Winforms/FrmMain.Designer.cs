@@ -83,14 +83,14 @@
             // mnuCreateUserAccount
             // 
             mnuCreateUserAccount.Name = "mnuCreateUserAccount";
-            mnuCreateUserAccount.Size = new Size(185, 22);
+            mnuCreateUserAccount.Size = new Size(182, 22);
             mnuCreateUserAccount.Text = "Create User Account";
             mnuCreateUserAccount.Click += mnuCreateUserAccount_Click;
             // 
             // mnuResetUserPassword
             // 
             mnuResetUserPassword.Name = "mnuResetUserPassword";
-            mnuResetUserPassword.Size = new Size(185, 22);
+            mnuResetUserPassword.Size = new Size(182, 22);
             mnuResetUserPassword.Text = "Reset User Password";
             mnuResetUserPassword.Click += mnuResetUserPassword_Click;
             // 
@@ -104,21 +104,21 @@
             // mnuExportAllPayslips
             // 
             mnuExportAllPayslips.Name = "mnuExportAllPayslips";
-            mnuExportAllPayslips.Size = new Size(185, 22);
+            mnuExportAllPayslips.Size = new Size(232, 22);
             mnuExportAllPayslips.Text = "Export All Payslips (PDF)";
             mnuExportAllPayslips.Click += mnuExportAllPayslips_Click;
             // 
             // mnuPayrollSummary
             // 
             mnuPayrollSummary.Name = "mnuPayrollSummary";
-            mnuPayrollSummary.Size = new Size(185, 22);
+            mnuPayrollSummary.Size = new Size(232, 22);
             mnuPayrollSummary.Text = "Export Payroll Summary (PDF)";
             mnuPayrollSummary.Click += mnuPayrollSummary_Click;
             // 
             // mnuExportBdoBank
             // 
             mnuExportBdoBank.Name = "mnuExportBdoBank";
-            mnuExportBdoBank.Size = new Size(185, 22);
+            mnuExportBdoBank.Size = new Size(232, 22);
             mnuExportBdoBank.Text = "Export BDO Bank File (Excel)";
             mnuExportBdoBank.Click += mnuExportBdoBank_Click;
             // 
@@ -132,14 +132,14 @@
             // mnuCreateAccount
             // 
             mnuCreateAccount.Name = "mnuCreateAccount";
-            mnuCreateAccount.Size = new Size(185, 22);
+            mnuCreateAccount.Size = new Size(173, 22);
             mnuCreateAccount.Text = "Create Employee";
             mnuCreateAccount.Click += mnuCreateAccount_Click;
             // 
             // mnuContributionRates
             // 
             mnuContributionRates.Name = "mnuContributionRates";
-            mnuContributionRates.Size = new Size(185, 22);
+            mnuContributionRates.Size = new Size(173, 22);
             mnuContributionRates.Text = "Contribution Rates";
             mnuContributionRates.Click += mnuContributionRates_Click;
             // 
@@ -147,13 +147,13 @@
             // 
             mnuMyAccount.DropDownItems.AddRange(new ToolStripItem[] { mnuChangePassword });
             mnuMyAccount.Name = "mnuMyAccount";
-            mnuMyAccount.Size = new Size(80, 20);
+            mnuMyAccount.Size = new Size(84, 20);
             mnuMyAccount.Text = "My Account";
             // 
             // mnuChangePassword
             // 
             mnuChangePassword.Name = "mnuChangePassword";
-            mnuChangePassword.Size = new Size(185, 22);
+            mnuChangePassword.Size = new Size(168, 22);
             mnuChangePassword.Text = "Change Password";
             mnuChangePassword.Click += mnuChangePassword_Click;
             // 
@@ -181,7 +181,6 @@
             // lblTitle
             // 
             lblTitle.AutoSize = true;
-            lblTitle.Anchor = AnchorStyles.Left | AnchorStyles.Top;
             lblTitle.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             lblTitle.ForeColor = Color.White;
             lblTitle.Location = new Point(12, 12);
@@ -192,11 +191,10 @@
             // 
             // lblSearch
             // 
-            lblSearch.AutoSize = false;
-            lblSearch.Anchor = AnchorStyles.Right | AnchorStyles.Top;
+            lblSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblSearch.Font = new Font("Segoe UI", 9F);
             lblSearch.ForeColor = Color.White;
-            lblSearch.Location = new Point(pnlTop.Width - 440, 16);
+            lblSearch.Location = new Point(234, 15);
             lblSearch.Name = "lblSearch";
             lblSearch.Size = new Size(52, 20);
             lblSearch.TabIndex = 1;
@@ -204,9 +202,9 @@
             // 
             // txtSearch
             // 
-            txtSearch.Anchor = AnchorStyles.Right | AnchorStyles.Top;
+            txtSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             txtSearch.Font = new Font("Segoe UI", 9F);
-            txtSearch.Location = new Point(pnlTop.Width - 382, 13);
+            txtSearch.Location = new Point(295, 12);
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(200, 23);
             txtSearch.TabIndex = 2;
@@ -214,10 +212,10 @@
             // 
             // btnSearch
             // 
-            btnSearch.Anchor = AnchorStyles.Right | AnchorStyles.Top;
+            btnSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnSearch.BackColor = Color.White;
             btnSearch.Font = new Font("Segoe UI", 9F);
-            btnSearch.Location = new Point(pnlTop.Width - 176, 12);
+            btnSearch.Location = new Point(503, 11);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(80, 26);
             btnSearch.TabIndex = 3;
@@ -227,10 +225,10 @@
             // 
             // btnRefresh
             // 
-            btnRefresh.Anchor = AnchorStyles.Right | AnchorStyles.Top;
+            btnRefresh.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnRefresh.BackColor = Color.White;
             btnRefresh.Font = new Font("Segoe UI", 9F);
-            btnRefresh.Location = new Point(pnlTop.Width - 90, 12);
+            btnRefresh.Location = new Point(614, 11);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(80, 26);
             btnRefresh.TabIndex = 4;
@@ -243,11 +241,11 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1100, 650);
-            MinimumSize = new Size(900, 500);
             Controls.Add(dgvEmployees);
             Controls.Add(pnlTop);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
+            MinimumSize = new Size(900, 500);
             Name = "FrmMain";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "PayrollPH";

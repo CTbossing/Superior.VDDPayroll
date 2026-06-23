@@ -233,9 +233,13 @@ namespace PayrollPH.Winforms
             nudRstOTHours.Value = Math.Min(existing.RestdayOTHours, nudRstOTHours.Maximum);
             nudHolOTHours.Value = Math.Min(existing.HolidayOTHours, nudHolOTHours.Maximum);
 
-            txtSSS.Text = existing.SSS.ToString("N2");
-            txtPhilHealth.Text = existing.PhilHealth.ToString("N2");
-            txtPagIBIG.Text = existing.PagIBIG.ToString("N2");
+            // Government benefits: disabled benefit shows 0.00 and is locked
+            txtSSS.Text = _employee.HasSSS ? existing.SSS.ToString("N2") : "0.00";
+            txtSSS.Enabled = _employee.HasSSS;
+            txtPhilHealth.Text = _employee.HasPhilHealth ? existing.PhilHealth.ToString("N2") : "0.00";
+            txtPhilHealth.Enabled = _employee.HasPhilHealth;
+            txtPagIBIG.Text = _employee.HasPagIBIG ? existing.PagIBIG.ToString("N2") : "0.00";
+            txtPagIBIG.Enabled = _employee.HasPagIBIG;
             txtSSSRefund.Text = existing.SSSRefund.ToString("N2");
             txtWithholdingTax.Text = existing.WithholdingTax.ToString("N2");
 
@@ -326,9 +330,9 @@ namespace PayrollPH.Winforms
             RegularOTHours = nudRegOTHours.Value,
             RestdayOTHours = nudRstOTHours.Value,
             HolidayOTHours = nudHolOTHours.Value,
-            SSS = D(txtSSS.Text),
-            PhilHealth = D(txtPhilHealth.Text),
-            PagIBIG = D(txtPagIBIG.Text),
+            SSS = _employee.HasSSS ? D(txtSSS.Text) : 0m,
+            PhilHealth = _employee.HasPhilHealth ? D(txtPhilHealth.Text) : 0m,
+            PagIBIG = _employee.HasPagIBIG ? D(txtPagIBIG.Text) : 0m,
             SSSRefund = D(txtSSSRefund.Text),
             WithholdingTax = D(txtWithholdingTax.Text),
             SSSLoan = D(txtSSSLoan.Text),
@@ -453,5 +457,7 @@ namespace PayrollPH.Winforms
             s = s.Replace(",", "").Trim();
             return decimal.TryParse(s, out decimal v) ? v : 0m;
         }
+
+        
     }
 }

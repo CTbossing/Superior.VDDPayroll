@@ -11,80 +11,166 @@
 
         private void InitializeComponent()
         {
-            pnlHeader = new System.Windows.Forms.Panel();
-            lblHeader = new System.Windows.Forms.Label();
-            cboYear = new System.Windows.Forms.ComboBox();
-            cboMonth = new System.Windows.Forms.ComboBox();
-            cboPeriod = new System.Windows.Forms.ComboBox();
-            cboBranch = new System.Windows.Forms.ComboBox();
-            btnOK = new System.Windows.Forms.Button();
-            btnCancel = new System.Windows.Forms.Button();
-            lblYear = new System.Windows.Forms.Label();
-            lblMonth = new System.Windows.Forms.Label();
-            lblPeriod = new System.Windows.Forms.Label();
-            lblBranch = new System.Windows.Forms.Label();
-
+            pnlHeader = new Panel();
+            lblHeader = new Label();
+            cboYear = new ComboBox();
+            cboMonth = new ComboBox();
+            cboPeriod = new ComboBox();
+            cboBranch = new ComboBox();
+            btnOK = new Button();
+            btnCancel = new Button();
+            lblYear = new Label();
+            lblMonth = new Label();
+            lblPeriod = new Label();
+            lblBranch = new Label();
             pnlHeader.SuspendLayout();
             SuspendLayout();
-
-            var f9 = new System.Drawing.Font("Segoe UI", 9F);
-            var f9b = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            var blue = System.Drawing.Color.FromArgb(0, 122, 204);
-            int lx = 20, lw = 76, cx = 104, cw = 218, rh = 34;
-
-            pnlHeader.BackColor = blue;
-            pnlHeader.Location = new System.Drawing.Point(0, 0);
-            pnlHeader.Size = new System.Drawing.Size(360, 50);
-            lblHeader.AutoSize = true;
-            lblHeader.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            lblHeader.ForeColor = System.Drawing.Color.White;
-            lblHeader.Location = new System.Drawing.Point(14, 13);
-            lblHeader.Text = "Select Export Period";
+            // 
+            // pnlHeader
+            // 
+            pnlHeader.BackColor = Color.FromArgb(0, 122, 204);
             pnlHeader.Controls.Add(lblHeader);
-
-            lblYear.Text = "Year :"; lblYear.Left = lx; lblYear.Top = 65; lblYear.Width = lw; lblYear.Font = f9; lblYear.AutoSize = false;
-            cboYear.Left = cx; cboYear.Top = 62; cboYear.Width = cw; cboYear.Font = f9;
-            cboYear.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-
-            lblMonth.Text = "Month :"; lblMonth.Left = lx; lblMonth.Top = 65 + rh; lblMonth.Width = lw; lblMonth.Font = f9; lblMonth.AutoSize = false;
-            cboMonth.Left = cx; cboMonth.Top = 62 + rh; cboMonth.Width = cw; cboMonth.Font = f9;
-            cboMonth.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-
-            lblPeriod.Text = "Period :"; lblPeriod.Left = lx; lblPeriod.Top = 65 + rh * 2; lblPeriod.Width = lw; lblPeriod.Font = f9; lblPeriod.AutoSize = false;
-            cboPeriod.Left = cx; cboPeriod.Top = 62 + rh * 2; cboPeriod.Width = cw; cboPeriod.Font = f9;
-            cboPeriod.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList; cboPeriod.Name = "cboPeriod";
-
-            lblBranch.Text = "Branch :"; lblBranch.Left = lx; lblBranch.Top = 65 + rh * 3; lblBranch.Width = lw; lblBranch.Font = f9b; lblBranch.AutoSize = false;
-            cboBranch.Left = cx; cboBranch.Top = 62 + rh * 3; cboBranch.Width = cw; cboBranch.Font = f9;
-            cboBranch.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList; cboBranch.Name = "cboBranch";
-
-            int btnY = 62 + rh * 4 + 8;
-            btnOK.Text = "Export"; btnOK.Left = 150; btnOK.Top = btnY; btnOK.Width = 92; btnOK.Height = 30; btnOK.Font = f9b;
-            btnOK.BackColor = System.Drawing.Color.FromArgb(40, 167, 69); btnOK.ForeColor = System.Drawing.Color.White;
-            btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Flat; btnOK.FlatAppearance.BorderSize = 0;
-            btnOK.Click += new System.EventHandler(this.btnOK_Click);
-
-            btnCancel.Text = "Cancel"; btnCancel.Left = 250; btnCancel.Top = btnY; btnCancel.Width = 90; btnCancel.Height = 30; btnCancel.Font = f9;
-            btnCancel.BackColor = System.Drawing.Color.FromArgb(220, 53, 69); btnCancel.ForeColor = System.Drawing.Color.White;
-            btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat; btnCancel.FlatAppearance.BorderSize = 0;
-            btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
-
-            AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(360, btnY + 54);
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(360, 50);
+            pnlHeader.TabIndex = 0;
+            // 
+            // lblHeader
+            // 
+            lblHeader.AutoSize = true;
+            lblHeader.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblHeader.ForeColor = Color.White;
+            lblHeader.Location = new Point(14, 13);
+            lblHeader.Name = "lblHeader";
+            lblHeader.Size = new Size(149, 20);
+            lblHeader.TabIndex = 0;
+            lblHeader.Text = "Select Export Period";
+            // 
+            // cboYear
+            // 
+            cboYear.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboYear.Font = new Font("Segoe UI", 9F);
+            cboYear.Location = new Point(104, 119);
+            cboYear.Name = "cboYear";
+            cboYear.Size = new Size(218, 23);
+            cboYear.TabIndex = 2;
+            // 
+            // cboMonth
+            // 
+            cboMonth.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboMonth.Font = new Font("Segoe UI", 9F);
+            cboMonth.Location = new Point(104, 148);
+            cboMonth.Name = "cboMonth";
+            cboMonth.Size = new Size(218, 23);
+            cboMonth.TabIndex = 4;
+            // 
+            // cboPeriod
+            // 
+            cboPeriod.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboPeriod.Font = new Font("Segoe UI", 9F);
+            cboPeriod.Location = new Point(104, 90);
+            cboPeriod.Name = "cboPeriod";
+            cboPeriod.Size = new Size(218, 23);
+            cboPeriod.TabIndex = 6;
+            // 
+            // cboBranch
+            // 
+            cboBranch.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboBranch.Font = new Font("Segoe UI", 9F);
+            cboBranch.Location = new Point(104, 61);
+            cboBranch.Name = "cboBranch";
+            cboBranch.Size = new Size(218, 23);
+            cboBranch.TabIndex = 8;
+            // 
+            // btnOK
+            // 
+            btnOK.BackColor = Color.FromArgb(40, 167, 69);
+            btnOK.FlatAppearance.BorderSize = 0;
+            btnOK.FlatStyle = FlatStyle.Flat;
+            btnOK.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnOK.ForeColor = Color.White;
+            btnOK.Location = new Point(160, 190);
+            btnOK.Name = "btnOK";
+            btnOK.Size = new Size(92, 30);
+            btnOK.TabIndex = 9;
+            btnOK.Text = "Export";
+            btnOK.UseVisualStyleBackColor = false;
+            btnOK.Click += btnOK_Click;
+            // 
+            // btnCancel
+            // 
+            btnCancel.BackColor = Color.FromArgb(220, 53, 69);
+            btnCancel.FlatAppearance.BorderSize = 0;
+            btnCancel.FlatStyle = FlatStyle.Flat;
+            btnCancel.Font = new Font("Segoe UI", 9F);
+            btnCancel.ForeColor = Color.White;
+            btnCancel.Location = new Point(258, 190);
+            btnCancel.Name = "btnCancel";
+            btnCancel.Size = new Size(90, 30);
+            btnCancel.TabIndex = 10;
+            btnCancel.Text = "Cancel";
+            btnCancel.UseVisualStyleBackColor = false;
+            btnCancel.Click += btnCancel_Click;
+            // 
+            // lblYear
+            // 
+            lblYear.Font = new Font("Segoe UI", 9F);
+            lblYear.Location = new Point(22, 122);
+            lblYear.Name = "lblYear";
+            lblYear.Size = new Size(76, 23);
+            lblYear.TabIndex = 1;
+            lblYear.Text = "Year :";
+            // 
+            // lblMonth
+            // 
+            lblMonth.Font = new Font("Segoe UI", 9F);
+            lblMonth.Location = new Point(22, 151);
+            lblMonth.Name = "lblMonth";
+            lblMonth.Size = new Size(76, 23);
+            lblMonth.TabIndex = 3;
+            lblMonth.Text = "Month :";
+            // 
+            // lblPeriod
+            // 
+            lblPeriod.Font = new Font("Segoe UI", 9F);
+            lblPeriod.Location = new Point(22, 93);
+            lblPeriod.Name = "lblPeriod";
+            lblPeriod.Size = new Size(76, 23);
+            lblPeriod.TabIndex = 5;
+            lblPeriod.Text = "Period :";
+            // 
+            // lblBranch
+            // 
+            lblBranch.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblBranch.Location = new Point(22, 64);
+            lblBranch.Name = "lblBranch";
+            lblBranch.Size = new Size(76, 23);
+            lblBranch.TabIndex = 7;
+            lblBranch.Text = "Branch :";
+            // 
+            // FrmSelectPeriod
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(360, 232);
             Controls.Add(pnlHeader);
-            Controls.Add(lblYear); Controls.Add(cboYear);
-            Controls.Add(lblMonth); Controls.Add(cboMonth);
-            Controls.Add(lblPeriod); Controls.Add(cboPeriod);
-            Controls.Add(lblBranch); Controls.Add(cboBranch);
-            Controls.Add(btnOK); Controls.Add(btnCancel);
-            FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            MaximizeBox = false; MinimizeBox = false;
-            StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            Text = "Select Export Period";
+            Controls.Add(lblYear);
+            Controls.Add(cboYear);
+            Controls.Add(lblMonth);
+            Controls.Add(cboMonth);
+            Controls.Add(lblPeriod);
+            Controls.Add(cboPeriod);
+            Controls.Add(lblBranch);
+            Controls.Add(cboBranch);
+            Controls.Add(btnOK);
+            Controls.Add(btnCancel);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "FrmSelectPeriod";
-            Load += new System.EventHandler(this.FrmSelectPeriod_Load);
-
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Select Export Period";
+            Load += FrmSelectPeriod_Load;
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             ResumeLayout(false);

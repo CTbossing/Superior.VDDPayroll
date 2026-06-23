@@ -37,9 +37,10 @@
             // 
             txtEmployeeNumber.CharacterCasing = CharacterCasing.Upper;
             txtEmployeeNumber.Font = new Font("Segoe UI", 9F);
-            txtEmployeeNumber.Location = new Point(150, 26);
+            txtEmployeeNumber.Location = new Point(105, 16);
+            txtEmployeeNumber.Margin = new Padding(2);
             txtEmployeeNumber.Name = "txtEmployeeNumber";
-            txtEmployeeNumber.Size = new Size(180, 31);
+            txtEmployeeNumber.Size = new Size(127, 23);
             txtEmployeeNumber.TabIndex = 1;
             txtEmployeeNumber.Leave += txtEmployeeNumber_Leave;
             // 
@@ -50,9 +51,10 @@
             btnLookup.FlatStyle = FlatStyle.Flat;
             btnLookup.Font = new Font("Segoe UI", 9F);
             btnLookup.ForeColor = Color.White;
-            btnLookup.Location = new Point(340, 25);
+            btnLookup.Location = new Point(238, 14);
+            btnLookup.Margin = new Padding(2);
             btnLookup.Name = "btnLookup";
-            btnLookup.Size = new Size(80, 34);
+            btnLookup.Size = new Size(88, 24);
             btnLookup.TabIndex = 2;
             btnLookup.Text = "Lookup";
             btnLookup.UseVisualStyleBackColor = false;
@@ -62,36 +64,40 @@
             // 
             lblEmployeeInfo.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblEmployeeInfo.ForeColor = Color.Gray;
-            lblEmployeeInfo.Location = new Point(12, 62);
+            lblEmployeeInfo.Location = new Point(8, 43);
+            lblEmployeeInfo.Margin = new Padding(2, 0, 2, 0);
             lblEmployeeInfo.Name = "lblEmployeeInfo";
-            lblEmployeeInfo.Size = new Size(508, 34);
+            lblEmployeeInfo.Size = new Size(356, 20);
             lblEmployeeInfo.TabIndex = 3;
             lblEmployeeInfo.Text = "Enter employee number and click Lookup.";
             // 
             // txtUsername
             // 
             txtUsername.Font = new Font("Segoe UI", 9F);
-            txtUsername.Location = new Point(150, 26);
+            txtUsername.Location = new Point(105, 15);
+            txtUsername.Margin = new Padding(2);
             txtUsername.Name = "txtUsername";
-            txtUsername.Size = new Size(250, 31);
+            txtUsername.Size = new Size(176, 23);
             txtUsername.TabIndex = 1;
             // 
             // cboRole
             // 
             cboRole.DropDownStyle = ComboBoxStyle.DropDownList;
             cboRole.Font = new Font("Segoe UI", 9F);
-            cboRole.Location = new Point(150, 60);
+            cboRole.Location = new Point(105, 45);
+            cboRole.Margin = new Padding(2);
             cboRole.Name = "cboRole";
-            cboRole.Size = new Size(250, 33);
+            cboRole.Size = new Size(176, 23);
             cboRole.TabIndex = 3;
             // 
             // lblDefaultPassword
             // 
             lblDefaultPassword.Font = new Font("Segoe UI", 8.5F, FontStyle.Italic);
             lblDefaultPassword.ForeColor = Color.FromArgb(100, 100, 100);
-            lblDefaultPassword.Location = new Point(12, 100);
+            lblDefaultPassword.Location = new Point(8, 60);
+            lblDefaultPassword.Margin = new Padding(2, 0, 2, 0);
             lblDefaultPassword.Name = "lblDefaultPassword";
-            lblDefaultPassword.Size = new Size(500, 23);
+            lblDefaultPassword.Size = new Size(350, 14);
             lblDefaultPassword.TabIndex = 4;
             // 
             // btnSave
@@ -101,9 +107,10 @@
             btnSave.FlatStyle = FlatStyle.Flat;
             btnSave.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnSave.ForeColor = Color.White;
-            btnSave.Location = new Point(333, 350);
+            btnSave.Location = new Point(218, 210);
+            btnSave.Margin = new Padding(2);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(130, 36);
+            btnSave.Size = new Size(91, 22);
             btnSave.TabIndex = 3;
             btnSave.Text = "Create Account";
             btnSave.UseVisualStyleBackColor = false;
@@ -116,9 +123,10 @@
             btnCancel.FlatStyle = FlatStyle.Flat;
             btnCancel.Font = new Font("Segoe UI", 9F);
             btnCancel.ForeColor = Color.White;
-            btnCancel.Location = new Point(469, 350);
+            btnCancel.Location = new Point(328, 210);
+            btnCancel.Margin = new Padding(2);
             btnCancel.Name = "btnCancel";
-            btnCancel.Size = new Size(77, 36);
+            btnCancel.Size = new Size(54, 22);
             btnCancel.TabIndex = 4;
             btnCancel.Text = "Cancel";
             btnCancel.UseVisualStyleBackColor = false;
@@ -129,8 +137,9 @@
             pnlHeader.BackColor = Color.FromArgb(0, 122, 204);
             pnlHeader.Controls.Add(lblHeader);
             pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Margin = new Padding(2);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(560, 52);
+            pnlHeader.Size = new Size(392, 31);
             pnlHeader.TabIndex = 0;
             // 
             // lblHeader
@@ -138,9 +147,10 @@
             lblHeader.AutoSize = true;
             lblHeader.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             lblHeader.ForeColor = Color.White;
-            lblHeader.Location = new Point(16, 12);
+            lblHeader.Location = new Point(9, 2);
+            lblHeader.Margin = new Padding(2, 0, 2, 0);
             lblHeader.Name = "lblHeader";
-            lblHeader.Size = new Size(261, 36);
+            lblHeader.Size = new Size(186, 25);
             lblHeader.TabIndex = 0;
             lblHeader.Text = "Create User Account";
             // 
@@ -151,9 +161,11 @@
             grpEmployee.Controls.Add(btnLookup);
             grpEmployee.Controls.Add(lblEmployeeInfo);
             grpEmployee.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            grpEmployee.Location = new Point(10, 62);
+            grpEmployee.Location = new Point(7, 37);
+            grpEmployee.Margin = new Padding(2);
             grpEmployee.Name = "grpEmployee";
-            grpEmployee.Size = new Size(535, 110);
+            grpEmployee.Padding = new Padding(2);
+            grpEmployee.Size = new Size(374, 66);
             grpEmployee.TabIndex = 1;
             grpEmployee.TabStop = false;
             grpEmployee.Text = "Employee Lookup";
@@ -161,9 +173,10 @@
             // lblEmpNo
             // 
             lblEmpNo.Font = new Font("Segoe UI", 9F);
-            lblEmpNo.Location = new Point(12, 28);
+            lblEmpNo.Location = new Point(8, 21);
+            lblEmpNo.Margin = new Padding(2, 0, 2, 0);
             lblEmpNo.Name = "lblEmpNo";
-            lblEmpNo.Size = new Size(130, 23);
+            lblEmpNo.Size = new Size(91, 14);
             lblEmpNo.TabIndex = 0;
             lblEmpNo.Text = "Employee No. *";
             // 
@@ -176,9 +189,11 @@
             grpAccount.Controls.Add(lblDefaultPassword);
             grpAccount.Controls.Add(lblPasswordNote);
             grpAccount.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            grpAccount.Location = new Point(10, 182);
+            grpAccount.Location = new Point(7, 109);
+            grpAccount.Margin = new Padding(2);
             grpAccount.Name = "grpAccount";
-            grpAccount.Size = new Size(535, 150);
+            grpAccount.Padding = new Padding(2);
+            grpAccount.Size = new Size(374, 97);
             grpAccount.TabIndex = 2;
             grpAccount.TabStop = false;
             grpAccount.Text = "Account Details";
@@ -186,18 +201,20 @@
             // lblUsername
             // 
             lblUsername.Font = new Font("Segoe UI", 9F);
-            lblUsername.Location = new Point(12, 28);
+            lblUsername.Location = new Point(8, 21);
+            lblUsername.Margin = new Padding(2, 0, 2, 0);
             lblUsername.Name = "lblUsername";
-            lblUsername.Size = new Size(130, 23);
+            lblUsername.Size = new Size(91, 14);
             lblUsername.TabIndex = 0;
             lblUsername.Text = "Username *";
             // 
             // lblRole
             // 
             lblRole.Font = new Font("Segoe UI", 9F);
-            lblRole.Location = new Point(12, 62);
+            lblRole.Location = new Point(8, 50);
+            lblRole.Margin = new Padding(2, 0, 2, 0);
             lblRole.Name = "lblRole";
-            lblRole.Size = new Size(130, 23);
+            lblRole.Size = new Size(91, 14);
             lblRole.TabIndex = 2;
             lblRole.Text = "Role *";
             // 
@@ -206,22 +223,24 @@
             lblPasswordNote.AutoSize = true;
             lblPasswordNote.Font = new Font("Segoe UI", 7.5F, FontStyle.Italic);
             lblPasswordNote.ForeColor = Color.Gray;
-            lblPasswordNote.Location = new Point(12, 118);
+            lblPasswordNote.Location = new Point(8, 77);
+            lblPasswordNote.Margin = new Padding(2, 0, 2, 0);
             lblPasswordNote.Name = "lblPasswordNote";
-            lblPasswordNote.Size = new Size(214, 20);
+            lblPasswordNote.Size = new Size(142, 12);
             lblPasswordNote.TabIndex = 5;
             lblPasswordNote.Text = "(changeable in appsettings.json)";
             // 
             // FrmCreateUserAccount
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(558, 406);
+            ClientSize = new Size(391, 244);
             Controls.Add(pnlHeader);
             Controls.Add(grpEmployee);
             Controls.Add(grpAccount);
             Controls.Add(btnSave);
             Controls.Add(btnCancel);
+            Margin = new Padding(2);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "FrmCreateUserAccount";

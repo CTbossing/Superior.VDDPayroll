@@ -149,7 +149,7 @@
             ClientSize = new System.Drawing.Size(620, btnTop + 30 + 10);
             Controls.AddRange(new System.Windows.Forms.Control[] { pnlHeader, grpPersonal, grpEmployment, grpComp, grpRemarks, btnSave, btnCancel });
             FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false; MinimizeBox = false;
-            StartPosition = FormStartPosition.CenterParent; Text = "Edit Employee"; Name = "FrmEditEmployee";
+            AutoScroll = true; StartPosition = FormStartPosition.CenterParent; Text = "Edit Employee"; Name = "FrmEditEmployee";
 
             foreach (var n in new[] { nudSalary, nudRatePerDay, nudVL, nudSL, nudAllowance, nudLongevityPay })
                 ((System.ComponentModel.ISupportInitialize)n).EndInit();
