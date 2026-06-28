@@ -92,6 +92,7 @@ namespace PayrollPH.Winforms
             lblPeriodFromLbl = new Label();
             lblPeriodToLbl = new Label();
             lblStatusPeriod = new Label();
+            lblPeriodInfo = new Label();
             lblDP = new Label();
             lblAW = new Label();
             lblAWRes = new Label();
@@ -216,17 +217,9 @@ namespace PayrollPH.Winforms
             cboPeriod.DropDownStyle = ComboBoxStyle.DropDownList; cboPeriod.Font = f9;
             cboPeriod.Location = new Point(400, 11); cboPeriod.Size = new Size(175, 20); cboPeriod.Name = "cboPeriod";
 
-            lblPeriodFromLbl.Text = "From :"; lblPeriodFromLbl.AutoSize = true;
-            lblPeriodFromLbl.Font = f9b; lblPeriodFromLbl.Location = new Point(585, 13);
-
-            dtpStart.Font = f9; dtpStart.Format = DateTimePickerFormat.Short;
-            dtpStart.Location = new Point(628, 11); dtpStart.Size = new Size(110, 20); dtpStart.Name = "dtpStart";
-
-            lblPeriodToLbl.Text = "To :"; lblPeriodToLbl.AutoSize = true;
-            lblPeriodToLbl.Font = f9b; lblPeriodToLbl.Location = new Point(744, 13);
-
-            dtpEnd.Font = f9; dtpEnd.Format = DateTimePickerFormat.Short;
-            dtpEnd.Location = new Point(772, 11); dtpEnd.Size = new Size(110, 20); dtpEnd.Name = "dtpEnd";
+            lblPeriodInfo.Text = "Covered:  -"; lblPeriodInfo.AutoSize = false;
+            lblPeriodInfo.Font = f9; lblPeriodInfo.ForeColor = Color.DimGray;
+            lblPeriodInfo.Location = new Point(585, 13); lblPeriodInfo.Size = new Size(300, 20); lblPeriodInfo.Name = "lblPeriodInfo";
 
             lblStatusPeriod.Font = f9b; lblStatusPeriod.ForeColor = dkgreen; lblStatusPeriod.AutoSize = false;
             lblStatusPeriod.Location = new Point(900, 13); lblStatusPeriod.Size = new Size(180, 20); lblStatusPeriod.Name = "lblStatusPeriod";
@@ -235,7 +228,7 @@ namespace PayrollPH.Winforms
             pnlPeriod.Location = new Point(0, 82); pnlPeriod.Size = new Size(1100, 44); pnlPeriod.Name = "pnlPeriod";
             pnlPeriod.Controls.AddRange(new Control[] {
                 lblPeriodLbl, cboYear, cboMonth, lblPeriodTo, cboPeriod,
-                lblPeriodFromLbl, dtpStart, lblPeriodToLbl, dtpEnd, lblStatusPeriod });
+                lblPeriodInfo, lblStatusPeriod });
 
             // ── grpBasic (top=134 h=70) ────────────────────────────────────
             lblDP.Text = "Days Present :"; lblDP.Left = 12; lblDP.Top = 18;
@@ -244,6 +237,7 @@ namespace PayrollPH.Winforms
             nudDaysPresent.Left = 190; nudDaysPresent.Top = 16; nudDaysPresent.Width = 120; nudDaysPresent.Height = 20;
             nudDaysPresent.Font = f9; nudDaysPresent.DecimalPlaces = 2; nudDaysPresent.Maximum = 31; nudDaysPresent.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
             nudDaysPresent.Name = "nudDaysPresent"; nudDaysPresent.TabIndex = 1;
+            nudDaysPresent.ValueChanged += nudDaysPresent_ValueChanged;
 
             lblBasicPay.Left = 318; lblBasicPay.Top = 18; lblBasicPay.Width = 196; lblBasicPay.Height = 20;
             lblBasicPay.Font = f9b; lblBasicPay.TextAlign = ContentAlignment.MiddleRight;
@@ -558,7 +552,7 @@ namespace PayrollPH.Winforms
         private Label lblEmpName, lblEmpNo, lblDept, lblPosition;
         private Label lblSalary, lblRateDay, lblTaxStatus, lblStatus, lblPayrollType;
         private Label lblSalLbl, lblRateLbl, lblTaxLbl, lblTypeLbl;
-        private Label lblPeriodFromLbl, lblPeriodToLbl, lblStatusPeriod;
+        private Label lblPeriodFromLbl, lblPeriodToLbl, lblStatusPeriod, lblPeriodInfo;
         private Panel pnlEmp, pnlPeriod;
         private Label lblPeriodLbl, lblPeriodTo;
         private ComboBox cboYear, cboMonth, cboPeriod;

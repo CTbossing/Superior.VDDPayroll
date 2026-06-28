@@ -29,7 +29,7 @@ namespace PayrollPH.Services.Export
 
                     page.Header().Column(col =>
                     {
-                        col.Item().Background("#0D6EFD").Padding(5).Row(row =>
+                        col.Item().Background("#000000").Padding(5).Row(row =>
                         {
                             row.RelativeItem().Text("PAYROLL SUMMARY REPORT")
                                 .FontSize(11).Bold().FontColor("#FFFFFF");
@@ -79,7 +79,7 @@ namespace PayrollPH.Services.Export
                             });
 
                             // Helper — single header cell, no rowspan
-                            void H(string t, uint cs = 1, string bg = "#1A3A5C") =>
+                            void H(string t, uint cs = 1, string bg = "#000000") =>
                                 table.Cell().ColumnSpan(cs).Background(bg)
                                     .PaddingVertical(2).PaddingHorizontal(2)
                                     .AlignCenter().AlignMiddle()
@@ -90,15 +90,15 @@ namespace PayrollPH.Services.Export
                             H("#");
                             H("EMPLOYEE", 2);
                             H("DAYS");
-                            H("EARNINGS", 5, "#1E6B3A");
-                            H("DEDUCTIONS", 6, "#6B1A1A");
-                            H("NET", 1, "#0D6EFD");
+                            H("EARNINGS", 5, "#000000");
+                            H("DEDUCTIONS", 6, "#000000");
+                            H("NET", 1, "#000000");
 
                             // ── Row 2: Sub-headers ─────────────────────────
                             H("No."); H("Emp No"); H("Name"); H("Days");
                             H("Basic Pay"); H("OT Pay"); H("Allow."); H("Other Earn."); H("Gross Pay");
                             H("SSS"); H("PhilHlth"); H("Pag-IBIG"); H("W. Tax"); H("Others"); H("Total Ded");
-                            H("Net Pay", 1, "#0D6EFD");
+                            H("Net Pay", 1, "#000000");
 
                             // ── Data rows ──────────────────────────────────
                             var sorted = records.OrderBy(r => r.Employee.EmployeeNumber).ToList();
@@ -106,9 +106,9 @@ namespace PayrollPH.Services.Export
                             {
                                 var emp = sorted[i].Employee;
                                 var pay = sorted[i].Payroll;
-                                string bg = i % 2 == 0 ? "#FFFFFF" : "#F4F7FF";
+                                string bg = i % 2 == 0 ? "#FFFFFF" : "#F7F7F7";
 
-                                void C(string t, string b = null, string fc = "#222222") =>
+                                void C(string t, string b = null, string fc = "#000000") =>
                                     table.Cell().Background(b ?? bg)
                                         .PaddingVertical(2).PaddingHorizontal(2)
                                         .AlignRight().AlignMiddle()
@@ -117,7 +117,7 @@ namespace PayrollPH.Services.Export
                                     table.Cell().Background(bg)
                                         .PaddingVertical(2).PaddingHorizontal(2)
                                         .AlignLeft().AlignMiddle()
-                                        .Text(t).FontSize(6f).FontColor("#222222");
+                                        .Text(t).FontSize(6f).FontColor("#000000");
 
                                 C($"{i + 1}");
                                 CL(emp.EmployeeNumber ?? "-");
@@ -127,24 +127,24 @@ namespace PayrollPH.Services.Export
                                 C($"{(pay.RegularOTPay + pay.RestdayOTPay + pay.HolidayOTPay):N2}");
                                 C($"{pay.Allowance:N2}");
                                 C($"{pay.OtherEarning:N2}");
-                                C($"{pay.GrossPay:N2}", "#E8F4E8", "#155724");
+                                C($"{pay.GrossPay:N2}", "#EEEEEE", "#000000");
                                 C($"{pay.SSS:N2}");
                                 C($"{pay.PhilHealth:N2}");
                                 C($"{pay.PagIBIG:N2}");
                                 C($"{pay.WithholdingTax:N2}");
                                 C($"{(pay.SSSLoan + pay.CashAdvance + pay.SSSAdjustment + pay.MealLodging):N2}");
-                                C($"{pay.TotalDeductions:N2}", "#FFE8E8", "#721C24");
-                                C($"{pay.NetPay:N2}", "#E8F4FF", "#0D4FAA");
+                                C($"{pay.TotalDeductions:N2}", "#EEEEEE", "#000000");
+                                C($"{pay.NetPay:N2}", "#EEEEEE", "#000000");
                             }
 
                             // ── Totals row ─────────────────────────────────
-                            void TC(string t, string bg = "#1A3A5C") =>
+                            void TC(string t, string bg = "#000000") =>
                                 table.Cell().Background(bg)
                                     .PaddingVertical(2).PaddingHorizontal(2)
                                     .AlignRight().AlignMiddle()
                                     .Text(t).Bold().FontSize(6f).FontColor("#FFFFFF");
 
-                            table.Cell().ColumnSpan(4).Background("#1A3A5C")
+                            table.Cell().ColumnSpan(4).Background("#000000")
                                 .PaddingVertical(2).PaddingHorizontal(4)
                                 .AlignRight().AlignMiddle()
                                 .Text($"TOTAL ({records.Count} employees)")
@@ -153,20 +153,20 @@ namespace PayrollPH.Services.Export
                             TC($"{totalOT:N2}");
                             TC($"{totalAllow:N2}");
                             TC($"{totalOthEar:N2}");
-                            TC($"{totalGross:N2}", "#1E6B3A");
+                            TC($"{totalGross:N2}", "#000000");
                             TC($"{totalSSS:N2}");
                             TC($"{totalPH:N2}");
                             TC($"{totalPag:N2}");
                             TC($"{totalTax:N2}");
                             TC($"{totalOthDed:N2}");
-                            TC($"{totalDed:N2}", "#6B1A1A");
-                            TC($"{totalNet:N2}", "#0D4FAA");
+                            TC($"{totalDed:N2}", "#000000");
+                            TC($"{totalNet:N2}", "#000000");
                         });
 
                         // ── Summary box ───────────────────────────────────
                         col.Item().PaddingTop(8).Column(summary =>
                         {
-                            summary.Item().Background("#1A3A5C").Padding(4)
+                            summary.Item().Background("#000000").Padding(4)
                                 .Text("SUMMARY OF TOTALS")
                                 .Bold().FontSize(7).FontColor("#FFFFFF");
 
@@ -180,8 +180,8 @@ namespace PayrollPH.Services.Export
                                 });
 
                                 void SR(string l1, decimal v1, string l2, decimal v2,
-                                    string b1 = "#F4F7FF", string b2 = "#F4F7FF",
-                                    string c1 = "#222222", string c2 = "#222222")
+                                    string b1 = "#F7F7F7", string b2 = "#F7F7F7",
+                                    string c1 = "#000000", string c2 = "#000000")
                                 {
                                     tbl.Cell().Background(b1).Padding(3).Text(l1).Bold().FontSize(6.5f).FontColor("#444444");
                                     tbl.Cell().Background(b1).Padding(3).AlignRight()
@@ -193,41 +193,41 @@ namespace PayrollPH.Services.Export
                                 }
 
                                 SR("Total Basic Pay", totalBasic, "Total SSS", totalSSS);
-                                SR("Total OT Pay", totalOT, "Total PhilHealth", totalPH, "#EAEEF8", "#EAEEF8");
+                                SR("Total OT Pay", totalOT, "Total PhilHealth", totalPH, "#EEEEEE", "#EEEEEE");
                                 SR("Total Allowance", totalAllow, "Total Pag-IBIG", totalPag);
-                                SR("Total Other Earning", totalOthEar, "Total Withholding Tax", totalTax, "#EAEEF8", "#EAEEF8");
+                                SR("Total Other Earning", totalOthEar, "Total Withholding Tax", totalTax, "#EEEEEE", "#EEEEEE");
                                 SR("", 0m, "Other Deductions", totalOthDed, "#FFFFFF");
 
-                                tbl.Cell().Background("#D4EDDA").Padding(4)
-                                    .Text("GROSS PAY").Bold().FontSize(8).FontColor("#155724");
-                                tbl.Cell().Background("#D4EDDA").Padding(4).AlignRight()
-                                    .Text($"Ph {totalGross:N2}").Bold().FontSize(9).FontColor("#155724");
+                                tbl.Cell().Background("#E0E0E0").Padding(4)
+                                    .Text("GROSS PAY").Bold().FontSize(8).FontColor("#000000");
+                                tbl.Cell().Background("#E0E0E0").Padding(4).AlignRight()
+                                    .Text($"Ph {totalGross:N2}").Bold().FontSize(9).FontColor("#000000");
                                 tbl.Cell().Background("#FFFFFF");
-                                tbl.Cell().Background("#F8D7DA").Padding(4)
-                                    .Text("TOTAL DEDUCTIONS").Bold().FontSize(8).FontColor("#721C24");
-                                tbl.Cell().Background("#F8D7DA").Padding(4).AlignRight()
-                                    .Text($"Ph {totalDed:N2}").Bold().FontSize(9).FontColor("#721C24");
+                                tbl.Cell().Background("#E0E0E0").Padding(4)
+                                    .Text("TOTAL DEDUCTIONS").Bold().FontSize(8).FontColor("#000000");
+                                tbl.Cell().Background("#E0E0E0").Padding(4).AlignRight()
+                                    .Text($"Ph {totalDed:N2}").Bold().FontSize(9).FontColor("#000000");
 
-                                tbl.Cell().ColumnSpan(2).Background("#0D6EFD").Padding(5)
+                                tbl.Cell().ColumnSpan(2).Background("#000000").Padding(5)
                                     .Text("NET PAY").Bold().FontSize(9).FontColor("#FFFFFF");
                                 tbl.Cell().Background("#FFFFFF");
-                                tbl.Cell().ColumnSpan(2).Background("#0D6EFD").Padding(5).AlignRight()
+                                tbl.Cell().ColumnSpan(2).Background("#000000").Padding(5).AlignRight()
                                     .Text($"Ph {totalNet:N2}").Bold().FontSize(12).FontColor("#FFFFFF");
                             });
 
                             summary.Item().PaddingTop(4).AlignRight()
                                 .Text($"Total Employees: {records.Count}")
-                                .FontSize(6.5f).FontColor("#555555").Bold();
+                                .FontSize(6.5f).FontColor("#444444").Bold();
                         });
                     });
 
                     page.Footer().AlignCenter().Text(text =>
                     {
                         text.Span($"Generated: {DateTime.Now:MMMM dd, yyyy hh:mm tt}  |  System-generated document.  |  Page ")
-                            .FontSize(6).FontColor("#888888");
-                        text.CurrentPageNumber().FontSize(6).FontColor("#888888");
-                        text.Span(" of ").FontSize(6).FontColor("#888888");
-                        text.TotalPages().FontSize(6).FontColor("#888888");
+                            .FontSize(6).FontColor("#666666");
+                        text.CurrentPageNumber().FontSize(6).FontColor("#666666");
+                        text.Span(" of ").FontSize(6).FontColor("#666666");
+                        text.TotalPages().FontSize(6).FontColor("#666666");
                     });
                 });
             });

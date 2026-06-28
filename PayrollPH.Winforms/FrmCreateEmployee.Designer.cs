@@ -37,6 +37,7 @@
             grpComp = new GroupBox();
             txtBankAccount = new TextBox(); txtBranchCreate = new TextBox();
             chkHasSSS = new CheckBox(); chkHasPhilHealth = new CheckBox(); chkHasPagIBIG = new CheckBox();
+            nudPhilHealthDefault = new NumericUpDown(); nudPagIBIGDefault = new NumericUpDown();
 
             foreach (var n in new[] { nudSalary, nudRatePerDay, nudVL, nudSL, nudAllowance, nudLongevityPay })
                 ((System.ComponentModel.ISupportInitialize)n).BeginInit();
@@ -180,6 +181,12 @@
             chkHasPagIBIG.Left = fx + 165; chkHasPagIBIG.Top = y; chkHasPagIBIG.Width = 90; chkHasPagIBIG.Height = ch;
 
             y += rh;
+            nudPhilHealthDefault.Font = f9; nudPhilHealthDefault.DecimalPlaces = 2; nudPhilHealthDefault.Maximum = 100000; nudPhilHealthDefault.ThousandsSeparator = true;
+            Fld(nudPhilHealthDefault, fx, y, fw); nudPhilHealthDefault.Name = "nudPhilHealthDefault"; nudPhilHealthDefault.TabIndex = 20;
+            nudPagIBIGDefault.Font = f9; nudPagIBIGDefault.DecimalPlaces = 2; nudPagIBIGDefault.Maximum = 100000; nudPagIBIGDefault.ThousandsSeparator = true;
+            Fld(nudPagIBIGDefault, rFx, y, rFw); nudPagIBIGDefault.Name = "nudPagIBIGDefault"; nudPagIBIGDefault.TabIndex = 21;
+
+            y += rh;
             var lblReq2 = new Label
             {
                 Text = "* Required  |  Rate Per Day auto-calculated from Monthly Salary ÷ 22",
@@ -192,7 +199,7 @@
                 AutoSize = false
             };
 
-            int r2 = pad, grpCH = pad + rh * 5 + 16 + 10;
+            int r2 = pad, grpCH = pad + rh * 6 + 16 + 10;
             int grpCTop = grpETop + grpEH + 6;
             grpComp.Text = "Compensation & Leave Credits"; grpComp.Font = f9b;
             grpComp.Location = new System.Drawing.Point(10, grpCTop);
@@ -205,6 +212,7 @@
                 Lbl("Daily Allow. Rate",lx,r2+rh*3), nudAllowance,
                 Lbl("Longevity Pay",rLx,r2+rh*3,rLw), nudLongevityPay,
                 Lbl("Gov. Benefits",lx,r2+rh*4), chkHasSSS, chkHasPhilHealth, chkHasPagIBIG,
+                Lbl("PhilHealth Default",lx,r2+rh*5), nudPhilHealthDefault, Lbl("Pag-IBIG Default",rLx,r2+rh*5,rLw), nudPagIBIGDefault,
                 lblReq2,
             });
 
@@ -244,6 +252,7 @@
         private System.Windows.Forms.Label lblHeader;
         private GroupBox grpPersonal, grpEmployment, grpComp;
         private CheckBox chkHasSSS, chkHasPhilHealth, chkHasPagIBIG;
+        private NumericUpDown nudPhilHealthDefault, nudPagIBIGDefault;
         private Label lblEmpNo, lblFirst, lblMiddle, lblSurname, lblBirth, lblDept, lblPos;
         private Label lblType, lblTax, lblNote, lblSal, lblRate, lblAutoCalc, lblVL, lblSL, lblReq;
     }

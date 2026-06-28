@@ -19,6 +19,7 @@ namespace PayrollPH.Data.Entities
         public DateTime? BirthDate { get; set; }
         public DateTime HireDate { get; set; }
 
+        public string? CompanyName { get; set; }
         public string Department { get; set; }
         public string Position { get; set; }
 
@@ -39,6 +40,10 @@ namespace PayrollPH.Data.Entities
         public bool HasSSS { get; set; } = true;
         public bool HasPhilHealth { get; set; } = true;
         public bool HasPagIBIG { get; set; } = true;
+        // Per-employee fixed contribution override. If > 0 (and benefit enabled),
+        // this fixed value is used instead of computing rate × salary.
+        public decimal PhilHealthDefault { get; set; } = 0m;
+        public decimal PagIBIGDefault { get; set; } = 0m;
 
         public string SSSNumber { get; set; }
         public string PhilHealthNumber { get; set; }

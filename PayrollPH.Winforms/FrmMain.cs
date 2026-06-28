@@ -269,6 +269,20 @@ namespace PayrollPH.Winforms
         private void txtSearch_TextChanged(object sender, EventArgs e) => FilterGrid(txtSearch.Text);
         private void btnSearch_Click(object sender, EventArgs e) => FilterGrid(txtSearch.Text);
         private void btnRefresh_Click(object sender, EventArgs e) => LoadEmployees();
+        private void mnuCutoffSettings_Click(object sender, EventArgs e)
+        {
+            if (!Roles.CanManageEmployees(UserSession.RoleName))
+            {
+                MessageBox.Show("You do not have permission to manage cutoff settings.",
+                    "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using var db = DbContextFactory.Create();
+            var frm = new FrmCutoffSettings(db);
+            frm.ShowDialog(this);
+        }
+
         private void mnuContributionRates_Click(object sender, EventArgs e)
         {
             if (!Roles.CanManageEmployees(UserSession.RoleName))

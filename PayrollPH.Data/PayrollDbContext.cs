@@ -13,6 +13,7 @@ namespace PayrollPH.Data
         public DbSet<PayrollResult> PayrollResults { get; set; }
         public DbSet<SSSBracket> SSSBrackets { get; set; }
         public DbSet<ContributionSetting> ContributionSettings { get; set; }
+        public DbSet<CutoffSetting> CutoffSettings { get; set; }
 
         public PayrollDbContext(DbContextOptions<PayrollDbContext> options)
             : base(options)
@@ -29,6 +30,7 @@ namespace PayrollPH.Data
             modelBuilder.Entity<PayrollResult>().ToTable("tbl_PayrollResults");
             modelBuilder.Entity<SSSBracket>().ToTable("tbl_SSSBrackets");
             modelBuilder.Entity<ContributionSetting>().ToTable("tbl_ContributionSettings");
+            modelBuilder.Entity<CutoffSetting>().ToTable("tbl_CutoffSettings");
             modelBuilder.Entity<WithholdingTaxBracket>().ToTable("tbl_WithholdingTaxBrackets");
 
             // Computed properties — not mapped to DB columns

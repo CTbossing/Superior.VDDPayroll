@@ -105,6 +105,7 @@
             };
 
             y = 22;
+            var lblCompany = MakeLbl("Company:", y); txtCompanyName = MakeField(y); y += 26;
             var lblDept = MakeLbl("Department:", y); txtDepartment = MakeField(y); y += 26;
             var lblPos = MakeLbl("Position:", y); txtPosition = MakeField(y); y += 26;
             var lblType = MakeLbl("Employee Type:", y); txtEmployeeType = MakeField(y); y += 26;
@@ -120,7 +121,7 @@
             };
 
             grpEmployment.Controls.AddRange(new System.Windows.Forms.Control[]
-            { lblDept, txtDepartment, lblPos, txtPosition,
+            { lblCompany, txtCompanyName, lblDept, txtDepartment, lblPos, txtPosition,
               lblType, txtEmployeeType, lblTax, txtTaxStatus,
               lblActive, lblActiveStatus });
 
@@ -188,6 +189,7 @@
         private System.Windows.Forms.TextBox txtSurname;
         private System.Windows.Forms.TextBox txtBirthDate;
         private System.Windows.Forms.TextBox txtDepartment;
+        private System.Windows.Forms.TextBox txtCompanyName;
         private System.Windows.Forms.TextBox txtPosition;
         private System.Windows.Forms.TextBox txtEmployeeType;
         private System.Windows.Forms.TextBox txtTaxStatus;

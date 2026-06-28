@@ -16,13 +16,11 @@
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            dgvSSS = new DataGridView();
-            colMin = new DataGridViewTextBoxColumn();
-            colMax = new DataGridViewTextBoxColumn();
-            colMSC = new DataGridViewTextBoxColumn();
-            colRate = new DataGridViewTextBoxColumn();
-            colContrib = new DataGridViewTextBoxColumn();
             nudSSSYear = new NumericUpDown();
+            nudSSSRate = new NumericUpDown();
+            lblSSSRateNote = new Label();
+            lblSSSPreview = new Label();
+            lblSSSRateLbl = new Label();
             nudPhilHealthYear = new NumericUpDown();
             nudPhilHealthRate = new NumericUpDown();
             nudPhilHealthMin = new NumericUpDown();
@@ -33,8 +31,6 @@
             lblPhilHealthPreview = new Label();
             lblPagIBIGPreview = new Label();
             btnSSSSave = new Button();
-            btnSSSAddRow = new Button();
-            btnSSSDeleteRow = new Button();
             btnPhilHealthSave = new Button();
             btnPagIBIGSave = new Button();
             btnClose = new Button();
@@ -66,7 +62,7 @@
             lblPIRate = new Label();
             lblPIRateNote = new Label();
             lblPIMax = new Label();
-            ((System.ComponentModel.ISupportInitialize)dgvSSS).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudSSSRate).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudSSSYear).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudPhilHealthYear).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudPhilHealthRate).BeginInit();
@@ -85,63 +81,47 @@
             tabPagIBIG.SuspendLayout();
             SuspendLayout();
             // 
-            // dgvSSS
+            // nudSSSRate
             // 
-            dgvSSS.AllowUserToAddRows = false;
-            dgvSSS.AllowUserToDeleteRows = false;
-            dgvSSS.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvSSS.BackgroundColor = Color.White;
-            dgvSSS.ColumnHeadersHeight = 34;
-            dgvSSS.Columns.AddRange(new DataGridViewColumn[] { colMin, colMax, colMSC, colRate, colContrib });
-            dgvSSS.Font = new Font("Segoe UI", 9F);
-            dgvSSS.Location = new Point(5, 36);
-            dgvSSS.MultiSelect = false;
-            dgvSSS.Name = "dgvSSS";
-            dgvSSS.RowHeadersVisible = false;
-            dgvSSS.RowHeadersWidth = 62;
-            dgvSSS.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvSSS.Size = new Size(795, 300);
-            dgvSSS.TabIndex = 3;
+            nudSSSRate.DecimalPlaces = 2;
+            nudSSSRate.Font = new Font("Segoe UI", 9F);
+            nudSSSRate.Increment = new decimal(new int[] { 25, 0, 0, 131072 });
+            nudSSSRate.Location = new Point(220, 58);
+            nudSSSRate.Maximum = new decimal(new int[] { 20, 0, 0, 0 });
+            nudSSSRate.Name = "nudSSSRate";
+            nudSSSRate.Size = new Size(150, 31);
+            nudSSSRate.TabIndex = 3;
+            nudSSSRate.ValueChanged += nudSSSRate_ValueChanged;
             // 
-            // colMin
-            // 
-            colMin.HeaderText = "Min Salary (₱)";
-            colMin.MinimumWidth = 8;
-            colMin.Name = "colMin";
-            // 
-            // colMax
-            // 
-            colMax.HeaderText = "Max Salary (₱)";
-            colMax.MinimumWidth = 8;
-            colMax.Name = "colMax";
-            // 
-            // colMSC
-            // 
-            colMSC.HeaderText = "MSC (₱)";
-            colMSC.MinimumWidth = 8;
-            colMSC.Name = "colMSC";
-            // 
-            // colRate
-            // 
-            colRate.HeaderText = "Employee Rate (%)";
-            colRate.MinimumWidth = 8;
-            colRate.Name = "colRate";
-            // 
-            // colContrib
-            // 
-            colContrib.HeaderText = "Contribution (₱)";
-            colContrib.MinimumWidth = 8;
-            colContrib.Name = "colContrib";
-            colContrib.ReadOnly = true;
-            // 
+            // lblSSSRateLbl
+            lblSSSRateLbl.AutoSize = true;
+            lblSSSRateLbl.Font = new Font("Segoe UI", 9F);
+            lblSSSRateLbl.Location = new Point(20, 62);
+            lblSSSRateLbl.Name = "lblSSSRateLbl";
+            lblSSSRateLbl.Text = "Employee Rate (%) :";
+            // lblSSSRateNote
+            lblSSSRateNote.AutoSize = true;
+            lblSSSRateNote.Font = new Font("Segoe UI", 8F, FontStyle.Italic);
+            lblSSSRateNote.ForeColor = Color.DimGray;
+            lblSSSRateNote.Location = new Point(380, 64);
+            lblSSSRateNote.Name = "lblSSSRateNote";
+            lblSSSRateNote.Text = "e.g. 5.00 for 5%";
+            // lblSSSPreview
+            lblSSSPreview.AutoSize = true;
+            lblSSSPreview.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSSSPreview.ForeColor = Color.FromArgb(0, 122, 204);
+            lblSSSPreview.Location = new Point(20, 120);
+            lblSSSPreview.Name = "lblSSSPreview";
+            lblSSSPreview.Size = new Size(400, 23);
+            lblSSSPreview.Text = "Sample (₱30,000 salary): ₱0.00";
             // nudSSSYear
             // 
             nudSSSYear.Font = new Font("Segoe UI", 9F);
-            nudSSSYear.Location = new Point(132, 3);
+            nudSSSYear.Location = new Point(220, 18);
             nudSSSYear.Maximum = new decimal(new int[] { 2100, 0, 0, 0 });
             nudSSSYear.Minimum = new decimal(new int[] { 2020, 0, 0, 0 });
             nudSSSYear.Name = "nudSSSYear";
-            nudSSSYear.Size = new Size(104, 31);
+            nudSSSYear.Size = new Size(150, 31);
             nudSSSYear.TabIndex = 1;
             nudSSSYear.Value = new decimal(new int[] { 2020, 0, 0, 0 });
             nudSSSYear.ValueChanged += nudSSSYear_ValueChanged;
@@ -253,43 +233,15 @@
             btnSSSSave.FlatStyle = FlatStyle.Flat;
             btnSSSSave.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnSSSSave.ForeColor = Color.White;
-            btnSSSSave.Location = new Point(640, 343);
+            btnSSSSave.Location = new Point(220, 180);
             btnSSSSave.Name = "btnSSSSave";
-            btnSSSSave.Size = new Size(155, 35);
+            btnSSSSave.Size = new Size(180, 32);
             btnSSSSave.TabIndex = 6;
-            btnSSSSave.Text = "💾 Save SSS Brackets";
+            btnSSSSave.Text = "💾 Save SSS Rate";
             btnSSSSave.UseVisualStyleBackColor = false;
             btnSSSSave.Click += btnSSSSave_Click;
             // 
-            // btnSSSAddRow
             // 
-            btnSSSAddRow.BackColor = Color.FromArgb(0, 122, 204);
-            btnSSSAddRow.FlatAppearance.BorderSize = 0;
-            btnSSSAddRow.FlatStyle = FlatStyle.Flat;
-            btnSSSAddRow.Font = new Font("Segoe UI", 9F);
-            btnSSSAddRow.ForeColor = Color.White;
-            btnSSSAddRow.Location = new Point(5, 343);
-            btnSSSAddRow.Name = "btnSSSAddRow";
-            btnSSSAddRow.Size = new Size(100, 35);
-            btnSSSAddRow.TabIndex = 4;
-            btnSSSAddRow.Text = "+ Add Row";
-            btnSSSAddRow.UseVisualStyleBackColor = false;
-            btnSSSAddRow.Click += btnSSSAddRow_Click;
-            // 
-            // btnSSSDeleteRow
-            // 
-            btnSSSDeleteRow.BackColor = Color.FromArgb(220, 53, 69);
-            btnSSSDeleteRow.FlatAppearance.BorderSize = 0;
-            btnSSSDeleteRow.FlatStyle = FlatStyle.Flat;
-            btnSSSDeleteRow.Font = new Font("Segoe UI", 9F);
-            btnSSSDeleteRow.ForeColor = Color.White;
-            btnSSSDeleteRow.Location = new Point(112, 343);
-            btnSSSDeleteRow.Name = "btnSSSDeleteRow";
-            btnSSSDeleteRow.Size = new Size(100, 35);
-            btnSSSDeleteRow.TabIndex = 5;
-            btnSSSDeleteRow.Text = "- Delete Row";
-            btnSSSDeleteRow.UseVisualStyleBackColor = false;
-            btnSSSDeleteRow.Click += btnSSSDeleteRow_Click;
             // 
             // btnPhilHealthSave
             // 
@@ -501,10 +453,10 @@
             // 
             tabSSS.Controls.Add(lblSSSYear);
             tabSSS.Controls.Add(nudSSSYear);
-            tabSSS.Controls.Add(lblSSSNote);
-            tabSSS.Controls.Add(dgvSSS);
-            tabSSS.Controls.Add(btnSSSAddRow);
-            tabSSS.Controls.Add(btnSSSDeleteRow);
+            tabSSS.Controls.Add(lblSSSRateLbl);
+            tabSSS.Controls.Add(nudSSSRate);
+            tabSSS.Controls.Add(lblSSSRateNote);
+            tabSSS.Controls.Add(lblSSSPreview);
             tabSSS.Controls.Add(btnSSSSave);
             tabSSS.Location = new Point(4, 34);
             tabSSS.Name = "tabSSS";
@@ -517,22 +469,22 @@
             // 
             lblSSSYear.AutoSize = true;
             lblSSSYear.Font = new Font("Segoe UI", 9F);
-            lblSSSYear.Location = new Point(5, 10);
+            lblSSSYear.Location = new Point(20, 22);
             lblSSSYear.Name = "lblSSSYear";
             lblSSSYear.Size = new Size(119, 25);
             lblSSSYear.TabIndex = 0;
-            lblSSSYear.Text = "Effective Year:";
+            lblSSSYear.Text = "Effective Year :";
             // 
             // lblSSSNote
             // 
             lblSSSNote.AutoSize = true;
             lblSSSNote.Font = new Font("Segoe UI", 8F, FontStyle.Italic);
             lblSSSNote.ForeColor = Color.DimGray;
-            lblSSSNote.Location = new Point(347, 8);
+            lblSSSNote.Location = new Point(20, 145);
             lblSSSNote.Name = "lblSSSNote";
             lblSSSNote.Size = new Size(461, 21);
             lblSSSNote.TabIndex = 2;
-            lblSSSNote.Text = "Employee Rate (%) is applied to MSC. Contribution = MSC × Rate.";
+            lblSSSNote.Text = "SSS = Monthly Salary × Employee Rate (%).";
             // 
             // tabPhilHealth
             // 
@@ -671,7 +623,7 @@
             Name = "FrmContributionRates";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Contribution Rates Management";
-            ((System.ComponentModel.ISupportInitialize)dgvSSS).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudSSSRate).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudSSSYear).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudPhilHealthYear).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudPhilHealthRate).EndInit();
@@ -697,8 +649,11 @@
         }
 
         // ── Control declarations ──────────────────────────────────────────
-        private System.Windows.Forms.DataGridView dgvSSS;
         private System.Windows.Forms.NumericUpDown nudSSSYear;
+        private System.Windows.Forms.NumericUpDown nudSSSRate;
+        private System.Windows.Forms.Label lblSSSRateLbl;
+        private System.Windows.Forms.Label lblSSSRateNote;
+        private System.Windows.Forms.Label lblSSSPreview;
         private System.Windows.Forms.NumericUpDown nudPhilHealthYear;
         private System.Windows.Forms.NumericUpDown nudPhilHealthRate;
         private System.Windows.Forms.NumericUpDown nudPhilHealthMin;
@@ -709,16 +664,9 @@
         private System.Windows.Forms.Label lblPhilHealthPreview;
         private System.Windows.Forms.Label lblPagIBIGPreview;
         private System.Windows.Forms.Button btnSSSSave;
-        private System.Windows.Forms.Button btnSSSAddRow;
-        private System.Windows.Forms.Button btnSSSDeleteRow;
         private System.Windows.Forms.Button btnPhilHealthSave;
         private System.Windows.Forms.Button btnPagIBIGSave;
         private System.Windows.Forms.Button btnClose;
-        private DataGridViewTextBoxColumn colMin;
-        private DataGridViewTextBoxColumn colMax;
-        private DataGridViewTextBoxColumn colMSC;
-        private DataGridViewTextBoxColumn colRate;
-        private DataGridViewTextBoxColumn colContrib;
         private Panel pnlHeader;
         private TabPage tabWithholdingTax;
         private System.Windows.Forms.DataGridView dgvTax;

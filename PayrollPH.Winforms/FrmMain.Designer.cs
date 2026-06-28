@@ -27,6 +27,7 @@
             mnuHR = new ToolStripMenuItem();
             mnuCreateAccount = new ToolStripMenuItem();
             mnuContributionRates = new ToolStripMenuItem();
+            mnuCutoffSettings = new ToolStripMenuItem();
             mnuMyAccount = new ToolStripMenuItem();
             mnuChangePassword = new ToolStripMenuItem();
             mnuLogout = new ToolStripMenuItem();
@@ -124,7 +125,7 @@
             // 
             // mnuHR
             // 
-            mnuHR.DropDownItems.AddRange(new ToolStripItem[] { mnuCreateAccount, mnuContributionRates });
+            mnuHR.DropDownItems.AddRange(new ToolStripItem[] { mnuCreateAccount, mnuContributionRates, mnuCutoffSettings });
             mnuHR.Name = "mnuHR";
             mnuHR.Size = new Size(35, 20);
             mnuHR.Text = "HR";
@@ -142,6 +143,13 @@
             mnuContributionRates.Size = new Size(185, 22);
             mnuContributionRates.Text = "Contribution Rates";
             mnuContributionRates.Click += mnuContributionRates_Click;
+            // 
+            // mnuCutoffSettings
+            // 
+            mnuCutoffSettings.Name = "mnuCutoffSettings";
+            mnuCutoffSettings.Size = new Size(180, 22);
+            mnuCutoffSettings.Text = "Pay Period Cutoff";
+            mnuCutoffSettings.Click += mnuCutoffSettings_Click;
             // 
             // mnuMyAccount
             // 
@@ -275,6 +283,7 @@
         private System.Windows.Forms.ToolStripMenuItem mnuHR;
         private System.Windows.Forms.ToolStripMenuItem mnuCreateAccount;
         private System.Windows.Forms.ToolStripMenuItem mnuContributionRates;
+        private System.Windows.Forms.ToolStripMenuItem mnuCutoffSettings;
         private System.Windows.Forms.ToolStripMenuItem mnuMyAccount;
         private System.Windows.Forms.ToolStripMenuItem mnuChangePassword;
         private System.Windows.Forms.ToolStripMenuItem mnuLogout;

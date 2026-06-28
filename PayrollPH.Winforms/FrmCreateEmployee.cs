@@ -98,6 +98,8 @@ namespace PayrollPH.Winforms
                     HasSSS = chkHasSSS.Checked,
                     HasPhilHealth = chkHasPhilHealth.Checked,
                     HasPagIBIG = chkHasPagIBIG.Checked,
+                    PhilHealthDefault = nudPhilHealthDefault.Value,
+                    PagIBIGDefault = nudPagIBIGDefault.Value,
                 };
 
                 int newId = _employeeService.CreateEmployee(

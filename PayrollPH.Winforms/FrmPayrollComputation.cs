@@ -112,21 +112,23 @@ namespace PayrollPH.Winforms
             int y = SelectedYear, m = SelectedMonth;
             int daysInMonth = DateTime.DaysInMonth(y, m);
 
-            if (_employee.PayrollType == PayrollType.SemiMonthly && SelectedPeriod == 1)
+            var cutoffSvc = new PayrollPH.Services.Contributions.CutoffService(_db);
+
+            if (_employee.PayrollType == PayrollType.SemiMonthly)
             {
-                dtpStart.Value = new DateTime(y, m, 1);
-                dtpEnd.Value = new DateTime(y, m, 15);
-            }
-            else if (_employee.PayrollType == PayrollType.SemiMonthly && SelectedPeriod == 2)
-            {
-                dtpStart.Value = new DateTime(y, m, 16);
-                dtpEnd.Value = new DateTime(y, m, daysInMonth);
+                // Use the global cutoff configuration (may wrap across months)
+                var (start, end) = cutoffSvc.ResolvePeriod(y, m, SelectedPeriod);
+                dtpStart.Value = start;
+                dtpEnd.Value = end;
             }
             else
             {
+                // Monthly: whole calendar month
                 dtpStart.Value = new DateTime(y, m, 1);
                 dtpEnd.Value = new DateTime(y, m, daysInMonth);
             }
+
+            lblPeriodInfo.Text = $"Covered:  {dtpStart.Value:MMM d, yyyy}  -  {dtpEnd.Value:MMM d, yyyy}";
         }
 
         private void LoadTaxBrackets()
@@ -144,21 +146,73 @@ namespace PayrollPH.Winforms
                     .ToList();
         }
 
+        private decimal _sssRate = 0.05m, _phRate = 0.025m, _piRate = 0.02m, _piMax = 200m;
+
+        private void LoadContributionRates()
+        {
+            var svc = new PayrollPH.Services.Contributions.ContributionService(_db);
+            var sss = svc.GetSetting("SSS");
+            if (sss != null) _sssRate = sss.Rate;
+            var ph = svc.GetSetting("PhilHealth");
+            if (ph != null) _phRate = ph.Rate;
+            var pi = svc.GetSetting("PagIBIG");
+            if (pi != null) { _piRate = pi.Rate; if (pi.MaxAmount > 0) _piMax = pi.MaxAmount; }
+        }
+
+        /// <summary>Recompute SSS / PhilHealth / Pag-IBIG from salary using current DB rates,
+        /// honoring the benefit flags and the semi-monthly divisor. Writes into the fields.</summary>
+        private void RecomputeMandatoryContributions()
+        {
+            if (_employee == null) return;
+
+            // SSS is based on Basic Pay for THIS period (Days Present × Daily Rate), not monthly salary.
+            decimal basicPay = Math.Round(_employee.RatePerDay * nudDaysPresent.Value, 2);
+            txtSSS.Text = _employee.HasSSS
+                ? Math.Round(PayrollService.ComputeSSS(basicPay, _sssRate), 2).ToString("N2") : "0.00";
+            txtSSS.Enabled = _employee.HasSSS;
+
+            // PhilHealth & Pag-IBIG: deducted ONCE per month.
+            //  - Monthly payroll: always the full amount.
+            //  - Semi-Monthly: deducted only in Period 2 (full amount); Period 1 = 0.00.
+            bool deductMonthlyContribs =
+                _employee.PayrollType != PayrollType.SemiMonthly || SelectedPeriod == 2;
+
+            // PhilHealth: fixed Default Value overrides computation when > 0
+            if (!_employee.HasPhilHealth || !deductMonthlyContribs)
+                txtPhilHealth.Text = "0.00";
+            else if (_employee.PhilHealthDefault > 0m)
+                txtPhilHealth.Text = Math.Round(_employee.PhilHealthDefault, 2).ToString("N2");
+            else
+                txtPhilHealth.Text = Math.Round(PayrollService.ComputePhilHealth(_employee.MonthlyBasicSalary, _phRate), 2).ToString("N2");
+            txtPhilHealth.Enabled = _employee.HasPhilHealth && deductMonthlyContribs;
+
+            // Pag-IBIG: fixed Default Value overrides computation when > 0
+            if (!_employee.HasPagIBIG || !deductMonthlyContribs)
+                txtPagIBIG.Text = "0.00";
+            else if (_employee.PagIBIGDefault > 0m)
+                txtPagIBIG.Text = Math.Round(_employee.PagIBIGDefault, 2).ToString("N2");
+            else
+                txtPagIBIG.Text = Math.Round(PayrollService.ComputePagIBIG(_employee.MonthlyBasicSalary, _piRate, _piMax), 2).ToString("N2");
+            txtPagIBIG.Enabled = _employee.HasPagIBIG && deductMonthlyContribs;
+        }
+
+        private void nudDaysPresent_ValueChanged(object sender, EventArgs e)
+        {
+            if (_employee == null) return;
+            // Live-update SSS as Days Present changes (SSS = Basic Pay × rate)
+            if (_employee.HasSSS)
+            {
+                decimal basicPay = Math.Round(_employee.RatePerDay * nudDaysPresent.Value, 2);
+                txtSSS.Text = Math.Round(PayrollService.ComputeSSS(basicPay, _sssRate), 2).ToString("N2");
+            }
+        }
+
         private void PreFillContributions()
         {
             if (_employee == null) return;
-            // For semi-monthly, gov deductions are taken every period
+            LoadContributionRates();
+            RecomputeMandatoryContributions();
             decimal divisor = _employee.PayrollType == PayrollType.SemiMonthly ? 2m : 1m;
-            txtSSS.Text = _employee.HasSSS
-                ? Math.Round(PayrollService.ComputeSSS(_employee.MonthlyBasicSalary) / divisor, 2).ToString("N2") : "0.00";
-            txtSSS.Enabled = _employee.HasSSS;
-            txtPhilHealth.Text = _employee.HasPhilHealth
-                ? Math.Round(PayrollService.ComputePhilHealth(_employee.MonthlyBasicSalary) / divisor, 2).ToString("N2") : "0.00";
-            txtPhilHealth.Enabled = _employee.HasPhilHealth;
-            txtPagIBIG.Text = _employee.HasPagIBIG
-                ? Math.Round(PayrollService.ComputePagIBIG(_employee.MonthlyBasicSalary) / divisor, 2).ToString("N2") : "0.00";
-            txtPagIBIG.Enabled = _employee.HasPagIBIG;
-            // Withholding tax pre-fill based on basic salary only (will recompute on Compute click)
             decimal estTaxable = Math.Max(0m, (_employee.MonthlyBasicSalary / divisor)
                 - D(txtSSS.Text) - D(txtPhilHealth.Text) - D(txtPagIBIG.Text));
             txtWithholdingTax.Text = PayrollService.ComputeWithholdingTax(estTaxable, _employee.PayrollType, _taxBrackets).ToString("N2");
@@ -296,6 +350,14 @@ namespace PayrollPH.Winforms
 
             try
             {
+                // Always recompute mandatory contributions from current DB rates on Compute
+                LoadContributionRates();
+                RecomputeMandatoryContributions();
+                decimal divisor = _employee.PayrollType == PayrollType.SemiMonthly ? 2m : 1m;
+                decimal estTaxable = Math.Max(0m, (_employee.MonthlyBasicSalary / divisor)
+                    - D(txtSSS.Text) - D(txtPhilHealth.Text) - D(txtPagIBIG.Text));
+                txtWithholdingTax.Text = PayrollService.ComputeWithholdingTax(estTaxable, _employee.PayrollType, _taxBrackets).ToString("N2");
+
                 var inp = BuildInputs();
                 var svc = new PayrollService(_db);
                 _computed = svc.Compute(_employee, SelectedYear, SelectedMonth, inp);

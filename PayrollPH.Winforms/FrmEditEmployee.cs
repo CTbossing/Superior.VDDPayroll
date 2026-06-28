@@ -115,6 +115,8 @@ namespace PayrollPH.Winforms
             chkHasSSS.Checked = _employee.HasSSS;
             chkHasPhilHealth.Checked = _employee.HasPhilHealth;
             chkHasPagIBIG.Checked = _employee.HasPagIBIG;
+            nudPhilHealthDefault.Value = Math.Min(_employee.PhilHealthDefault, nudPhilHealthDefault.Maximum);
+            nudPagIBIGDefault.Value = Math.Min(_employee.PagIBIGDefault, nudPagIBIGDefault.Maximum);
 
             txtRemarks.Clear();
         }
@@ -168,6 +170,8 @@ namespace PayrollPH.Winforms
                 _employee.HasSSS = chkHasSSS.Checked;
                 _employee.HasPhilHealth = chkHasPhilHealth.Checked;
                 _employee.HasPagIBIG = chkHasPagIBIG.Checked;
+                _employee.PhilHealthDefault = nudPhilHealthDefault.Value;
+                _employee.PagIBIGDefault = nudPagIBIGDefault.Value;
                 _employee.PayrollType = cboPayrollType.SelectedIndex == 0
                     ? PayrollPH.Common.Enums.PayrollType.SemiMonthly
                     : PayrollPH.Common.Enums.PayrollType.Monthly;

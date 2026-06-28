@@ -52,6 +52,7 @@ namespace PayrollPH.Services.Employees
             existing.EmployeeNumber = employee.EmployeeNumber;
             existing.EmployeeType = employee.EmployeeType;
             existing.Status = employee.Status;
+            existing.CompanyName = employee.CompanyName;
             existing.Department = employee.Department;
             existing.Position = employee.Position;
             existing.MonthlyBasicSalary = employee.MonthlyBasicSalary;
@@ -69,6 +70,8 @@ namespace PayrollPH.Services.Employees
             existing.HasSSS = employee.HasSSS;
             existing.HasPhilHealth = employee.HasPhilHealth;
             existing.HasPagIBIG = employee.HasPagIBIG;
+            existing.PhilHealthDefault = employee.PhilHealthDefault;
+            existing.PagIBIGDefault = employee.PagIBIGDefault;
             existing.UpdatedAt = DateTime.Now;
 
             _db.SaveChanges();

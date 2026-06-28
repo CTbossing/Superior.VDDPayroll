@@ -32,7 +32,7 @@ namespace PayrollPH.Services.Export
                         // ── Header ────────────────────────────────────────
                         page.Header().Column(col =>
                         {
-                            col.Item().Background("#0D6EFD").Padding(6).Row(row =>
+                            col.Item().Background("#000000").Padding(6).Row(row =>
                             {
                                 row.RelativeItem().Text("PAYROLL SLIP")
                                     .FontSize(14).Bold().FontColor("#FFFFFF");
@@ -40,62 +40,27 @@ namespace PayrollPH.Services.Export
                                     .FontSize(12).Bold().FontColor("#FFFFFF");
                             });
 
-                            col.Item().PaddingTop(4).Row(row =>
+                            col.Item().PaddingTop(4).Column(c =>
                             {
-                                row.RelativeItem(3).Column(c =>
+                                c.Item().Text(text =>
                                 {
-                                    c.Item().Text(text =>
-                                    {
-                                        text.Span("Employee No: ").Bold();
-                                        text.Span(emp.EmployeeNumber ?? "-");
-                                        text.Span("     ");
-                                        text.Span("Name: ").Bold();
-                                        text.Span(emp.FullName ?? "-");
-                                    });
-                                    c.Item().Text(text =>
-                                    {
-                                        text.Span("Department: ").Bold();
-                                        text.Span(emp.Department ?? "-");
-                                        text.Span("     ");
-                                        text.Span("Position: ").Bold();
-                                        text.Span(emp.Position ?? "-");
-                                    });
-                                    c.Item().Text(text =>
-                                    {
-                                        text.Span("Tax Status: ").Bold();
-                                        text.Span(emp.TaxStatus ?? "-");
-                                        text.Span("     ");
-                                        text.Span("Type: ").Bold();
-                                        text.Span(emp.EmployeeType.ToString());
-                                    });
+                                    text.Span("Employee No: ").Bold();
+                                    text.Span(emp.EmployeeNumber ?? "-");
+                                    text.Span("     ");
+                                    text.Span("Name: ").Bold();
+                                    text.Span(emp.FullName ?? "-");
                                 });
-
-                                row.RelativeItem(2).Column(c =>
+                                c.Item().Text(text =>
                                 {
-                                    c.Item().Text(text =>
-                                    {
-                                        text.Span("SSS No: ").Bold();
-                                        text.Span(emp.SSSNumber ?? "-");
-                                    });
-                                    c.Item().Text(text =>
-                                    {
-                                        text.Span("PhilHealth No: ").Bold();
-                                        text.Span(emp.PhilHealthNumber ?? "-");
-                                    });
-                                    c.Item().Text(text =>
-                                    {
-                                        text.Span("Pag-IBIG No: ").Bold();
-                                        text.Span(emp.PagIBIGNumber ?? "-");
-                                    });
-                                    c.Item().Text(text =>
-                                    {
-                                        text.Span("TIN: ").Bold();
-                                        text.Span(emp.TIN ?? "-");
-                                    });
+                                    text.Span("Company: ").Bold();
+                                    text.Span(emp.CompanyName ?? "-");
+                                    text.Span("     ");
+                                    text.Span("Department: ").Bold();
+                                    text.Span(emp.Department ?? "-");
                                 });
                             });
 
-                            col.Item().PaddingTop(4).LineHorizontal(1).LineColor("#0D6EFD");
+                            col.Item().PaddingTop(4).LineHorizontal(1).LineColor("#000000");
                         });
 
                         // ── Content ───────────────────────────────────────
@@ -106,8 +71,8 @@ namespace PayrollPH.Services.Export
                                 // Earnings
                                 row.RelativeItem().Column(earn =>
                                 {
-                                    earn.Item().Background("#E8F4E8").Padding(4)
-                                        .Text("EARNINGS").Bold().FontSize(9).FontColor("#155724");
+                                    earn.Item().Background("#EEEEEE").Padding(4)
+                                        .Text("EARNINGS").Bold().FontSize(9).FontColor("#000000");
 
                                     EarnRow(earn, "Monthly Basic Salary", $"Ph {emp.MonthlyBasicSalary:N2}");
                                     EarnRow(earn, $"Basic Pay ({pay.DaysPresent:N1} days)", $"Ph {pay.BasicPay:N2}", "#F5F5F5");
@@ -121,11 +86,11 @@ namespace PayrollPH.Services.Export
                                     EarnRow(earn, $"Rest Day OT ({pay.RestdayOTHours:N2} hrs)", $"Ph {pay.RestdayOTPay:N2}", "#F5F5F5");
                                     EarnRow(earn, $"Holiday OT ({pay.HolidayOTHours:N2} hrs)", $"Ph {pay.HolidayOTPay:N2}");
 
-                                    earn.Item().Background("#D4EDDA").Padding(4).Row(r =>
+                                    earn.Item().Background("#E0E0E0").Padding(4).Row(r =>
                                     {
-                                        r.RelativeItem().Text("GROSS PAY").Bold().FontSize(9).FontColor("#155724");
+                                        r.RelativeItem().Text("GROSS PAY").Bold().FontSize(9).FontColor("#000000");
                                         r.ConstantItem(100).AlignRight()
-                                            .Text($"Ph {pay.GrossPay:N2}").Bold().FontSize(9).FontColor("#155724");
+                                            .Text($"Ph {pay.GrossPay:N2}").Bold().FontSize(9).FontColor("#000000");
                                     });
                                 });
 
@@ -134,35 +99,35 @@ namespace PayrollPH.Services.Export
                                 // Deductions
                                 row.RelativeItem().Column(ded =>
                                 {
-                                    ded.Item().Background("#FFE8E8").Padding(4)
-                                        .Text("DEDUCTIONS").Bold().FontSize(9).FontColor("#721C24");
+                                    ded.Item().Background("#EEEEEE").Padding(4)
+                                        .Text("DEDUCTIONS").Bold().FontSize(9).FontColor("#000000");
 
                                     DedRow(ded, "SSS", $"Ph {pay.SSS:N2}");
-                                    DedRow(ded, "PhilHealth", $"Ph {pay.PhilHealth:N2}", "#FFF5F5");
+                                    DedRow(ded, "PhilHealth", $"Ph {pay.PhilHealth:N2}", "#F7F7F7");
                                     DedRow(ded, "Pag-IBIG", $"Ph {pay.PagIBIG:N2}");
-                                    DedRow(ded, "SSS Refund", $"- Ph {pay.SSSRefund:N2}", "#FFF5F5");
+                                    DedRow(ded, "SSS Refund", $"- Ph {pay.SSSRefund:N2}", "#F7F7F7");
                                     DedRow(ded, "Withholding Tax", $"Ph {pay.WithholdingTax:N2}");
-                                    DedRow(ded, "SSS Loan", $"Ph {pay.SSSLoan:N2}", "#FFF5F5");
+                                    DedRow(ded, "SSS Loan", $"Ph {pay.SSSLoan:N2}", "#F7F7F7");
                                     DedRow(ded, "Cash Advance", $"Ph {pay.CashAdvance:N2}");
-                                    DedRow(ded, "SSS Adjustment", $"Ph {pay.SSSAdjustment:N2}", "#FFF5F5");
+                                    DedRow(ded, "SSS Adjustment", $"Ph {pay.SSSAdjustment:N2}", "#F7F7F7");
                                     DedRow(ded, "Meal & Lodging", $"Ph {pay.MealLodging:N2}");
-                                    DedRow(ded, "Earn Adjustment", $"Ph {pay.EarnAdjustment:N2}", "#FFF5F5");
+                                    DedRow(ded, "Earn Adjustment", $"Ph {pay.EarnAdjustment:N2}", "#F7F7F7");
                                     DedRow(ded, "Ded. Adjustment", $"Ph {pay.DeductionAdjustment:N2}");
 
-                                    ded.Item().Background("#F8D7DA").Padding(4).Row(r =>
+                                    ded.Item().Background("#E0E0E0").Padding(4).Row(r =>
                                     {
-                                        r.RelativeItem().Text("TOTAL DEDUCTIONS").Bold().FontSize(9).FontColor("#721C24");
+                                        r.RelativeItem().Text("TOTAL DEDUCTIONS").Bold().FontSize(9).FontColor("#000000");
                                         r.ConstantItem(100).AlignRight()
-                                            .Text($"Ph {pay.TotalDeductions:N2}").Bold().FontSize(9).FontColor("#721C24");
+                                            .Text($"Ph {pay.TotalDeductions:N2}").Bold().FontSize(9).FontColor("#000000");
                                     });
                                 });
                             });
 
                             // Net Pay
-                            col.Item().PaddingTop(8).BorderTop(2).BorderColor("#0D6EFD")
+                            col.Item().PaddingTop(8).BorderTop(2).BorderColor("#000000")
                                 .PaddingTop(4).AlignRight()
                                 .Text($"NET PAY:  Ph {pay.NetPay:N2}")
-                                .Bold().FontSize(18).FontColor("#0D6EFD");
+                                .Bold().FontSize(18).FontColor("#000000");
 
                             // Signature block
                             col.Item().PaddingTop(16).Row(row =>
@@ -170,17 +135,17 @@ namespace PayrollPH.Services.Export
                                 row.RelativeItem().Column(c =>
                                 {
                                     c.Item().Height(30);
-                                    c.Item().BorderBottom(1).BorderColor("#333333");
+                                    c.Item().BorderBottom(1).BorderColor("#000000");
                                     c.Item().PaddingTop(3).Text("Employee Signature")
-                                        .FontSize(7).FontColor("#555555");
+                                        .FontSize(7).FontColor("#444444");
                                 });
                                 row.ConstantItem(80);
                                 row.RelativeItem().Column(c =>
                                 {
                                     c.Item().Height(30);
-                                    c.Item().BorderBottom(1).BorderColor("#333333");
+                                    c.Item().BorderBottom(1).BorderColor("#000000");
                                     c.Item().PaddingTop(3).Text("Authorized by")
-                                        .FontSize(7).FontColor("#555555");
+                                        .FontSize(7).FontColor("#444444");
                                 });
                             });
                         });
@@ -189,10 +154,10 @@ namespace PayrollPH.Services.Export
                         page.Footer().AlignCenter().Text(text =>
                         {
                             text.Span($"Generated: {DateTime.Now:MMMM dd, yyyy hh:mm tt}  |  System-generated document.  |  Page ")
-                                .FontSize(7).FontColor("#888888");
-                            text.CurrentPageNumber().FontSize(7).FontColor("#888888");
-                            text.Span(" of ").FontSize(7).FontColor("#888888");
-                            text.TotalPages().FontSize(7).FontColor("#888888");
+                                .FontSize(7).FontColor("#666666");
+                            text.CurrentPageNumber().FontSize(7).FontColor("#666666");
+                            text.Span(" of ").FontSize(7).FontColor("#666666");
+                            text.TotalPages().FontSize(7).FontColor("#666666");
                         });
                     });
                 }

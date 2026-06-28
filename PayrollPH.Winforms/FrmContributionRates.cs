@@ -30,7 +30,7 @@ namespace PayrollPH.Winforms
             nudPhilHealthYear.Value = DateTime.Now.Year;
             nudPagIBIGYear.Value = DateTime.Now.Year;
 
-            LoadSSSBrackets();
+            LoadSSS();
             LoadPhilHealth();
             LoadPagIBIG();
             LoadWithholdingTax();
@@ -39,74 +39,53 @@ namespace PayrollPH.Winforms
         // ══════════════════════════════════════════════════════════════════
         // SSS TAB
         // ══════════════════════════════════════════════════════════════════
-        private void LoadSSSBrackets()
+        private void LoadSSS()
         {
-            var brackets = _svc.GetSSSBrackets((int)nudSSSYear.Value);
-
-            // If no DB records yet, load hardcoded defaults
-            if (brackets.Count == 0)
-                brackets = GetDefaultSSSBrackets((int)nudSSSYear.Value);
-
-            dgvSSS.Rows.Clear();
-            foreach (var b in brackets)
+            var setting = _svc.GetSetting("SSS");
+            if (setting != null)
             {
-                dgvSSS.Rows.Add(
-                    b.MinSalary,
-                    b.MaxSalary == 0 ? "No Limit" : b.MaxSalary.ToString("N2"),
-                    b.MSC,
-                    (b.EmployeeRate * 100).ToString("N2"),
-                    Math.Round(b.MSC * b.EmployeeRate, 2)
-                );
+                nudSSSRate.Value = setting.Rate * 100m;
+                if (setting.EffectiveYear > 0) nudSSSYear.Value = setting.EffectiveYear;
             }
+            else
+            {
+                nudSSSRate.Value = 5m; // 2025 default employee share
+            }
+            UpdateSSSPreview();
         }
 
-        private void nudSSSYear_ValueChanged(object sender, EventArgs e) => LoadSSSBrackets();
+        private void nudSSSYear_ValueChanged(object sender, EventArgs e) => LoadSSS();
 
-        private void btnSSSAddRow_Click(object sender, EventArgs e)
-        {
-            dgvSSS.Rows.Add(0, 0, 0, "5.00", 0);
-        }
+        private void nudSSSRate_ValueChanged(object sender, EventArgs e) => UpdateSSSPreview();
 
-        private void btnSSSDeleteRow_Click(object sender, EventArgs e)
+        private void UpdateSSSPreview()
         {
-            if (dgvSSS.SelectedRows.Count > 0)
-                dgvSSS.Rows.Remove(dgvSSS.SelectedRows[0]);
+            decimal sample = 30_000m;
+            decimal contrib = Math.Round(sample * (nudSSSRate.Value / 100m), 2);
+            lblSSSPreview.Text = $"Sample (₱30,000 salary): ₱{contrib:N2}";
         }
 
         private void btnSSSSave_Click(object sender, EventArgs e)
         {
             try
             {
-                var brackets = new List<SSSBracket>();
-                foreach (DataGridViewRow row in dgvSSS.Rows)
+                var setting = new ContributionSetting
                 {
-                    if (row.IsNewRow) continue;
+                    ContributionType = "SSS",
+                    Rate = nudSSSRate.Value / 100m,
+                    MinAmount = 0,
+                    MaxAmount = 0,
+                    EffectiveYear = (int)nudSSSYear.Value
+                };
 
-                    decimal minSalary = ParseDecimal(row.Cells[0].Value);
-                    string maxStr = row.Cells[1].Value?.ToString() ?? "0";
-                    decimal maxSalary = maxStr.ToLower() == "no limit" ? 0 : ParseDecimal(row.Cells[1].Value);
-                    decimal msc = ParseDecimal(row.Cells[2].Value);
-                    decimal rate = ParseDecimal(row.Cells[3].Value) / 100m;
+                _svc.SaveSetting(setting, UserSession.UserId);
 
-                    brackets.Add(new SSSBracket
-                    {
-                        MinSalary = minSalary,
-                        MaxSalary = maxSalary,
-                        MSC = msc,
-                        EmployeeRate = rate
-                    });
-                }
-
-                _svc.SaveSSSBrackets(brackets, (int)nudSSSYear.Value, UserSession.UserId);
-
-                MessageBox.Show("SSS brackets saved successfully.", "Saved",
+                MessageBox.Show("SSS rate saved successfully.", "Saved",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                LoadSSSBrackets();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error saving SSS brackets:\n{ex.Message}", "Error",
+                MessageBox.Show($"Error saving SSS rate:\n{ex.Message}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -326,45 +305,5 @@ namespace PayrollPH.Winforms
             return decimal.TryParse(s, out decimal d) ? d : 0;
         }
 
-        private static List<SSSBracket> GetDefaultSSSBrackets(int year)
-        {
-            // 2025 SSS brackets — SSS Circular 2024-006
-            // Employee share: 5% of MSC | Min MSC: ₱5,000 | Max MSC: ₱35,000
-            var brackets = new List<SSSBracket>();
-
-            // MSC increments of ₱500 from ₱5,000 to ₱35,000
-            // Range midpoints: salary < 5250 → MSC 5000, salary < 5750 → MSC 5500, etc.
-            decimal[] mins = {
-                0,     5250,  5750,  6250,  6750,  7250,  7750,  8250,  8750,  9250,
-                9750,  10250, 10750, 11250, 11750, 12250, 12750, 13250, 13750, 14250,
-                14750, 15250, 15750, 16250, 16750, 17250, 17750, 18250, 18750, 19250,
-                19750, 20250, 20750, 21250, 21750, 22250, 22750, 23250, 23750, 24250,
-                24750, 25250, 25750, 26250, 26750, 27250, 27750, 28250, 28750, 29250,
-                29750, 30250, 30750, 31250, 31750, 32250, 32750, 33250, 33750, 34250,
-                34750
-            };
-            decimal[] mscs = {
-                5000,  5500,  6000,  6500,  7000,  7500,  8000,  8500,  9000,  9500,
-                10000, 10500, 11000, 11500, 12000, 12500, 13000, 13500, 14000, 14500,
-                15000, 15500, 16000, 16500, 17000, 17500, 18000, 18500, 19000, 19500,
-                20000, 20500, 21000, 21500, 22000, 22500, 23000, 23500, 24000, 24500,
-                25000, 25500, 26000, 26500, 27000, 27500, 28000, 28500, 29000, 29500,
-                30000, 30500, 31000, 31500, 32000, 32500, 33000, 33500, 34000, 34500,
-                35000
-            };
-
-            for (int i = 0; i < mins.Length; i++)
-            {
-                brackets.Add(new SSSBracket
-                {
-                    MinSalary = mins[i],
-                    MaxSalary = i < mins.Length - 1 ? mins[i + 1] - 0.01m : 0,
-                    MSC = mscs[i],
-                    EmployeeRate = 0.05m,  // 2025: 5%
-                    EffectiveYear = year
-                });
-            }
-            return brackets;
-        }
     }
 }

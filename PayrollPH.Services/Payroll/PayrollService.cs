@@ -301,29 +301,26 @@ namespace PayrollPH.Services.Payroll
 
         // ── PH Contribution Calculators ────────────────────────────────────
 
-        /// <summary>SSS Employee Share — 5.0% of MSC (2025, SSS Circular 2024-006)
-        /// Min MSC ₱5,000 | Max MSC ₱35,000 | Employee share 5%</summary>
-        public static decimal ComputeSSS(decimal monthlySalary)
+        /// <summary>SSS Employee Share — flat rate: salary × employeeRate (default 5%).</summary>
+        public static decimal ComputeSSS(decimal monthlySalary, decimal employeeRate = 0.05m)
         {
-            // Clamp salary to MSC range, then snap to nearest ₱500
-            decimal clamped = Math.Max(5_000m, Math.Min(35_000m, monthlySalary));
-            decimal msc = Math.Floor((clamped + 250m) / 500m) * 500m;
-            msc = Math.Max(5_000m, Math.Min(35_000m, msc));
-            return Math.Round(msc * 0.05m, 2);
+            // Flat rate: SSS = Monthly Salary × Employee Rate (%)
+            if (monthlySalary <= 0m) return 0m;
+            return Math.Round(monthlySalary * employeeRate, 2);
         }
 
 
         /// <summary>PhilHealth Employee Share — 2.5% (half of 5% total, 2025)
         /// Floor: ₱10,000 salary → min ₱500 | Ceiling: ₱100,000 salary → max ₱5,000</summary>
-        public static decimal ComputePhilHealth(decimal monthlySalary)
+        public static decimal ComputePhilHealth(decimal monthlySalary, decimal employeeRate = 0.025m)
         {
             decimal clamped = Math.Max(10_000m, Math.Min(100_000m, monthlySalary));
-            return Math.Round(clamped * 0.025m, 2); // employee share = 2.5%
+            return Math.Round(clamped * employeeRate, 2);
         }
 
         /// <summary>Pag-IBIG Employee Share — 2% of salary, max ₱200</summary>
-        public static decimal ComputePagIBIG(decimal monthlySalary)
-            => Math.Round(Math.Min(monthlySalary * 0.02m, 200m), 2);
+        public static decimal ComputePagIBIG(decimal monthlySalary, decimal employeeRate = 0.02m, decimal maxAmount = 200m)
+            => Math.Round(Math.Min(monthlySalary * employeeRate, maxAmount), 2);
 
         /// <summary>BIR Withholding Tax — uses DB brackets (TRAIN Law).
         /// Pass brackets from ContributionService; falls back to hardcoded if null/empty.
