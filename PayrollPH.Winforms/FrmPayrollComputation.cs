@@ -66,8 +66,8 @@ namespace PayrollPH.Winforms
             cboPeriod.Items.Clear();
             if (_employee.PayrollType == PayrollType.SemiMonthly)
             {
-                cboPeriod.Items.Add("Period 1  (1st – 15th)");
-                cboPeriod.Items.Add("Period 2  (16th – End)");
+                cboPeriod.Items.Add("Period 1");
+                cboPeriod.Items.Add("Period 2");
                 cboPeriod.Visible = true;
                 lblPeriodLbl.Visible = true;
             }

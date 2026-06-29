@@ -36,8 +36,8 @@ namespace PayrollPH.Winforms
 
             cboPeriod.Items.Clear();
             cboPeriod.Items.Add("All Periods");
-            cboPeriod.Items.Add("Period 1  (1st - 15th)");
-            cboPeriod.Items.Add("Period 2  (16th - End of Month)");
+            cboPeriod.Items.Add("Period 1");
+            cboPeriod.Items.Add("Period 2");
             cboPeriod.SelectedIndex = 0;
 
             cboBranch.Items.Clear();
