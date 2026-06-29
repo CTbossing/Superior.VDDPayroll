@@ -14,11 +14,6 @@ namespace PayrollPH.Winforms
 
         private void InitializeComponent()
         {
-            // Layout reference (not used in code, just documentation):
-            // pad=16 ch=20 rh=24 | Left col: LX=10 LW=528 | Right col: RX=548 RW=528
-            // contentTop=134 | grpBH=70 grpPH=94 grpOH=94 grpRH=74
-            // grpGH=94 grpLH=70 grpAH=46 grpSH=134 | btnY=506
-
             lblEmpName = new Label();
             lblEmpNo = new Label();
             lblDept = new Label();
@@ -29,523 +24,1207 @@ namespace PayrollPH.Winforms
             lblStatus = new Label();
             lblPayrollType = new Label();
             pnlEmp = new Panel();
-            pnlPeriod = new Panel();
-            lblPeriodLbl = new Label();
-            lblPeriodTo = new Label();
-            cboYear = new ComboBox();
-            cboMonth = new ComboBox();
-            cboPeriod = new ComboBox();
-            dtpStart = new DateTimePicker();
-            dtpEnd = new DateTimePicker();
-            grpBasic = new GroupBox();
-            grpPremium = new GroupBox();
-            grpOT = new GroupBox();
-            grpGovDed = new GroupBox();
-            grpLoans = new GroupBox();
-            grpAdj = new GroupBox();
-            grpSummary = new GroupBox();
-            grpRemarks = new GroupBox();
-            nudDaysPresent = new NumericUpDown();
-            nudAllowanceDays = new NumericUpDown();
-            lblAWRateHint = new Label();
-            nudHolidayHours = new NumericUpDown();
-            nudNDHours = new NumericUpDown();
-            nudRegOTHours = new NumericUpDown();
-            nudRstOTHours = new NumericUpDown();
-            nudHolOTHours = new NumericUpDown();
-            txtSSS = new TextBox();
-            txtPhilHealth = new TextBox();
-            txtPagIBIG = new TextBox();
-            txtSSSRefund = new TextBox();
-            txtWithholdingTax = new TextBox();
-            lblWHTax = new Label();
-            txtSSSLoan = new TextBox();
-            txtCashAdvance = new TextBox();
-            txtSSSAdjustment = new TextBox();
-            txtMealLodging = new TextBox();
-            txtEarnAdjust = new TextBox();
-            txtDeductAdjust = new TextBox();
-            txtRemarks = new TextBox();
-            lblBasicPay = new Label();
-            lblLongevityPay = new Label();
-            lblHolidayPay = new Label();
-            lblNDPay = new Label();
-            lblRegOTPay = new Label();
-            lblRstOTPay = new Label();
-            lblHolOTPay = new Label();
-            lblGrossPay = new Label();
-            lblTotalDed = new Label();
-            lblNetPay = new Label();
-            lblRemarks = new Label();
-            nudOtherEarning = new NumericUpDown();
-            chkOtherEarningTaxable = new CheckBox();
-            lblOtherEarnLbl = new Label();
-            btnCompute = new Button();
-            btnSave = new Button();
-            btnExport = new Button();
-            btnClose = new Button();
-            btnResetContributions = new Button();
             lblSalLbl = new Label();
             lblRateLbl = new Label();
             lblTaxLbl = new Label();
             lblTypeLbl = new Label();
-            lblPeriodFromLbl = new Label();
-            lblPeriodToLbl = new Label();
-            lblStatusPeriod = new Label();
+            pnlPeriod = new Panel();
+            lblPeriodLbl = new Label();
+            cboYear = new ComboBox();
+            cboMonth = new ComboBox();
+            lblPeriodTo = new Label();
+            cboPeriod = new ComboBox();
             lblPeriodInfo = new Label();
+            lblStatusPeriod = new Label();
+            dtpStart = new DateTimePicker();
+            dtpEnd = new DateTimePicker();
+            grpBasic = new GroupBox();
             lblDP = new Label();
+            nudDaysPresent = new NumericUpDown();
+            lblBasicPay = new Label();
             lblAW = new Label();
+            nudAllowanceDays = new NumericUpDown();
+            lblAWRateHint = new Label();
             lblAWRes = new Label();
+            lblOtherEarnLbl = new Label();
+            nudOtherEarning = new NumericUpDown();
+            chkOtherEarningTaxable = new CheckBox();
+            grpPremium = new GroupBox();
             lblLP = new Label();
+            lblLongevityPay = new Label();
             lblHH = new Label();
+            nudHolidayHours = new NumericUpDown();
+            lblHolidayPay = new Label();
             lblND = new Label();
+            nudNDHours = new NumericUpDown();
+            lblNDPay = new Label();
+            grpOT = new GroupBox();
             lblReg = new Label();
+            nudRegOTHours = new NumericUpDown();
+            lblRegOTPay = new Label();
             lblRst = new Label();
+            nudRstOTHours = new NumericUpDown();
+            lblRstOTPay = new Label();
             lblHOT = new Label();
+            nudHolOTHours = new NumericUpDown();
+            lblHolOTPay = new Label();
+            grpGovDed = new GroupBox();
             lblSSSTxt = new Label();
+            txtSSS = new TextBox();
             lblRefLbl = new Label();
+            txtSSSRefund = new TextBox();
             lblPHTxt = new Label();
+            txtPhilHealth = new TextBox();
             lblRefNote = new Label();
             lblPIBTxt = new Label();
+            txtPagIBIG = new TextBox();
+            btnResetContributions = new Button();
+            lblWHTax = new Label();
+            txtWithholdingTax = new TextBox();
+            lblAutoTax = new Label();
+            grpLoans = new GroupBox();
             lblSLTxt = new Label();
+            txtSSSLoan = new TextBox();
             lblSAdjTxt = new Label();
+            txtSSSAdjustment = new TextBox();
             lblCATxt = new Label();
+            txtCashAdvance = new TextBox();
             lblMLTxt = new Label();
+            txtMealLodging = new TextBox();
+            grpAdj = new GroupBox();
             lblEATxt = new Label();
+            txtEarnAdjust = new TextBox();
             lblDATxt = new Label();
+            txtDeductAdjust = new TextBox();
+            grpSummary = new GroupBox();
             lblGrossLbl = new Label();
+            lblGrossPay = new Label();
             lblTotalLbl = new Label();
-            lblNPLbl = new Label();
+            lblTotalDed = new Label();
             pnlSep = new Panel();
-
-            ((System.ComponentModel.ISupportInitialize)nudDaysPresent).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudOtherEarning).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudAllowanceDays).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudHolidayHours).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudNDHours).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudRegOTHours).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudRstOTHours).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudHolOTHours).BeginInit();
+            lblNPLbl = new Label();
+            lblNetPay = new Label();
+            grpRemarks = new GroupBox();
+            txtRemarks = new TextBox();
+            lblRemarks = new Label();
+            btnCompute = new Button();
+            btnSave = new Button();
+            btnExport = new Button();
+            btnClose = new Button();
+            lblPeriodFromLbl = new Label();
+            lblPeriodToLbl = new Label();
             pnlEmp.SuspendLayout();
             pnlPeriod.SuspendLayout();
             grpBasic.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)nudDaysPresent).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudAllowanceDays).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudOtherEarning).BeginInit();
             grpPremium.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)nudHolidayHours).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudNDHours).BeginInit();
             grpOT.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)nudRegOTHours).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudRstOTHours).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudHolOTHours).BeginInit();
             grpGovDed.SuspendLayout();
             grpLoans.SuspendLayout();
             grpAdj.SuspendLayout();
             grpSummary.SuspendLayout();
             grpRemarks.SuspendLayout();
             SuspendLayout();
-
-            Font f9 = new Font("Segoe UI", 9F);
-            Font f9b = new Font("Segoe UI", 9F, FontStyle.Bold);
-            Font f8 = new Font("Segoe UI", 8F);
-            Font f10b = new Font("Segoe UI", 10F, FontStyle.Bold);
-            Font f20b = new Font("Segoe UI", 20F, FontStyle.Bold);
-            Color blue = Color.FromArgb(0, 122, 204);
-            Color dkgreen = Color.FromArgb(0, 150, 80);
-            Color crimson = Color.Crimson;
-            Color silver = Color.Silver;
-            Color gray = Color.Gray;
-
-            // ── pnlEmp ────────────────────────────────────────────────────
+            // 
+            // lblEmpName
+            // 
             lblEmpName.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             lblEmpName.ForeColor = Color.White;
             lblEmpName.Location = new Point(12, 6);
-            lblEmpName.Size = new Size(500, 24);
             lblEmpName.Name = "lblEmpName";
-
-            lblEmpNo.Font = f9; lblEmpNo.ForeColor = Color.White;
-            lblEmpNo.Location = new Point(12, 34); lblEmpNo.Size = new Size(200, 20); lblEmpNo.Name = "lblEmpNo";
-
-            lblPosition.Font = f9; lblPosition.ForeColor = Color.White;
-            lblPosition.Location = new Point(220, 34); lblPosition.Size = new Size(240, 20); lblPosition.Name = "lblPosition";
-
-            lblDept.Font = f9; lblDept.ForeColor = Color.White;
-            lblDept.Location = new Point(12, 56); lblDept.Size = new Size(360, 20); lblDept.Name = "lblDept";
-
-            lblSalLbl.Text = "Monthly Salary :"; lblSalLbl.Left = 620; lblSalLbl.Top = 12;
-            lblSalLbl.Width = 140; lblSalLbl.Height = 20; lblSalLbl.Font = f9; lblSalLbl.ForeColor = Color.White; lblSalLbl.AutoSize = false;
-
-            lblSalary.Font = f9b; lblSalary.ForeColor = Color.White;
-            lblSalary.Location = new Point(764, 12); lblSalary.Size = new Size(200, 20);
-            lblSalary.TextAlign = ContentAlignment.MiddleRight; lblSalary.Name = "lblSalary";
-
-            lblRateLbl.Text = "Rate / Day :"; lblRateLbl.Left = 620; lblRateLbl.Top = 36;
-            lblRateLbl.Width = 140; lblRateLbl.Height = 20; lblRateLbl.Font = f9; lblRateLbl.ForeColor = Color.White; lblRateLbl.AutoSize = false;
-
-            lblRateDay.Font = f9b; lblRateDay.ForeColor = Color.White;
-            lblRateDay.Location = new Point(764, 36); lblRateDay.Size = new Size(200, 20);
-            lblRateDay.TextAlign = ContentAlignment.MiddleRight; lblRateDay.Name = "lblRateDay";
-
-            lblTaxLbl.Text = "Tax Status :"; lblTaxLbl.Left = 620; lblTaxLbl.Top = 58;
-            lblTaxLbl.Width = 100; lblTaxLbl.Height = 20; lblTaxLbl.Font = f9; lblTaxLbl.ForeColor = Color.White; lblTaxLbl.AutoSize = false;
-
-            lblTaxStatus.Font = f9; lblTaxStatus.ForeColor = Color.White;
-            lblTaxStatus.Location = new Point(724, 58); lblTaxStatus.Size = new Size(80, 20); lblTaxStatus.Name = "lblTaxStatus";
-
-            lblTypeLbl.Text = "Type :"; lblTypeLbl.Left = 810; lblTypeLbl.Top = 58;
-            lblTypeLbl.Width = 50; lblTypeLbl.Height = 20; lblTypeLbl.Font = f9; lblTypeLbl.ForeColor = Color.White; lblTypeLbl.AutoSize = false;
-
-            lblPayrollType.Font = f9b; lblPayrollType.ForeColor = Color.Yellow;
-            lblPayrollType.Location = new Point(862, 58); lblPayrollType.Size = new Size(130, 20); lblPayrollType.Name = "lblPayrollType";
-
-            lblStatus.Font = f9b; lblStatus.ForeColor = dkgreen; lblStatus.AutoSize = false;
-            lblStatus.Location = new Point(0, 0); lblStatus.Size = new Size(0, 0); lblStatus.Visible = false; lblStatus.Name = "lblStatus";
-
-            pnlEmp.BackColor = blue;
-            pnlEmp.Location = new Point(0, 0); pnlEmp.Size = new Size(1100, 82); pnlEmp.Name = "pnlEmp";
-            pnlEmp.Controls.AddRange(new Control[] {
-                lblEmpName, lblEmpNo, lblPosition, lblDept,
-                lblSalLbl, lblSalary, lblRateLbl, lblRateDay,
-                lblTaxLbl, lblTaxStatus, lblTypeLbl, lblPayrollType, lblStatus });
-
-            // ── pnlPeriod ─────────────────────────────────────────────────
-            lblPeriodLbl.Text = "Payroll Period :"; lblPeriodLbl.AutoSize = true;
-            lblPeriodLbl.Font = f9b; lblPeriodLbl.Location = new Point(12, 13); lblPeriodLbl.Name = "lblPeriodLbl";
-
-            cboYear.DropDownStyle = ComboBoxStyle.DropDownList; cboYear.Font = f9;
-            cboYear.Location = new Point(130, 11); cboYear.Size = new Size(80, 20); cboYear.Name = "cboYear";
-
-            cboMonth.DropDownStyle = ComboBoxStyle.DropDownList; cboMonth.Font = f9;
-            cboMonth.Location = new Point(218, 11); cboMonth.Size = new Size(118, 20); cboMonth.Name = "cboMonth";
-
-            lblPeriodTo.Text = "Period :"; lblPeriodTo.AutoSize = true;
-            lblPeriodTo.Font = f9b; lblPeriodTo.Location = new Point(346, 13); lblPeriodTo.Name = "lblPeriodTo";
-
-            cboPeriod.DropDownStyle = ComboBoxStyle.DropDownList; cboPeriod.Font = f9;
-            cboPeriod.Location = new Point(400, 11); cboPeriod.Size = new Size(175, 20); cboPeriod.Name = "cboPeriod";
-
-            lblPeriodInfo.Text = "Covered:  -"; lblPeriodInfo.AutoSize = false;
-            lblPeriodInfo.Font = f9; lblPeriodInfo.ForeColor = Color.DimGray;
-            lblPeriodInfo.Location = new Point(585, 13); lblPeriodInfo.Size = new Size(300, 20); lblPeriodInfo.Name = "lblPeriodInfo";
-
-            lblStatusPeriod.Font = f9b; lblStatusPeriod.ForeColor = dkgreen; lblStatusPeriod.AutoSize = false;
-            lblStatusPeriod.Location = new Point(900, 13); lblStatusPeriod.Size = new Size(180, 20); lblStatusPeriod.Name = "lblStatusPeriod";
-
+            lblEmpName.Size = new Size(357, 24);
+            lblEmpName.TabIndex = 0;
+            // 
+            // lblEmpNo
+            // 
+            lblEmpNo.Font = new Font("Segoe UI", 9F);
+            lblEmpNo.ForeColor = Color.White;
+            lblEmpNo.Location = new Point(12, 34);
+            lblEmpNo.Name = "lblEmpNo";
+            lblEmpNo.Size = new Size(163, 20);
+            lblEmpNo.TabIndex = 1;
+            // 
+            // lblDept
+            // 
+            lblDept.Font = new Font("Segoe UI", 9F);
+            lblDept.ForeColor = Color.White;
+            lblDept.Location = new Point(12, 56);
+            lblDept.Name = "lblDept";
+            lblDept.Size = new Size(383, 20);
+            lblDept.TabIndex = 3;
+            // 
+            // lblPosition
+            // 
+            lblPosition.Font = new Font("Segoe UI", 9F);
+            lblPosition.ForeColor = Color.White;
+            lblPosition.Location = new Point(156, 34);
+            lblPosition.Name = "lblPosition";
+            lblPosition.Size = new Size(239, 20);
+            lblPosition.TabIndex = 2;
+            // 
+            // lblSalary
+            // 
+            lblSalary.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSalary.ForeColor = Color.White;
+            lblSalary.Location = new Point(490, 12);
+            lblSalary.Name = "lblSalary";
+            lblSalary.Size = new Size(200, 20);
+            lblSalary.TabIndex = 5;
+            lblSalary.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // lblRateDay
+            // 
+            lblRateDay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblRateDay.ForeColor = Color.White;
+            lblRateDay.Location = new Point(490, 36);
+            lblRateDay.Name = "lblRateDay";
+            lblRateDay.Size = new Size(200, 20);
+            lblRateDay.TabIndex = 7;
+            lblRateDay.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // lblTaxStatus
+            // 
+            lblTaxStatus.Font = new Font("Segoe UI", 9F);
+            lblTaxStatus.ForeColor = Color.White;
+            lblTaxStatus.Location = new Point(489, 58);
+            lblTaxStatus.Name = "lblTaxStatus";
+            lblTaxStatus.Size = new Size(80, 20);
+            lblTaxStatus.TabIndex = 9;
+            // 
+            // lblStatus
+            // 
+            lblStatus.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblStatus.ForeColor = Color.FromArgb(0, 150, 80);
+            lblStatus.Location = new Point(0, 0);
+            lblStatus.Name = "lblStatus";
+            lblStatus.Size = new Size(0, 0);
+            lblStatus.TabIndex = 12;
+            lblStatus.Visible = false;
+            // 
+            // lblPayrollType
+            // 
+            lblPayrollType.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblPayrollType.ForeColor = Color.Yellow;
+            lblPayrollType.Location = new Point(617, 58);
+            lblPayrollType.Name = "lblPayrollType";
+            lblPayrollType.Size = new Size(130, 20);
+            lblPayrollType.TabIndex = 11;
+            // 
+            // pnlEmp
+            // 
+            pnlEmp.BackColor = Color.FromArgb(0, 122, 204);
+            pnlEmp.Controls.Add(lblEmpName);
+            pnlEmp.Controls.Add(lblEmpNo);
+            pnlEmp.Controls.Add(lblPosition);
+            pnlEmp.Controls.Add(lblDept);
+            pnlEmp.Controls.Add(lblSalLbl);
+            pnlEmp.Controls.Add(lblSalary);
+            pnlEmp.Controls.Add(lblRateLbl);
+            pnlEmp.Controls.Add(lblRateDay);
+            pnlEmp.Controls.Add(lblTaxLbl);
+            pnlEmp.Controls.Add(lblTaxStatus);
+            pnlEmp.Controls.Add(lblTypeLbl);
+            pnlEmp.Controls.Add(lblPayrollType);
+            pnlEmp.Controls.Add(lblStatus);
+            pnlEmp.Location = new Point(0, 0);
+            pnlEmp.Name = "pnlEmp";
+            pnlEmp.Size = new Size(1100, 82);
+            pnlEmp.TabIndex = 0;
+            // 
+            // lblSalLbl
+            // 
+            lblSalLbl.Font = new Font("Segoe UI", 9F);
+            lblSalLbl.ForeColor = Color.White;
+            lblSalLbl.Location = new Point(395, 12);
+            lblSalLbl.Name = "lblSalLbl";
+            lblSalLbl.Size = new Size(99, 20);
+            lblSalLbl.TabIndex = 4;
+            lblSalLbl.Text = "Monthly Salary :";
+            // 
+            // lblRateLbl
+            // 
+            lblRateLbl.Font = new Font("Segoe UI", 9F);
+            lblRateLbl.ForeColor = Color.White;
+            lblRateLbl.Location = new Point(395, 36);
+            lblRateLbl.Name = "lblRateLbl";
+            lblRateLbl.Size = new Size(74, 20);
+            lblRateLbl.TabIndex = 6;
+            lblRateLbl.Text = "Rate / Day :";
+            // 
+            // lblTaxLbl
+            // 
+            lblTaxLbl.Font = new Font("Segoe UI", 9F);
+            lblTaxLbl.ForeColor = Color.White;
+            lblTaxLbl.Location = new Point(395, 58);
+            lblTaxLbl.Name = "lblTaxLbl";
+            lblTaxLbl.Size = new Size(74, 20);
+            lblTaxLbl.TabIndex = 8;
+            lblTaxLbl.Text = "Tax Status :";
+            // 
+            // lblTypeLbl
+            // 
+            lblTypeLbl.Font = new Font("Segoe UI", 9F);
+            lblTypeLbl.ForeColor = Color.White;
+            lblTypeLbl.Location = new Point(576, 58);
+            lblTypeLbl.Name = "lblTypeLbl";
+            lblTypeLbl.Size = new Size(50, 20);
+            lblTypeLbl.TabIndex = 10;
+            lblTypeLbl.Text = "Type :";
+            // 
+            // pnlPeriod
+            // 
             pnlPeriod.BackColor = Color.FromArgb(245, 245, 245);
-            pnlPeriod.Location = new Point(0, 82); pnlPeriod.Size = new Size(1100, 44); pnlPeriod.Name = "pnlPeriod";
-            pnlPeriod.Controls.AddRange(new Control[] {
-                lblPeriodLbl, cboYear, cboMonth, lblPeriodTo, cboPeriod,
-                lblPeriodInfo, lblStatusPeriod });
-
-            // ── grpBasic (top=134 h=70) ────────────────────────────────────
-            lblDP.Text = "Days Present :"; lblDP.Left = 12; lblDP.Top = 18;
-            lblDP.Width = 175; lblDP.Height = 20; lblDP.Font = f9; lblDP.AutoSize = false;
-
-            nudDaysPresent.Left = 190; nudDaysPresent.Top = 16; nudDaysPresent.Width = 120; nudDaysPresent.Height = 20;
-            nudDaysPresent.Font = f9; nudDaysPresent.DecimalPlaces = 2; nudDaysPresent.Maximum = 31; nudDaysPresent.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
-            nudDaysPresent.Name = "nudDaysPresent"; nudDaysPresent.TabIndex = 1;
+            pnlPeriod.Controls.Add(lblPeriodLbl);
+            pnlPeriod.Controls.Add(cboYear);
+            pnlPeriod.Controls.Add(cboMonth);
+            pnlPeriod.Controls.Add(lblPeriodTo);
+            pnlPeriod.Controls.Add(cboPeriod);
+            pnlPeriod.Controls.Add(lblPeriodInfo);
+            pnlPeriod.Controls.Add(lblStatusPeriod);
+            pnlPeriod.Location = new Point(0, 82);
+            pnlPeriod.Name = "pnlPeriod";
+            pnlPeriod.Size = new Size(1100, 44);
+            pnlPeriod.TabIndex = 1;
+            // 
+            // lblPeriodLbl
+            // 
+            lblPeriodLbl.AutoSize = true;
+            lblPeriodLbl.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblPeriodLbl.Location = new Point(12, 13);
+            lblPeriodLbl.Name = "lblPeriodLbl";
+            lblPeriodLbl.Size = new Size(89, 15);
+            lblPeriodLbl.TabIndex = 0;
+            lblPeriodLbl.Text = "Payroll Period :";
+            // 
+            // cboYear
+            // 
+            cboYear.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboYear.Font = new Font("Segoe UI", 9F);
+            cboYear.Location = new Point(104, 11);
+            cboYear.Name = "cboYear";
+            cboYear.Size = new Size(80, 23);
+            cboYear.TabIndex = 1;
+            // 
+            // cboMonth
+            // 
+            cboMonth.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboMonth.Font = new Font("Segoe UI", 9F);
+            cboMonth.Location = new Point(192, 11);
+            cboMonth.Name = "cboMonth";
+            cboMonth.Size = new Size(118, 23);
+            cboMonth.TabIndex = 2;
+            // 
+            // lblPeriodTo
+            // 
+            lblPeriodTo.AutoSize = true;
+            lblPeriodTo.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblPeriodTo.Location = new Point(320, 13);
+            lblPeriodTo.Name = "lblPeriodTo";
+            lblPeriodTo.Size = new Size(49, 15);
+            lblPeriodTo.TabIndex = 3;
+            lblPeriodTo.Text = "Period :";
+            // 
+            // cboPeriod
+            // 
+            cboPeriod.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboPeriod.Font = new Font("Segoe UI", 9F);
+            cboPeriod.Location = new Point(374, 11);
+            cboPeriod.Name = "cboPeriod";
+            cboPeriod.Size = new Size(108, 23);
+            cboPeriod.TabIndex = 4;
+            // 
+            // lblPeriodInfo
+            // 
+            lblPeriodInfo.Font = new Font("Segoe UI", 9F);
+            lblPeriodInfo.ForeColor = Color.DimGray;
+            lblPeriodInfo.Location = new Point(487, 13);
+            lblPeriodInfo.Name = "lblPeriodInfo";
+            lblPeriodInfo.Size = new Size(203, 20);
+            lblPeriodInfo.TabIndex = 5;
+            lblPeriodInfo.Text = "Covered:  -";
+            // 
+            // lblStatusPeriod
+            // 
+            lblStatusPeriod.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblStatusPeriod.ForeColor = Color.FromArgb(0, 150, 80);
+            lblStatusPeriod.Location = new Point(696, 14);
+            lblStatusPeriod.Name = "lblStatusPeriod";
+            lblStatusPeriod.Size = new Size(121, 20);
+            lblStatusPeriod.TabIndex = 6;
+            // 
+            // dtpStart
+            // 
+            dtpStart.Location = new Point(0, 0);
+            dtpStart.Name = "dtpStart";
+            dtpStart.Size = new Size(200, 23);
+            dtpStart.TabIndex = 0;
+            // 
+            // dtpEnd
+            // 
+            dtpEnd.Location = new Point(0, 0);
+            dtpEnd.Name = "dtpEnd";
+            dtpEnd.Size = new Size(200, 23);
+            dtpEnd.TabIndex = 0;
+            // 
+            // grpBasic
+            // 
+            grpBasic.Controls.Add(lblDP);
+            grpBasic.Controls.Add(nudDaysPresent);
+            grpBasic.Controls.Add(lblBasicPay);
+            grpBasic.Controls.Add(lblAW);
+            grpBasic.Controls.Add(nudAllowanceDays);
+            grpBasic.Controls.Add(lblAWRateHint);
+            grpBasic.Controls.Add(lblAWRes);
+            grpBasic.Controls.Add(lblOtherEarnLbl);
+            grpBasic.Controls.Add(nudOtherEarning);
+            grpBasic.Controls.Add(chkOtherEarningTaxable);
+            grpBasic.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            grpBasic.Location = new Point(10, 134);
+            grpBasic.Name = "grpBasic";
+            grpBasic.Size = new Size(359, 94);
+            grpBasic.TabIndex = 2;
+            grpBasic.TabStop = false;
+            grpBasic.Text = "1. Basic Pay";
+            // 
+            // lblDP
+            // 
+            lblDP.Font = new Font("Segoe UI", 9F);
+            lblDP.Location = new Point(12, 18);
+            lblDP.Name = "lblDP";
+            lblDP.Size = new Size(108, 20);
+            lblDP.TabIndex = 0;
+            lblDP.Text = "Days Present :";
+            // 
+            // nudDaysPresent
+            // 
+            nudDaysPresent.DecimalPlaces = 2;
+            nudDaysPresent.Font = new Font("Segoe UI", 9F);
+            nudDaysPresent.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
+            nudDaysPresent.Location = new Point(123, 16);
+            nudDaysPresent.Maximum = new decimal(new int[] { 31, 0, 0, 0 });
+            nudDaysPresent.Name = "nudDaysPresent";
+            nudDaysPresent.Size = new Size(70, 23);
+            nudDaysPresent.TabIndex = 1;
             nudDaysPresent.ValueChanged += nudDaysPresent_ValueChanged;
-
-            lblBasicPay.Left = 318; lblBasicPay.Top = 18; lblBasicPay.Width = 196; lblBasicPay.Height = 20;
-            lblBasicPay.Font = f9b; lblBasicPay.TextAlign = ContentAlignment.MiddleRight;
-            lblBasicPay.Text = "₱0.00"; lblBasicPay.AutoSize = false; lblBasicPay.Name = "lblBasicPay";
-
-            lblAW.Text = "Allow. Days :"; lblAW.Left = 12; lblAW.Top = 42;
-            lblAW.Width = 130; lblAW.Height = 20; lblAW.Font = f9; lblAW.AutoSize = false;
-
-            nudAllowanceDays.Left = 146; nudAllowanceDays.Top = 40; nudAllowanceDays.Width = 70; nudAllowanceDays.Height = 20;
-            nudAllowanceDays.Font = f9; nudAllowanceDays.DecimalPlaces = 1; nudAllowanceDays.Maximum = 31; nudAllowanceDays.Increment = 0.5m;
-            nudAllowanceDays.Name = "nudAllowanceDays"; nudAllowanceDays.TabIndex = 2;
+            // 
+            // lblBasicPay
+            // 
+            lblBasicPay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblBasicPay.Location = new Point(256, 18);
+            lblBasicPay.Name = "lblBasicPay";
+            lblBasicPay.Size = new Size(96, 20);
+            lblBasicPay.TabIndex = 2;
+            lblBasicPay.Text = "₱0.00";
+            lblBasicPay.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // lblAW
+            // 
+            lblAW.Font = new Font("Segoe UI", 9F);
+            lblAW.Location = new Point(12, 42);
+            lblAW.Name = "lblAW";
+            lblAW.Size = new Size(79, 20);
+            lblAW.TabIndex = 3;
+            lblAW.Text = "Allow. Days :";
+            // 
+            // nudAllowanceDays
+            // 
+            nudAllowanceDays.DecimalPlaces = 1;
+            nudAllowanceDays.Font = new Font("Segoe UI", 9F);
+            nudAllowanceDays.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
+            nudAllowanceDays.Location = new Point(94, 40);
+            nudAllowanceDays.Maximum = new decimal(new int[] { 31, 0, 0, 0 });
+            nudAllowanceDays.Name = "nudAllowanceDays";
+            nudAllowanceDays.Size = new Size(57, 23);
+            nudAllowanceDays.TabIndex = 2;
             nudAllowanceDays.ValueChanged += nudAllowanceDays_ValueChanged;
-
-            lblAWRateHint.Left = 224; lblAWRateHint.Top = 42; lblAWRateHint.Width = 90; lblAWRateHint.Height = 18;
-            lblAWRateHint.Font = new Font("Segoe UI", 7.5F, FontStyle.Italic); lblAWRateHint.ForeColor = System.Drawing.Color.Gray;
-            lblAWRateHint.Text = "₱0.00/day × 0"; lblAWRateHint.AutoSize = false;
-
-            lblAWRes.Left = 318; lblAWRes.Top = 42; lblAWRes.Width = 196; lblAWRes.Height = 20;
-            lblAWRes.Font = f9b; lblAWRes.TextAlign = ContentAlignment.MiddleRight;
-            lblAWRes.Text = "₱0.00"; lblAWRes.AutoSize = false;
-
-            lblOtherEarnLbl.Text = "Other Earning :"; lblOtherEarnLbl.Left = 12; lblOtherEarnLbl.Top = 66;
-            lblOtherEarnLbl.Width = 175; lblOtherEarnLbl.Height = 20; lblOtherEarnLbl.Font = f9; lblOtherEarnLbl.AutoSize = false;
-
-            nudOtherEarning.Left = 190; nudOtherEarning.Top = 64; nudOtherEarning.Width = 120; nudOtherEarning.Height = 20;
-            nudOtherEarning.Font = f9; nudOtherEarning.DecimalPlaces = 2; nudOtherEarning.Maximum = 999999; nudOtherEarning.Increment = 100;
-            nudOtherEarning.ThousandsSeparator = true; nudOtherEarning.Name = "nudOtherEarning"; nudOtherEarning.TabIndex = 3;
-
-            chkOtherEarningTaxable.Text = "Taxable"; chkOtherEarningTaxable.Left = 318; chkOtherEarningTaxable.Top = 65;
-            chkOtherEarningTaxable.Width = 90; chkOtherEarningTaxable.Height = 20; chkOtherEarningTaxable.Font = f9;
-            chkOtherEarningTaxable.Checked = false; chkOtherEarningTaxable.Name = "chkOtherEarningTaxable";
-
-            grpBasic.Text = "1. Basic Pay"; grpBasic.Font = f9b;
-            grpBasic.Location = new Point(10, 134); grpBasic.Size = new Size(528, 94); grpBasic.Name = "grpBasic";
-            grpBasic.Controls.AddRange(new Control[] { lblDP, nudDaysPresent, lblBasicPay, lblAW, nudAllowanceDays, lblAWRateHint, lblAWRes,
-                lblOtherEarnLbl, nudOtherEarning, chkOtherEarningTaxable });
-
-            // ── grpPremium (top=278 h=94) ──────────────────────────────────
-            lblLP.Text = "Longevity Pay :"; lblLP.Left = 12; lblLP.Top = 18;
-            lblLP.Width = 175; lblLP.Height = 20; lblLP.Font = f9; lblLP.AutoSize = false;
-
-            lblLongevityPay.Left = 318; lblLongevityPay.Top = 18; lblLongevityPay.Width = 196; lblLongevityPay.Height = 20;
-            lblLongevityPay.Font = f9b; lblLongevityPay.TextAlign = ContentAlignment.MiddleRight;
-            lblLongevityPay.Text = "₱0.00"; lblLongevityPay.AutoSize = false; lblLongevityPay.Name = "lblLongevityPay";
-
-            lblHH.Text = "Holiday Hours :"; lblHH.Left = 12; lblHH.Top = 42;
-            lblHH.Width = 175; lblHH.Height = 20; lblHH.Font = f9; lblHH.AutoSize = false;
-
-            nudHolidayHours.Left = 190; nudHolidayHours.Top = 40; nudHolidayHours.Width = 120; nudHolidayHours.Height = 20;
-            nudHolidayHours.Font = f9; nudHolidayHours.DecimalPlaces = 2; nudHolidayHours.Maximum = 300; nudHolidayHours.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
-            nudHolidayHours.Name = "nudHolidayHours"; nudHolidayHours.TabIndex = 3;
-
-            lblHolidayPay.Left = 318; lblHolidayPay.Top = 42; lblHolidayPay.Width = 196; lblHolidayPay.Height = 20;
-            lblHolidayPay.Font = f9b; lblHolidayPay.TextAlign = ContentAlignment.MiddleRight;
-            lblHolidayPay.Text = "₱0.00"; lblHolidayPay.AutoSize = false; lblHolidayPay.Name = "lblHolidayPay";
-
-            lblND.Text = "Night Diff. Hours :"; lblND.Left = 12; lblND.Top = 66;
-            lblND.Width = 175; lblND.Height = 20; lblND.Font = f9; lblND.AutoSize = false;
-
-            nudNDHours.Left = 190; nudNDHours.Top = 64; nudNDHours.Width = 120; nudNDHours.Height = 20;
-            nudNDHours.Font = f9; nudNDHours.DecimalPlaces = 2; nudNDHours.Maximum = 300; nudNDHours.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
-            nudNDHours.Name = "nudNDHours"; nudNDHours.TabIndex = 4;
-
-            lblNDPay.Left = 318; lblNDPay.Top = 66; lblNDPay.Width = 196; lblNDPay.Height = 20;
-            lblNDPay.Font = f9b; lblNDPay.TextAlign = ContentAlignment.MiddleRight;
-            lblNDPay.Text = "₱0.00"; lblNDPay.AutoSize = false; lblNDPay.Name = "lblNDPay";
-
-            grpPremium.Text = "2. Premium Pay"; grpPremium.Font = f9b;
-            grpPremium.Location = new Point(10, 234); grpPremium.Size = new Size(528, 94); grpPremium.Name = "grpPremium";
-            grpPremium.Controls.AddRange(new Control[] {
-                lblLP, lblLongevityPay, lblHH, nudHolidayHours, lblHolidayPay, lblND, nudNDHours, lblNDPay });
-
-            // ── grpOT (top=310 h=94) ──────────────────────────────────────
-            lblReg.Text = "Regular OT Hours :"; lblReg.Left = 12; lblReg.Top = 18;
-            lblReg.Width = 175; lblReg.Height = 20; lblReg.Font = f9; lblReg.AutoSize = false;
-
-            nudRegOTHours.Left = 190; nudRegOTHours.Top = 16; nudRegOTHours.Width = 120; nudRegOTHours.Height = 20;
-            nudRegOTHours.Font = f9; nudRegOTHours.DecimalPlaces = 2; nudRegOTHours.Maximum = 300; nudRegOTHours.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
-            nudRegOTHours.Name = "nudRegOTHours"; nudRegOTHours.TabIndex = 5;
-
-            lblRegOTPay.Left = 318; lblRegOTPay.Top = 18; lblRegOTPay.Width = 196; lblRegOTPay.Height = 20;
-            lblRegOTPay.Font = f9b; lblRegOTPay.TextAlign = ContentAlignment.MiddleRight;
-            lblRegOTPay.Text = "₱0.00"; lblRegOTPay.AutoSize = false; lblRegOTPay.Name = "lblRegOTPay";
-
-            lblRst.Text = "Rest Day OT Hours :"; lblRst.Left = 12; lblRst.Top = 42;
-            lblRst.Width = 175; lblRst.Height = 20; lblRst.Font = f9; lblRst.AutoSize = false;
-
-            nudRstOTHours.Left = 190; nudRstOTHours.Top = 40; nudRstOTHours.Width = 120; nudRstOTHours.Height = 20;
-            nudRstOTHours.Font = f9; nudRstOTHours.DecimalPlaces = 2; nudRstOTHours.Maximum = 300; nudRstOTHours.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
-            nudRstOTHours.Name = "nudRstOTHours"; nudRstOTHours.TabIndex = 6;
-
-            lblRstOTPay.Left = 318; lblRstOTPay.Top = 42; lblRstOTPay.Width = 196; lblRstOTPay.Height = 20;
-            lblRstOTPay.Font = f9b; lblRstOTPay.TextAlign = ContentAlignment.MiddleRight;
-            lblRstOTPay.Text = "₱0.00"; lblRstOTPay.AutoSize = false; lblRstOTPay.Name = "lblRstOTPay";
-
-            lblHOT.Text = "Holiday OT Hours :"; lblHOT.Left = 12; lblHOT.Top = 66;
-            lblHOT.Width = 175; lblHOT.Height = 20; lblHOT.Font = f9; lblHOT.AutoSize = false;
-
-            nudHolOTHours.Left = 190; nudHolOTHours.Top = 64; nudHolOTHours.Width = 120; nudHolOTHours.Height = 20;
-            nudHolOTHours.Font = f9; nudHolOTHours.DecimalPlaces = 2; nudHolOTHours.Maximum = 300; nudHolOTHours.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
-            nudHolOTHours.Name = "nudHolOTHours"; nudHolOTHours.TabIndex = 7;
-
-            lblHolOTPay.Left = 318; lblHolOTPay.Top = 66; lblHolOTPay.Width = 196; lblHolOTPay.Height = 20;
-            lblHolOTPay.Font = f9b; lblHolOTPay.TextAlign = ContentAlignment.MiddleRight;
-            lblHolOTPay.Text = "₱0.00"; lblHolOTPay.AutoSize = false; lblHolOTPay.Name = "lblHolOTPay";
-
-            grpOT.Text = "3. Overtime Pay"; grpOT.Font = f9b;
-            grpOT.Location = new Point(10, 334); grpOT.Size = new Size(528, 94); grpOT.Name = "grpOT";
-            grpOT.Controls.AddRange(new Control[] {
-                lblReg, nudRegOTHours, lblRegOTPay,
-                lblRst, nudRstOTHours, lblRstOTPay,
-                lblHOT, nudHolOTHours, lblHolOTPay });
-
-            // ── grpRemarks (top=410 h=74) ──────────────────────────────────
-            txtRemarks.Font = f9; txtRemarks.Multiline = true; txtRemarks.ScrollBars = ScrollBars.Vertical;
-            txtRemarks.Location = new Point(12, 20); txtRemarks.Size = new Size(504, 44);
-            txtRemarks.Name = "txtRemarks"; txtRemarks.TabIndex = 20;
-
-            lblRemarks.Text = ""; lblRemarks.AutoSize = false;
-            lblRemarks.Size = new Size(0, 0); lblRemarks.Name = "lblRemarks";
-
-            grpRemarks.Text = "Remarks"; grpRemarks.Font = f9b;
-            grpRemarks.Location = new Point(10, 434); grpRemarks.Size = new Size(528, 74); grpRemarks.Name = "grpRemarks";
-            grpRemarks.Controls.Add(txtRemarks);
-
-            // ── grpGovDed (top=134 h=94) ───────────────────────────────────
-            lblSSSTxt.Text = "SSS :"; lblSSSTxt.Left = 12; lblSSSTxt.Top = 18;
-            lblSSSTxt.Width = 146; lblSSSTxt.Height = 20; lblSSSTxt.Font = f9; lblSSSTxt.AutoSize = false;
-
-            txtSSS.Left = 160; txtSSS.Top = 16; txtSSS.Width = 140; txtSSS.Height = 20;
-            txtSSS.Font = f9; txtSSS.TextAlign = HorizontalAlignment.Right; txtSSS.Name = "txtSSS"; txtSSS.TabIndex = 10;
-
-            lblRefLbl.Text = "SSS Refund :"; lblRefLbl.Left = 308; lblRefLbl.Top = 18;
-            lblRefLbl.Width = 110; lblRefLbl.Height = 20; lblRefLbl.Font = f9; lblRefLbl.AutoSize = false;
-
-            txtSSSRefund.Left = 420; txtSSSRefund.Top = 16; txtSSSRefund.Width = 100; txtSSSRefund.Height = 20;
-            txtSSSRefund.Font = f9; txtSSSRefund.TextAlign = HorizontalAlignment.Right; txtSSSRefund.Name = "txtSSSRefund"; txtSSSRefund.TabIndex = 11;
-
-            lblPHTxt.Text = "PhilHealth :"; lblPHTxt.Left = 12; lblPHTxt.Top = 42;
-            lblPHTxt.Width = 146; lblPHTxt.Height = 20; lblPHTxt.Font = f9; lblPHTxt.AutoSize = false;
-
-            txtPhilHealth.Left = 160; txtPhilHealth.Top = 40; txtPhilHealth.Width = 140; txtPhilHealth.Height = 20;
-            txtPhilHealth.Font = f9; txtPhilHealth.TextAlign = HorizontalAlignment.Right; txtPhilHealth.Name = "txtPhilHealth"; txtPhilHealth.TabIndex = 12;
-
-            lblRefNote.Text = "(reduces deduction)"; lblRefNote.Left = 308; lblRefNote.Top = 42;
-            lblRefNote.Width = 130; lblRefNote.Height = 16; lblRefNote.Font = f8; lblRefNote.ForeColor = gray; lblRefNote.AutoSize = false;
-
-            lblPIBTxt.Text = "Pag-IBIG :"; lblPIBTxt.Left = 12; lblPIBTxt.Top = 66;
-            lblPIBTxt.Width = 146; lblPIBTxt.Height = 20; lblPIBTxt.Font = f9; lblPIBTxt.AutoSize = false;
-
-            txtPagIBIG.Left = 160; txtPagIBIG.Top = 64; txtPagIBIG.Width = 140; txtPagIBIG.Height = 20;
-            txtPagIBIG.Font = f9; txtPagIBIG.TextAlign = HorizontalAlignment.Right; txtPagIBIG.Name = "txtPagIBIG"; txtPagIBIG.TabIndex = 13;
-
-            // Withholding Tax row (row 4 of grpGovDed at y=90)
-            lblWHTax.Text = "Withholding Tax :"; lblWHTax.Left = 12; lblWHTax.Top = 90;
-            lblWHTax.Width = 146; lblWHTax.Height = 20; lblWHTax.Font = f9; lblWHTax.AutoSize = false;
-            txtWithholdingTax.Left = 160; txtWithholdingTax.Top = 88; txtWithholdingTax.Width = 140; txtWithholdingTax.Height = 20;
-            txtWithholdingTax.Font = f9; txtWithholdingTax.TextAlign = HorizontalAlignment.Right;
-            txtWithholdingTax.Name = "txtWithholdingTax"; txtWithholdingTax.TabIndex = 14;
-            var lblAutoTax = new Label(); lblAutoTax.Text = "(auto-computed, editable)";
-            lblAutoTax.Left = 308; lblAutoTax.Top = 90; lblAutoTax.Width = 180; lblAutoTax.Height = 16;
-            lblAutoTax.Font = new Font("Segoe UI", 7.5F); lblAutoTax.ForeColor = gray; lblAutoTax.AutoSize = false;
-
+            // 
+            // lblAWRateHint
+            // 
+            lblAWRateHint.Font = new Font("Segoe UI", 7.5F, FontStyle.Italic);
+            lblAWRateHint.ForeColor = Color.Gray;
+            lblAWRateHint.Location = new Point(157, 43);
+            lblAWRateHint.Name = "lblAWRateHint";
+            lblAWRateHint.Size = new Size(92, 18);
+            lblAWRateHint.TabIndex = 4;
+            lblAWRateHint.Text = "₱0.00/day × 0";
+            // 
+            // lblAWRes
+            // 
+            lblAWRes.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblAWRes.Location = new Point(256, 42);
+            lblAWRes.Name = "lblAWRes";
+            lblAWRes.Size = new Size(96, 20);
+            lblAWRes.TabIndex = 5;
+            lblAWRes.Text = "₱0.00";
+            lblAWRes.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // lblOtherEarnLbl
+            // 
+            lblOtherEarnLbl.Font = new Font("Segoe UI", 9F);
+            lblOtherEarnLbl.Location = new Point(12, 66);
+            lblOtherEarnLbl.Name = "lblOtherEarnLbl";
+            lblOtherEarnLbl.Size = new Size(108, 20);
+            lblOtherEarnLbl.TabIndex = 6;
+            lblOtherEarnLbl.Text = "Other Earning :";
+            // 
+            // nudOtherEarning
+            // 
+            nudOtherEarning.DecimalPlaces = 2;
+            nudOtherEarning.Font = new Font("Segoe UI", 9F);
+            nudOtherEarning.Increment = new decimal(new int[] { 100, 0, 0, 0 });
+            nudOtherEarning.Location = new Point(123, 64);
+            nudOtherEarning.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
+            nudOtherEarning.Name = "nudOtherEarning";
+            nudOtherEarning.Size = new Size(70, 23);
+            nudOtherEarning.TabIndex = 3;
+            nudOtherEarning.ThousandsSeparator = true;
+            // 
+            // chkOtherEarningTaxable
+            // 
+            chkOtherEarningTaxable.Font = new Font("Segoe UI", 9F);
+            chkOtherEarningTaxable.Location = new Point(285, 66);
+            chkOtherEarningTaxable.Name = "chkOtherEarningTaxable";
+            chkOtherEarningTaxable.Size = new Size(67, 20);
+            chkOtherEarningTaxable.TabIndex = 7;
+            chkOtherEarningTaxable.Text = "Taxable";
+            // 
+            // grpPremium
+            // 
+            grpPremium.Controls.Add(lblLP);
+            grpPremium.Controls.Add(lblLongevityPay);
+            grpPremium.Controls.Add(lblHH);
+            grpPremium.Controls.Add(nudHolidayHours);
+            grpPremium.Controls.Add(lblHolidayPay);
+            grpPremium.Controls.Add(lblND);
+            grpPremium.Controls.Add(nudNDHours);
+            grpPremium.Controls.Add(lblNDPay);
+            grpPremium.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            grpPremium.Location = new Point(10, 234);
+            grpPremium.Name = "grpPremium";
+            grpPremium.Size = new Size(359, 94);
+            grpPremium.TabIndex = 3;
+            grpPremium.TabStop = false;
+            grpPremium.Text = "2. Premium Pay";
+            // 
+            // lblLP
+            // 
+            lblLP.Font = new Font("Segoe UI", 9F);
+            lblLP.Location = new Point(12, 18);
+            lblLP.Name = "lblLP";
+            lblLP.Size = new Size(108, 20);
+            lblLP.TabIndex = 0;
+            lblLP.Text = "Longevity Pay :";
+            // 
+            // lblLongevityPay
+            // 
+            lblLongevityPay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblLongevityPay.Location = new Point(256, 18);
+            lblLongevityPay.Name = "lblLongevityPay";
+            lblLongevityPay.Size = new Size(96, 20);
+            lblLongevityPay.TabIndex = 1;
+            lblLongevityPay.Text = "₱0.00";
+            lblLongevityPay.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // lblHH
+            // 
+            lblHH.Font = new Font("Segoe UI", 9F);
+            lblHH.Location = new Point(12, 42);
+            lblHH.Name = "lblHH";
+            lblHH.Size = new Size(108, 20);
+            lblHH.TabIndex = 2;
+            lblHH.Text = "Holiday Hours :";
+            // 
+            // nudHolidayHours
+            // 
+            nudHolidayHours.DecimalPlaces = 2;
+            nudHolidayHours.Font = new Font("Segoe UI", 9F);
+            nudHolidayHours.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
+            nudHolidayHours.Location = new Point(123, 40);
+            nudHolidayHours.Maximum = new decimal(new int[] { 300, 0, 0, 0 });
+            nudHolidayHours.Name = "nudHolidayHours";
+            nudHolidayHours.Size = new Size(70, 23);
+            nudHolidayHours.TabIndex = 3;
+            // 
+            // lblHolidayPay
+            // 
+            lblHolidayPay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblHolidayPay.Location = new Point(256, 42);
+            lblHolidayPay.Name = "lblHolidayPay";
+            lblHolidayPay.Size = new Size(96, 20);
+            lblHolidayPay.TabIndex = 4;
+            lblHolidayPay.Text = "₱0.00";
+            lblHolidayPay.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // lblND
+            // 
+            lblND.Font = new Font("Segoe UI", 9F);
+            lblND.Location = new Point(12, 66);
+            lblND.Name = "lblND";
+            lblND.Size = new Size(108, 20);
+            lblND.TabIndex = 5;
+            lblND.Text = "Night Diff. Hours :";
+            // 
+            // nudNDHours
+            // 
+            nudNDHours.DecimalPlaces = 2;
+            nudNDHours.Font = new Font("Segoe UI", 9F);
+            nudNDHours.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
+            nudNDHours.Location = new Point(123, 64);
+            nudNDHours.Maximum = new decimal(new int[] { 300, 0, 0, 0 });
+            nudNDHours.Name = "nudNDHours";
+            nudNDHours.Size = new Size(70, 23);
+            nudNDHours.TabIndex = 4;
+            // 
+            // lblNDPay
+            // 
+            lblNDPay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblNDPay.Location = new Point(256, 66);
+            lblNDPay.Name = "lblNDPay";
+            lblNDPay.Size = new Size(96, 20);
+            lblNDPay.TabIndex = 6;
+            lblNDPay.Text = "₱0.00";
+            lblNDPay.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // grpOT
+            // 
+            grpOT.Controls.Add(lblReg);
+            grpOT.Controls.Add(nudRegOTHours);
+            grpOT.Controls.Add(lblRegOTPay);
+            grpOT.Controls.Add(lblRst);
+            grpOT.Controls.Add(nudRstOTHours);
+            grpOT.Controls.Add(lblRstOTPay);
+            grpOT.Controls.Add(lblHOT);
+            grpOT.Controls.Add(nudHolOTHours);
+            grpOT.Controls.Add(lblHolOTPay);
+            grpOT.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            grpOT.Location = new Point(10, 334);
+            grpOT.Name = "grpOT";
+            grpOT.Size = new Size(359, 94);
+            grpOT.TabIndex = 4;
+            grpOT.TabStop = false;
+            grpOT.Text = "3. Overtime Pay";
+            // 
+            // lblReg
+            // 
+            lblReg.Font = new Font("Segoe UI", 9F);
+            lblReg.Location = new Point(12, 18);
+            lblReg.Name = "lblReg";
+            lblReg.Size = new Size(108, 20);
+            lblReg.TabIndex = 0;
+            lblReg.Text = "Regular OT Hours :";
+            // 
+            // nudRegOTHours
+            // 
+            nudRegOTHours.DecimalPlaces = 2;
+            nudRegOTHours.Font = new Font("Segoe UI", 9F);
+            nudRegOTHours.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
+            nudRegOTHours.Location = new Point(123, 16);
+            nudRegOTHours.Maximum = new decimal(new int[] { 300, 0, 0, 0 });
+            nudRegOTHours.Name = "nudRegOTHours";
+            nudRegOTHours.Size = new Size(70, 23);
+            nudRegOTHours.TabIndex = 5;
+            // 
+            // lblRegOTPay
+            // 
+            lblRegOTPay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblRegOTPay.Location = new Point(256, 18);
+            lblRegOTPay.Name = "lblRegOTPay";
+            lblRegOTPay.Size = new Size(96, 20);
+            lblRegOTPay.TabIndex = 6;
+            lblRegOTPay.Text = "₱0.00";
+            lblRegOTPay.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // lblRst
+            // 
+            lblRst.Font = new Font("Segoe UI", 9F);
+            lblRst.Location = new Point(12, 42);
+            lblRst.Name = "lblRst";
+            lblRst.Size = new Size(108, 20);
+            lblRst.TabIndex = 7;
+            lblRst.Text = "Rest Day OT Hours :";
+            // 
+            // nudRstOTHours
+            // 
+            nudRstOTHours.DecimalPlaces = 2;
+            nudRstOTHours.Font = new Font("Segoe UI", 9F);
+            nudRstOTHours.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
+            nudRstOTHours.Location = new Point(123, 40);
+            nudRstOTHours.Maximum = new decimal(new int[] { 300, 0, 0, 0 });
+            nudRstOTHours.Name = "nudRstOTHours";
+            nudRstOTHours.Size = new Size(70, 23);
+            nudRstOTHours.TabIndex = 6;
+            // 
+            // lblRstOTPay
+            // 
+            lblRstOTPay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblRstOTPay.Location = new Point(256, 42);
+            lblRstOTPay.Name = "lblRstOTPay";
+            lblRstOTPay.Size = new Size(96, 20);
+            lblRstOTPay.TabIndex = 8;
+            lblRstOTPay.Text = "₱0.00";
+            lblRstOTPay.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // lblHOT
+            // 
+            lblHOT.Font = new Font("Segoe UI", 9F);
+            lblHOT.Location = new Point(12, 66);
+            lblHOT.Name = "lblHOT";
+            lblHOT.Size = new Size(108, 20);
+            lblHOT.TabIndex = 9;
+            lblHOT.Text = "Holiday OT Hours :";
+            // 
+            // nudHolOTHours
+            // 
+            nudHolOTHours.DecimalPlaces = 2;
+            nudHolOTHours.Font = new Font("Segoe UI", 9F);
+            nudHolOTHours.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
+            nudHolOTHours.Location = new Point(123, 64);
+            nudHolOTHours.Maximum = new decimal(new int[] { 300, 0, 0, 0 });
+            nudHolOTHours.Name = "nudHolOTHours";
+            nudHolOTHours.Size = new Size(70, 23);
+            nudHolOTHours.TabIndex = 7;
+            // 
+            // lblHolOTPay
+            // 
+            lblHolOTPay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblHolOTPay.Location = new Point(256, 66);
+            lblHolOTPay.Name = "lblHolOTPay";
+            lblHolOTPay.Size = new Size(96, 20);
+            lblHolOTPay.TabIndex = 10;
+            lblHolOTPay.Text = "₱0.00";
+            lblHolOTPay.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // grpGovDed
+            // 
+            grpGovDed.Controls.Add(lblSSSTxt);
+            grpGovDed.Controls.Add(txtSSS);
+            grpGovDed.Controls.Add(lblRefLbl);
+            grpGovDed.Controls.Add(txtSSSRefund);
+            grpGovDed.Controls.Add(lblPHTxt);
+            grpGovDed.Controls.Add(txtPhilHealth);
+            grpGovDed.Controls.Add(lblRefNote);
+            grpGovDed.Controls.Add(lblPIBTxt);
+            grpGovDed.Controls.Add(txtPagIBIG);
+            grpGovDed.Controls.Add(btnResetContributions);
+            grpGovDed.Controls.Add(lblWHTax);
+            grpGovDed.Controls.Add(txtWithholdingTax);
+            grpGovDed.Controls.Add(lblAutoTax);
+            grpGovDed.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            grpGovDed.Location = new Point(377, 134);
+            grpGovDed.Name = "grpGovDed";
+            grpGovDed.Size = new Size(439, 118);
+            grpGovDed.TabIndex = 6;
+            grpGovDed.TabStop = false;
+            grpGovDed.Text = "4. Government Deductions";
+            // 
+            // lblSSSTxt
+            // 
+            lblSSSTxt.Font = new Font("Segoe UI", 9F);
+            lblSSSTxt.Location = new Point(12, 18);
+            lblSSSTxt.Name = "lblSSSTxt";
+            lblSSSTxt.Size = new Size(105, 20);
+            lblSSSTxt.TabIndex = 0;
+            lblSSSTxt.Text = "SSS :";
+            // 
+            // txtSSS
+            // 
+            txtSSS.Font = new Font("Segoe UI", 9F);
+            txtSSS.Location = new Point(114, 16);
+            txtSSS.Name = "txtSSS";
+            txtSSS.Size = new Size(100, 23);
+            txtSSS.TabIndex = 10;
+            txtSSS.TextAlign = HorizontalAlignment.Right;
+            // 
+            // lblRefLbl
+            // 
+            lblRefLbl.Font = new Font("Segoe UI", 9F);
+            lblRefLbl.Location = new Point(221, 18);
+            lblRefLbl.Name = "lblRefLbl";
+            lblRefLbl.Size = new Size(110, 20);
+            lblRefLbl.TabIndex = 11;
+            lblRefLbl.Text = "SSS Refund :";
+            // 
+            // txtSSSRefund
+            // 
+            txtSSSRefund.Font = new Font("Segoe UI", 9F);
+            txtSSSRefund.Location = new Point(333, 16);
+            txtSSSRefund.Name = "txtSSSRefund";
+            txtSSSRefund.Size = new Size(100, 23);
+            txtSSSRefund.TabIndex = 11;
+            txtSSSRefund.TextAlign = HorizontalAlignment.Right;
+            // 
+            // lblPHTxt
+            // 
+            lblPHTxt.Font = new Font("Segoe UI", 9F);
+            lblPHTxt.Location = new Point(12, 42);
+            lblPHTxt.Name = "lblPHTxt";
+            lblPHTxt.Size = new Size(105, 20);
+            lblPHTxt.TabIndex = 12;
+            lblPHTxt.Text = "PhilHealth :";
+            // 
+            // txtPhilHealth
+            // 
+            txtPhilHealth.Font = new Font("Segoe UI", 9F);
+            txtPhilHealth.Location = new Point(114, 40);
+            txtPhilHealth.Name = "txtPhilHealth";
+            txtPhilHealth.Size = new Size(100, 23);
+            txtPhilHealth.TabIndex = 12;
+            txtPhilHealth.TextAlign = HorizontalAlignment.Right;
+            // 
+            // lblRefNote
+            // 
+            lblRefNote.Font = new Font("Segoe UI", 8F);
+            lblRefNote.ForeColor = Color.Gray;
+            lblRefNote.Location = new Point(221, 42);
+            lblRefNote.Name = "lblRefNote";
+            lblRefNote.Size = new Size(130, 16);
+            lblRefNote.TabIndex = 13;
+            lblRefNote.Text = "(reduces deduction)";
+            // 
+            // lblPIBTxt
+            // 
+            lblPIBTxt.Font = new Font("Segoe UI", 9F);
+            lblPIBTxt.Location = new Point(12, 66);
+            lblPIBTxt.Name = "lblPIBTxt";
+            lblPIBTxt.Size = new Size(105, 20);
+            lblPIBTxt.TabIndex = 14;
+            lblPIBTxt.Text = "Pag-IBIG :";
+            // 
+            // txtPagIBIG
+            // 
+            txtPagIBIG.Font = new Font("Segoe UI", 9F);
+            txtPagIBIG.Location = new Point(114, 64);
+            txtPagIBIG.Name = "txtPagIBIG";
+            txtPagIBIG.Size = new Size(100, 23);
+            txtPagIBIG.TabIndex = 13;
+            txtPagIBIG.TextAlign = HorizontalAlignment.Right;
+            // 
+            // btnResetContributions
+            // 
             btnResetContributions.BackColor = Color.FromArgb(230, 230, 230);
-            btnResetContributions.Font = f8; btnResetContributions.FlatStyle = FlatStyle.Flat;
-            btnResetContributions.FlatAppearance.BorderSize = 1;
-            btnResetContributions.Location = new Point(308, 64); btnResetContributions.Size = new Size(138, 20);
-            btnResetContributions.Text = "\u21ba Reset to Default"; btnResetContributions.Name = "btnResetContributions";
+            btnResetContributions.FlatStyle = FlatStyle.Flat;
+            btnResetContributions.Font = new Font("Segoe UI", 8F);
+            btnResetContributions.Location = new Point(295, 61);
+            btnResetContributions.Name = "btnResetContributions";
+            btnResetContributions.Size = new Size(138, 26);
+            btnResetContributions.TabIndex = 15;
+            btnResetContributions.Text = "↺ Reset to Default";
+            btnResetContributions.UseVisualStyleBackColor = false;
             btnResetContributions.Click += btnResetContributions_Click;
-
-            grpGovDed.Text = "4. Government Deductions"; grpGovDed.Font = f9b;
-            grpGovDed.Location = new Point(548, 134); grpGovDed.Size = new Size(528, 118); grpGovDed.Name = "grpGovDed";
-            grpGovDed.Controls.AddRange(new Control[] {
-                lblSSSTxt, txtSSS, lblRefLbl, txtSSSRefund,
-                lblPHTxt, txtPhilHealth, lblRefNote, lblPIBTxt, txtPagIBIG, btnResetContributions,
-                lblWHTax, txtWithholdingTax, lblAutoTax });
-
-            // ── grpLoans (top=234 h=70) ────────────────────────────────────
-            lblSLTxt.Text = "SSS Loan :"; lblSLTxt.Left = 12; lblSLTxt.Top = 18;
-            lblSLTxt.Width = 146; lblSLTxt.Height = 20; lblSLTxt.Font = f9; lblSLTxt.AutoSize = false;
-
-            txtSSSLoan.Left = 160; txtSSSLoan.Top = 16; txtSSSLoan.Width = 140; txtSSSLoan.Height = 20;
-            txtSSSLoan.Font = f9; txtSSSLoan.TextAlign = HorizontalAlignment.Right; txtSSSLoan.Name = "txtSSSLoan"; txtSSSLoan.TabIndex = 14;
-
-            lblSAdjTxt.Text = "SSS Adjustment :"; lblSAdjTxt.Left = 308; lblSAdjTxt.Top = 18;
-            lblSAdjTxt.Width = 110; lblSAdjTxt.Height = 20; lblSAdjTxt.Font = f9; lblSAdjTxt.AutoSize = false;
-
-            txtSSSAdjustment.Left = 420; txtSSSAdjustment.Top = 16; txtSSSAdjustment.Width = 100; txtSSSAdjustment.Height = 20;
-            txtSSSAdjustment.Font = f9; txtSSSAdjustment.TextAlign = HorizontalAlignment.Right; txtSSSAdjustment.Name = "txtSSSAdjustment"; txtSSSAdjustment.TabIndex = 15;
-
-            lblCATxt.Text = "Cash Advance/Vale :"; lblCATxt.Left = 12; lblCATxt.Top = 42;
-            lblCATxt.Width = 146; lblCATxt.Height = 20; lblCATxt.Font = f9; lblCATxt.AutoSize = false;
-
-            txtCashAdvance.Left = 160; txtCashAdvance.Top = 40; txtCashAdvance.Width = 140; txtCashAdvance.Height = 20;
-            txtCashAdvance.Font = f9; txtCashAdvance.TextAlign = HorizontalAlignment.Right; txtCashAdvance.Name = "txtCashAdvance"; txtCashAdvance.TabIndex = 16;
-
-            lblMLTxt.Text = "Meal & Lodging :"; lblMLTxt.Left = 308; lblMLTxt.Top = 42;
-            lblMLTxt.Width = 110; lblMLTxt.Height = 20; lblMLTxt.Font = f9; lblMLTxt.AutoSize = false;
-
-            txtMealLodging.Left = 420; txtMealLodging.Top = 40; txtMealLodging.Width = 100; txtMealLodging.Height = 20;
-            txtMealLodging.Font = f9; txtMealLodging.TextAlign = HorizontalAlignment.Right; txtMealLodging.Name = "txtMealLodging"; txtMealLodging.TabIndex = 17;
-
-            grpLoans.Text = "5. Loans & Other Deductions"; grpLoans.Font = f9b;
-            grpLoans.Location = new Point(548, 258); grpLoans.Size = new Size(528, 70); grpLoans.Name = "grpLoans";
-            grpLoans.Controls.AddRange(new Control[] {
-                lblSLTxt, txtSSSLoan, lblSAdjTxt, txtSSSAdjustment,
-                lblCATxt, txtCashAdvance, lblMLTxt, txtMealLodging });
-
-            // ── grpAdj (top=310 h=46) ─────────────────────────────────────
-            lblEATxt.Text = "Earn Adjustment :"; lblEATxt.Left = 12; lblEATxt.Top = 18;
-            lblEATxt.Width = 146; lblEATxt.Height = 20; lblEATxt.Font = f9; lblEATxt.AutoSize = false;
-
-            txtEarnAdjust.Left = 160; txtEarnAdjust.Top = 16; txtEarnAdjust.Width = 140; txtEarnAdjust.Height = 20;
-            txtEarnAdjust.Font = f9; txtEarnAdjust.TextAlign = HorizontalAlignment.Right; txtEarnAdjust.Name = "txtEarnAdjust"; txtEarnAdjust.TabIndex = 18;
-
-            lblDATxt.Text = "Deduction Adjust :"; lblDATxt.Left = 308; lblDATxt.Top = 18;
-            lblDATxt.Width = 110; lblDATxt.Height = 20; lblDATxt.Font = f9; lblDATxt.AutoSize = false;
-
-            txtDeductAdjust.Left = 420; txtDeductAdjust.Top = 16; txtDeductAdjust.Width = 100; txtDeductAdjust.Height = 20;
-            txtDeductAdjust.Font = f9; txtDeductAdjust.TextAlign = HorizontalAlignment.Right; txtDeductAdjust.Name = "txtDeductAdjust"; txtDeductAdjust.TabIndex = 19;
-
-            grpAdj.Text = "6. Adjustments"; grpAdj.Font = f9b;
-            grpAdj.Location = new Point(548, 334); grpAdj.Size = new Size(528, 46); grpAdj.Name = "grpAdj";
-            grpAdj.Controls.AddRange(new Control[] { lblEATxt, txtEarnAdjust, lblDATxt, txtDeductAdjust });
-
-            // ── grpSummary (top=362 h=134) ────────────────────────────────
-            lblGrossLbl.Text = "Gross Pay :"; lblGrossLbl.Left = 12; lblGrossLbl.Top = 18;
-            lblGrossLbl.Width = 150; lblGrossLbl.Height = 20; lblGrossLbl.Font = f9; lblGrossLbl.AutoSize = false;
-
-            lblGrossPay.Left = 280; lblGrossPay.Top = 18; lblGrossPay.Width = 240; lblGrossPay.Height = 20;
-            lblGrossPay.Font = f10b; lblGrossPay.ForeColor = blue; lblGrossPay.TextAlign = ContentAlignment.MiddleRight;
-            lblGrossPay.Text = "₱0.00"; lblGrossPay.AutoSize = false; lblGrossPay.Name = "lblGrossPay";
-
-            lblTotalLbl.Text = "Total Deductions :"; lblTotalLbl.Left = 12; lblTotalLbl.Top = 42;
-            lblTotalLbl.Width = 150; lblTotalLbl.Height = 20; lblTotalLbl.Font = f9; lblTotalLbl.AutoSize = false;
-
-            lblTotalDed.Left = 280; lblTotalDed.Top = 42; lblTotalDed.Width = 240; lblTotalDed.Height = 20;
-            lblTotalDed.Font = f10b; lblTotalDed.ForeColor = crimson; lblTotalDed.TextAlign = ContentAlignment.MiddleRight;
-            lblTotalDed.Text = "₱0.00"; lblTotalDed.AutoSize = false; lblTotalDed.Name = "lblTotalDed";
-
-            pnlSep.BackColor = silver; pnlSep.Left = 10; pnlSep.Top = 68; pnlSep.Width = 502; pnlSep.Height = 1;
-
-            lblNPLbl.Text = "NET PAY :"; lblNPLbl.Left = 12; lblNPLbl.Top = 74;
-            lblNPLbl.Width = 80; lblNPLbl.Height = 50; lblNPLbl.Font = f9; lblNPLbl.AutoSize = false;
-
-            lblNetPay.Left = 10; lblNetPay.Top = 74; lblNetPay.Width = 502; lblNetPay.Height = 50;
-            lblNetPay.Font = f20b; lblNetPay.ForeColor = dkgreen; lblNetPay.TextAlign = ContentAlignment.MiddleRight;
-            lblNetPay.Text = "₱0.00"; lblNetPay.AutoSize = false; lblNetPay.Name = "lblNetPay";
-
-            grpSummary.Text = "Summary"; grpSummary.Font = f9b;
-            grpSummary.Location = new Point(548, 386); grpSummary.Size = new Size(528, 134); grpSummary.Name = "grpSummary";
-            grpSummary.Controls.AddRange(new Control[] {
-                lblGrossLbl, lblGrossPay, lblTotalLbl, lblTotalDed, pnlSep, lblNPLbl, lblNetPay });
-
-            // ── Buttons (btnY=506) ─────────────────────────────────────────
-            btnCompute.BackColor = blue; btnCompute.FlatStyle = FlatStyle.Flat; btnCompute.FlatAppearance.BorderSize = 0;
-            btnCompute.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold); btnCompute.ForeColor = Color.White;
-            btnCompute.Location = new Point(570, 530); btnCompute.Size = new Size(115, 34);
-            btnCompute.Text = "Compute"; btnCompute.Name = "btnCompute"; btnCompute.Click += btnCompute_Click;
-
-            btnSave.BackColor = Color.FromArgb(40, 167, 69); btnSave.FlatStyle = FlatStyle.Flat; btnSave.FlatAppearance.BorderSize = 0;
-            btnSave.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold); btnSave.ForeColor = Color.White;
-            btnSave.Location = new Point(693, 530); btnSave.Size = new Size(115, 34);
-            btnSave.Text = "Save"; btnSave.Enabled = false; btnSave.Name = "btnSave"; btnSave.Click += btnSave_Click;
-
-            btnExport.BackColor = Color.FromArgb(108, 117, 125); btnExport.FlatStyle = FlatStyle.Flat; btnExport.FlatAppearance.BorderSize = 0;
-            btnExport.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold); btnExport.ForeColor = Color.White;
-            btnExport.Location = new Point(816, 530); btnExport.Size = new Size(115, 34);
-            btnExport.Text = "Export PDF"; btnExport.Enabled = false; btnExport.Name = "btnExport"; btnExport.Click += btnExport_Click;
-
-            btnClose.BackColor = Color.FromArgb(220, 53, 69); btnClose.FlatStyle = FlatStyle.Flat; btnClose.FlatAppearance.BorderSize = 0;
-            btnClose.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold); btnClose.ForeColor = Color.White;
-            btnClose.Location = new Point(939, 530); btnClose.Size = new Size(115, 34);
-            btnClose.Text = "Close"; btnClose.Name = "btnClose"; btnClose.Click += btnClose_Click;
-
-            // ── Form ──────────────────────────────────────────────────────
+            // 
+            // lblWHTax
+            // 
+            lblWHTax.Font = new Font("Segoe UI", 9F);
+            lblWHTax.Location = new Point(12, 90);
+            lblWHTax.Name = "lblWHTax";
+            lblWHTax.Size = new Size(105, 20);
+            lblWHTax.TabIndex = 16;
+            lblWHTax.Text = "Withholding Tax :";
+            // 
+            // txtWithholdingTax
+            // 
+            txtWithholdingTax.Font = new Font("Segoe UI", 9F);
+            txtWithholdingTax.Location = new Point(114, 88);
+            txtWithholdingTax.Name = "txtWithholdingTax";
+            txtWithholdingTax.Size = new Size(100, 23);
+            txtWithholdingTax.TabIndex = 14;
+            txtWithholdingTax.TextAlign = HorizontalAlignment.Right;
+            // 
+            // lblAutoTax
+            // 
+            lblAutoTax.Font = new Font("Segoe UI", 7.5F);
+            lblAutoTax.ForeColor = Color.Gray;
+            lblAutoTax.Location = new Point(221, 90);
+            lblAutoTax.Name = "lblAutoTax";
+            lblAutoTax.Size = new Size(180, 16);
+            lblAutoTax.TabIndex = 17;
+            lblAutoTax.Text = "(auto-computed, editable)";
+            // 
+            // grpLoans
+            // 
+            grpLoans.Controls.Add(lblSLTxt);
+            grpLoans.Controls.Add(txtSSSLoan);
+            grpLoans.Controls.Add(lblSAdjTxt);
+            grpLoans.Controls.Add(txtSSSAdjustment);
+            grpLoans.Controls.Add(lblCATxt);
+            grpLoans.Controls.Add(txtCashAdvance);
+            grpLoans.Controls.Add(lblMLTxt);
+            grpLoans.Controls.Add(txtMealLodging);
+            grpLoans.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            grpLoans.Location = new Point(377, 258);
+            grpLoans.Name = "grpLoans";
+            grpLoans.Size = new Size(439, 70);
+            grpLoans.TabIndex = 7;
+            grpLoans.TabStop = false;
+            grpLoans.Text = "5. Loans & Other Deductions";
+            // 
+            // lblSLTxt
+            // 
+            lblSLTxt.Font = new Font("Segoe UI", 9F);
+            lblSLTxt.Location = new Point(12, 18);
+            lblSLTxt.Name = "lblSLTxt";
+            lblSLTxt.Size = new Size(105, 20);
+            lblSLTxt.TabIndex = 0;
+            lblSLTxt.Text = "SSS Loan :";
+            // 
+            // txtSSSLoan
+            // 
+            txtSSSLoan.Font = new Font("Segoe UI", 9F);
+            txtSSSLoan.Location = new Point(114, 16);
+            txtSSSLoan.Name = "txtSSSLoan";
+            txtSSSLoan.Size = new Size(100, 23);
+            txtSSSLoan.TabIndex = 14;
+            txtSSSLoan.TextAlign = HorizontalAlignment.Right;
+            // 
+            // lblSAdjTxt
+            // 
+            lblSAdjTxt.Font = new Font("Segoe UI", 9F);
+            lblSAdjTxt.Location = new Point(221, 18);
+            lblSAdjTxt.Name = "lblSAdjTxt";
+            lblSAdjTxt.Size = new Size(110, 20);
+            lblSAdjTxt.TabIndex = 15;
+            lblSAdjTxt.Text = "SSS Adjustment :";
+            // 
+            // txtSSSAdjustment
+            // 
+            txtSSSAdjustment.Font = new Font("Segoe UI", 9F);
+            txtSSSAdjustment.Location = new Point(333, 16);
+            txtSSSAdjustment.Name = "txtSSSAdjustment";
+            txtSSSAdjustment.Size = new Size(100, 23);
+            txtSSSAdjustment.TabIndex = 15;
+            txtSSSAdjustment.TextAlign = HorizontalAlignment.Right;
+            // 
+            // lblCATxt
+            // 
+            lblCATxt.Font = new Font("Segoe UI", 9F);
+            lblCATxt.Location = new Point(12, 42);
+            lblCATxt.Name = "lblCATxt";
+            lblCATxt.Size = new Size(105, 20);
+            lblCATxt.TabIndex = 16;
+            lblCATxt.Text = "Cash Advance/Vale :";
+            // 
+            // txtCashAdvance
+            // 
+            txtCashAdvance.Font = new Font("Segoe UI", 9F);
+            txtCashAdvance.Location = new Point(114, 40);
+            txtCashAdvance.Name = "txtCashAdvance";
+            txtCashAdvance.Size = new Size(100, 23);
+            txtCashAdvance.TabIndex = 16;
+            txtCashAdvance.TextAlign = HorizontalAlignment.Right;
+            // 
+            // lblMLTxt
+            // 
+            lblMLTxt.Font = new Font("Segoe UI", 9F);
+            lblMLTxt.Location = new Point(221, 42);
+            lblMLTxt.Name = "lblMLTxt";
+            lblMLTxt.Size = new Size(110, 20);
+            lblMLTxt.TabIndex = 17;
+            lblMLTxt.Text = "Meal & Lodging :";
+            // 
+            // txtMealLodging
+            // 
+            txtMealLodging.Font = new Font("Segoe UI", 9F);
+            txtMealLodging.Location = new Point(333, 40);
+            txtMealLodging.Name = "txtMealLodging";
+            txtMealLodging.Size = new Size(100, 23);
+            txtMealLodging.TabIndex = 17;
+            txtMealLodging.TextAlign = HorizontalAlignment.Right;
+            // 
+            // grpAdj
+            // 
+            grpAdj.Controls.Add(lblEATxt);
+            grpAdj.Controls.Add(txtEarnAdjust);
+            grpAdj.Controls.Add(lblDATxt);
+            grpAdj.Controls.Add(txtDeductAdjust);
+            grpAdj.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            grpAdj.Location = new Point(377, 334);
+            grpAdj.Name = "grpAdj";
+            grpAdj.Size = new Size(439, 46);
+            grpAdj.TabIndex = 8;
+            grpAdj.TabStop = false;
+            grpAdj.Text = "6. Adjustments";
+            // 
+            // lblEATxt
+            // 
+            lblEATxt.Font = new Font("Segoe UI", 9F);
+            lblEATxt.Location = new Point(12, 18);
+            lblEATxt.Name = "lblEATxt";
+            lblEATxt.Size = new Size(105, 20);
+            lblEATxt.TabIndex = 0;
+            lblEATxt.Text = "Earn Adjustment :";
+            // 
+            // txtEarnAdjust
+            // 
+            txtEarnAdjust.Font = new Font("Segoe UI", 9F);
+            txtEarnAdjust.Location = new Point(114, 16);
+            txtEarnAdjust.Name = "txtEarnAdjust";
+            txtEarnAdjust.Size = new Size(100, 23);
+            txtEarnAdjust.TabIndex = 18;
+            txtEarnAdjust.TextAlign = HorizontalAlignment.Right;
+            // 
+            // lblDATxt
+            // 
+            lblDATxt.Font = new Font("Segoe UI", 9F);
+            lblDATxt.Location = new Point(221, 18);
+            lblDATxt.Name = "lblDATxt";
+            lblDATxt.Size = new Size(110, 20);
+            lblDATxt.TabIndex = 19;
+            lblDATxt.Text = "Deduction Adjust :";
+            // 
+            // txtDeductAdjust
+            // 
+            txtDeductAdjust.Font = new Font("Segoe UI", 9F);
+            txtDeductAdjust.Location = new Point(333, 16);
+            txtDeductAdjust.Name = "txtDeductAdjust";
+            txtDeductAdjust.Size = new Size(100, 23);
+            txtDeductAdjust.TabIndex = 19;
+            txtDeductAdjust.TextAlign = HorizontalAlignment.Right;
+            // 
+            // grpSummary
+            // 
+            grpSummary.Controls.Add(lblGrossLbl);
+            grpSummary.Controls.Add(lblGrossPay);
+            grpSummary.Controls.Add(lblTotalLbl);
+            grpSummary.Controls.Add(lblTotalDed);
+            grpSummary.Controls.Add(pnlSep);
+            grpSummary.Controls.Add(lblNPLbl);
+            grpSummary.Controls.Add(lblNetPay);
+            grpSummary.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            grpSummary.Location = new Point(377, 386);
+            grpSummary.Name = "grpSummary";
+            grpSummary.Size = new Size(439, 134);
+            grpSummary.TabIndex = 9;
+            grpSummary.TabStop = false;
+            grpSummary.Text = "Summary";
+            // 
+            // lblGrossLbl
+            // 
+            lblGrossLbl.Font = new Font("Segoe UI", 9F);
+            lblGrossLbl.Location = new Point(12, 18);
+            lblGrossLbl.Name = "lblGrossLbl";
+            lblGrossLbl.Size = new Size(109, 20);
+            lblGrossLbl.TabIndex = 0;
+            lblGrossLbl.Text = "Gross Pay :";
+            // 
+            // lblGrossPay
+            // 
+            lblGrossPay.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblGrossPay.ForeColor = Color.FromArgb(0, 122, 204);
+            lblGrossPay.Location = new Point(280, 18);
+            lblGrossPay.Name = "lblGrossPay";
+            lblGrossPay.Size = new Size(141, 20);
+            lblGrossPay.TabIndex = 1;
+            lblGrossPay.Text = "₱0.00";
+            lblGrossPay.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // lblTotalLbl
+            // 
+            lblTotalLbl.Font = new Font("Segoe UI", 9F);
+            lblTotalLbl.Location = new Point(12, 42);
+            lblTotalLbl.Name = "lblTotalLbl";
+            lblTotalLbl.Size = new Size(109, 20);
+            lblTotalLbl.TabIndex = 2;
+            lblTotalLbl.Text = "Total Deductions :";
+            // 
+            // lblTotalDed
+            // 
+            lblTotalDed.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblTotalDed.ForeColor = Color.Crimson;
+            lblTotalDed.Location = new Point(280, 42);
+            lblTotalDed.Name = "lblTotalDed";
+            lblTotalDed.Size = new Size(141, 20);
+            lblTotalDed.TabIndex = 3;
+            lblTotalDed.Text = "₱0.00";
+            lblTotalDed.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // pnlSep
+            // 
+            pnlSep.BackColor = Color.Silver;
+            pnlSep.Location = new Point(10, 68);
+            pnlSep.Name = "pnlSep";
+            pnlSep.Size = new Size(421, 1);
+            pnlSep.TabIndex = 4;
+            // 
+            // lblNPLbl
+            // 
+            lblNPLbl.Font = new Font("Segoe UI", 9F);
+            lblNPLbl.Location = new Point(12, 74);
+            lblNPLbl.Name = "lblNPLbl";
+            lblNPLbl.Size = new Size(80, 50);
+            lblNPLbl.TabIndex = 5;
+            lblNPLbl.Text = "NET PAY :";
+            // 
+            // lblNetPay
+            // 
+            lblNetPay.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            lblNetPay.ForeColor = Color.FromArgb(0, 150, 80);
+            lblNetPay.Location = new Point(10, 74);
+            lblNetPay.Name = "lblNetPay";
+            lblNetPay.Size = new Size(403, 50);
+            lblNetPay.TabIndex = 6;
+            lblNetPay.Text = "₱0.00";
+            lblNetPay.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // grpRemarks
+            // 
+            grpRemarks.Controls.Add(txtRemarks);
+            grpRemarks.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            grpRemarks.Location = new Point(10, 434);
+            grpRemarks.Name = "grpRemarks";
+            grpRemarks.Size = new Size(359, 86);
+            grpRemarks.TabIndex = 5;
+            grpRemarks.TabStop = false;
+            grpRemarks.Text = "Remarks";
+            // 
+            // txtRemarks
+            // 
+            txtRemarks.Font = new Font("Segoe UI", 9F);
+            txtRemarks.Location = new Point(12, 20);
+            txtRemarks.Multiline = true;
+            txtRemarks.Name = "txtRemarks";
+            txtRemarks.ScrollBars = ScrollBars.Vertical;
+            txtRemarks.Size = new Size(333, 56);
+            txtRemarks.TabIndex = 20;
+            // 
+            // lblRemarks
+            // 
+            lblRemarks.Location = new Point(0, 0);
+            lblRemarks.Name = "lblRemarks";
+            lblRemarks.Size = new Size(0, 0);
+            lblRemarks.TabIndex = 10;
+            // 
+            // btnCompute
+            // 
+            btnCompute.BackColor = Color.FromArgb(0, 122, 204);
+            btnCompute.FlatAppearance.BorderSize = 0;
+            btnCompute.FlatStyle = FlatStyle.Flat;
+            btnCompute.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnCompute.ForeColor = Color.White;
+            btnCompute.Location = new Point(333, 530);
+            btnCompute.Name = "btnCompute";
+            btnCompute.Size = new Size(115, 34);
+            btnCompute.TabIndex = 11;
+            btnCompute.Text = "Compute";
+            btnCompute.UseVisualStyleBackColor = false;
+            btnCompute.Click += btnCompute_Click;
+            // 
+            // btnSave
+            // 
+            btnSave.BackColor = Color.FromArgb(40, 167, 69);
+            btnSave.Enabled = false;
+            btnSave.FlatAppearance.BorderSize = 0;
+            btnSave.FlatStyle = FlatStyle.Flat;
+            btnSave.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnSave.ForeColor = Color.White;
+            btnSave.Location = new Point(456, 530);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(115, 34);
+            btnSave.TabIndex = 12;
+            btnSave.Text = "Save";
+            btnSave.UseVisualStyleBackColor = false;
+            btnSave.Click += btnSave_Click;
+            // 
+            // btnExport
+            // 
+            btnExport.BackColor = Color.FromArgb(108, 117, 125);
+            btnExport.Enabled = false;
+            btnExport.FlatAppearance.BorderSize = 0;
+            btnExport.FlatStyle = FlatStyle.Flat;
+            btnExport.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnExport.ForeColor = Color.White;
+            btnExport.Location = new Point(579, 530);
+            btnExport.Name = "btnExport";
+            btnExport.Size = new Size(115, 34);
+            btnExport.TabIndex = 13;
+            btnExport.Text = "Export PDF";
+            btnExport.UseVisualStyleBackColor = false;
+            btnExport.Click += btnExport_Click;
+            // 
+            // btnClose
+            // 
+            btnClose.BackColor = Color.FromArgb(220, 53, 69);
+            btnClose.FlatAppearance.BorderSize = 0;
+            btnClose.FlatStyle = FlatStyle.Flat;
+            btnClose.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnClose.ForeColor = Color.White;
+            btnClose.Location = new Point(702, 530);
+            btnClose.Name = "btnClose";
+            btnClose.Size = new Size(115, 34);
+            btnClose.TabIndex = 14;
+            btnClose.Text = "Close";
+            btnClose.UseVisualStyleBackColor = false;
+            btnClose.Click += btnClose_Click;
+            // 
+            // lblPeriodFromLbl
+            // 
+            lblPeriodFromLbl.Location = new Point(0, 0);
+            lblPeriodFromLbl.Name = "lblPeriodFromLbl";
+            lblPeriodFromLbl.Size = new Size(100, 23);
+            lblPeriodFromLbl.TabIndex = 0;
+            // 
+            // lblPeriodToLbl
+            // 
+            lblPeriodToLbl.Location = new Point(0, 0);
+            lblPeriodToLbl.Name = "lblPeriodToLbl";
+            lblPeriodToLbl.Size = new Size(100, 23);
+            lblPeriodToLbl.TabIndex = 0;
+            // 
+            // FrmPayrollComputation
+            // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1100, 576);
-            Controls.AddRange(new Control[] {
-                pnlEmp, pnlPeriod,
-                grpBasic, grpPremium, grpOT, grpRemarks,
-                grpGovDed, grpLoans, grpAdj, grpSummary,
-                lblRemarks,
-                btnCompute, btnSave, btnExport, btnClose });
+            ClientSize = new Size(825, 576);
+            Controls.Add(pnlEmp);
+            Controls.Add(pnlPeriod);
+            Controls.Add(grpBasic);
+            Controls.Add(grpPremium);
+            Controls.Add(grpOT);
+            Controls.Add(grpRemarks);
+            Controls.Add(grpGovDed);
+            Controls.Add(grpLoans);
+            Controls.Add(grpAdj);
+            Controls.Add(grpSummary);
+            Controls.Add(lblRemarks);
+            Controls.Add(btnCompute);
+            Controls.Add(btnSave);
+            Controls.Add(btnExport);
+            Controls.Add(btnClose);
             FormBorderStyle = FormBorderStyle.FixedDialog;
-            MaximizeBox = false; MinimizeBox = false;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "FrmPayrollComputation";
             StartPosition = FormStartPosition.CenterParent;
-            Name = "FrmPayrollComputation"; Text = "Payroll Computation";
-
+            Text = "Payroll Computation";
+            pnlEmp.ResumeLayout(false);
+            pnlPeriod.ResumeLayout(false);
+            pnlPeriod.PerformLayout();
+            grpBasic.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)nudDaysPresent).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudOtherEarning).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudAllowanceDays).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudOtherEarning).EndInit();
+            grpPremium.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)nudHolidayHours).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudNDHours).EndInit();
+            grpOT.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)nudRegOTHours).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudRstOTHours).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudHolOTHours).EndInit();
-            pnlEmp.ResumeLayout(false);
-            pnlPeriod.ResumeLayout(false);
-            grpBasic.ResumeLayout(false);
-            grpPremium.ResumeLayout(false);
-            grpOT.ResumeLayout(false);
             grpGovDed.ResumeLayout(false);
+            grpGovDed.PerformLayout();
             grpLoans.ResumeLayout(false);
+            grpLoans.PerformLayout();
             grpAdj.ResumeLayout(false);
+            grpAdj.PerformLayout();
             grpSummary.ResumeLayout(false);
             grpRemarks.ResumeLayout(false);
+            grpRemarks.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -578,5 +1257,6 @@ namespace PayrollPH.Winforms
         private Label lblRegOTPay, lblRstOTPay, lblHolOTPay;
         private Label lblGrossPay, lblTotalDed, lblNetPay, lblRemarks;
         private Button btnCompute, btnSave, btnExport, btnClose, btnResetContributions;
+        private Label lblAutoTax;
     }
 }
