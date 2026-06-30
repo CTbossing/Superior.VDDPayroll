@@ -76,6 +76,7 @@ namespace PayrollPH.Winforms
                                             : txtMiddleName.Text.Trim(),
                     Surname = txtSurname.Text.Trim(),
                     BirthDate = dtpBirthDate.Value.Date,
+                    CompanyName = string.IsNullOrWhiteSpace(txtCompanyName.Text) ? null : txtCompanyName.Text.Trim(),
                     Department = txtDepartment.Text.Trim(),
                     Position = txtPosition.Text.Trim(),
                     EmployeeType = cboEmployeeType.SelectedIndex == 0

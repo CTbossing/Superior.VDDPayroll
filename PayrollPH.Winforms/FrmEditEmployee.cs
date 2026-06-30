@@ -79,6 +79,7 @@ namespace PayrollPH.Winforms
             if (_employee.BirthDate.HasValue)
                 dtpBirthDate.Value = _employee.BirthDate.Value;
 
+            txtCompanyName.Text = _employee.CompanyName ?? string.Empty;
             txtDepartment.Text = _employee.Department;
             txtPosition.Text = _employee.Position;
 
@@ -152,6 +153,7 @@ namespace PayrollPH.Winforms
                                                 : txtMiddleName.Text.Trim();
                 _employee.Surname = txtSurname.Text.Trim();
                 _employee.BirthDate = dtpBirthDate.Value.Date;
+                _employee.CompanyName = string.IsNullOrWhiteSpace(txtCompanyName.Text) ? null : txtCompanyName.Text.Trim();
                 _employee.Department = txtDepartment.Text.Trim();
                 _employee.Position = txtPosition.Text.Trim();
                 _employee.EmployeeType = cboEmployeeType.SelectedIndex == 0

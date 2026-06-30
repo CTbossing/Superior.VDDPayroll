@@ -24,6 +24,7 @@
             pnlHeader = new Panel(); lblHeader = new Label();
             grpPersonal = new GroupBox(); grpEmployment = new GroupBox();
             grpComp = new GroupBox(); grpRemarks = new GroupBox();
+            txtCompanyName = new TextBox();
             txtBankAccount = new TextBox(); txtBranch = new TextBox();
             chkHasSSS = new CheckBox(); chkHasPhilHealth = new CheckBox(); chkHasPagIBIG = new CheckBox();
             nudPhilHealthDefault = new NumericUpDown(); nudPagIBIGDefault = new NumericUpDown();
@@ -57,11 +58,12 @@
             txtSurname.Font = f9; Pos(txtSurname, fx, pad + rh * 2, fw); txtSurname.TabIndex = 7;
             dtpBirthDate.Font = f9; dtpBirthDate.Format = DateTimePickerFormat.Short;
             Pos(dtpBirthDate, fx, pad + rh * 3, fw); dtpBirthDate.TabIndex = 9;
-            txtDepartment.Font = f9; Pos(txtDepartment, fx, pad + rh * 4, fw); txtDepartment.TabIndex = 11;
-            txtPosition.Font = f9; Pos(txtPosition, rFx, pad + rh * 4, rFw); txtPosition.TabIndex = 13;
-            txtBankAccount.Font = f9; Pos(txtBankAccount, fx, pad + rh * 5, fw); txtBankAccount.TabIndex = 15; txtBankAccount.Name = "txtBankAccount";
+            txtCompanyName.Font = f9; Pos(txtCompanyName, fx, pad + rh * 4, fw); txtCompanyName.TabIndex = 10;
+            txtDepartment.Font = f9; Pos(txtDepartment, fx, pad + rh * 5, fw); txtDepartment.TabIndex = 11;
+            txtPosition.Font = f9; Pos(txtPosition, rFx, pad + rh * 5, rFw); txtPosition.TabIndex = 13;
+            txtBankAccount.Font = f9; Pos(txtBankAccount, fx, pad + rh * 6, fw); txtBankAccount.TabIndex = 15; txtBankAccount.Name = "txtBankAccount";
 
-            int grpPH = pad + rh * 5 + ch + 10;
+            int grpPH = pad + rh * 6 + ch + 10;
             grpPersonal.Text = "Personal Information"; grpPersonal.Font = f9b;
             grpPersonal.Location = new System.Drawing.Point(10, 56); grpPersonal.Size = new System.Drawing.Size(597, grpPH);
             grpPersonal.Controls.AddRange(new System.Windows.Forms.Control[]{
@@ -69,8 +71,9 @@
                 Lbl("First Name *",lx,pad+rh), txtFirstName, Lbl("Middle Name",rLx,pad+rh,rLw), txtMiddleName,
                 Lbl("Surname *",lx,pad+rh*2), txtSurname,
                 Lbl("Birth Date",lx,pad+rh*3), dtpBirthDate,
-                Lbl("Department *",lx,pad+rh*4), txtDepartment, Lbl("Position *",rLx,pad+rh*4,rLw), txtPosition,
-                Lbl("Bank Account",lx,pad+rh*5), txtBankAccount,
+                Lbl("Company Name",lx,pad+rh*4), txtCompanyName,
+                Lbl("Department *",lx,pad+rh*5), txtDepartment, Lbl("Position *",rLx,pad+rh*5,rLw), txtPosition,
+                Lbl("Bank Account",lx,pad+rh*6), txtBankAccount,
             });
 
             // ── grpEmployment ─────────────────────────────────────────────
@@ -163,7 +166,7 @@
             ResumeLayout(false);
         }
 
-        private TextBox txtEmployeeNumber, txtFirstName, txtMiddleName, txtSurname, txtDepartment, txtPosition, txtRemarks;
+        private TextBox txtEmployeeNumber, txtFirstName, txtMiddleName, txtSurname, txtCompanyName, txtDepartment, txtPosition, txtRemarks;
         private System.Windows.Forms.TextBox txtBankAccount, txtBranch;
         private System.Windows.Forms.CheckBox chkHasSSS, chkHasPhilHealth, chkHasPagIBIG;
         private System.Windows.Forms.NumericUpDown nudPhilHealthDefault, nudPagIBIGDefault;

@@ -35,6 +35,7 @@
             grpPersonal = new GroupBox();
             grpEmployment = new GroupBox();
             grpComp = new GroupBox();
+            txtCompanyName = new TextBox();
             txtBankAccount = new TextBox(); txtBranchCreate = new TextBox();
             chkHasSSS = new CheckBox(); chkHasPhilHealth = new CheckBox(); chkHasPagIBIG = new CheckBox();
             nudPhilHealthDefault = new NumericUpDown(); nudPagIBIGDefault = new NumericUpDown();
@@ -87,13 +88,16 @@
             Fld(dtpBirthDate, fx, y, fw); dtpBirthDate.TabIndex = 9;
 
             y += rh;
+            txtCompanyName.Font = f9; Fld(txtCompanyName, fx, y, fw); txtCompanyName.TabIndex = 10;
+
+            y += rh;
             Fld(txtDepartment, fx, y, fw); txtDepartment.Font = f9; txtDepartment.TabIndex = 11;
             Fld(txtPosition, rFx, y, rFw); txtPosition.Font = f9; txtPosition.TabIndex = 13;
 
             y += rh;
             txtBankAccount.Font = f9; Fld(txtBankAccount, fx, y, fw); txtBankAccount.TabIndex = 15; txtBankAccount.Name = "txtBankAccount";
 
-            int r0 = pad, grpPH = pad + rh * 5 + ch + 10;
+            int r0 = pad, grpPH = pad + rh * 6 + ch + 10;
             grpPersonal.Text = "Personal Information"; grpPersonal.Font = f9b;
             grpPersonal.Location = new System.Drawing.Point(10, 56);
             grpPersonal.Size = new System.Drawing.Size(597, grpPH);
@@ -103,9 +107,10 @@
                 Lbl("Middle Name",rLx,r0+rh,rLw), txtMiddleName,
                 Lbl("Surname *",lx,r0+rh*2), txtSurname,
                 Lbl("Birth Date",lx,r0+rh*3), dtpBirthDate,
-                Lbl("Department *",lx,r0+rh*4), txtDepartment,
-                Lbl("Position *",rLx,r0+rh*4,rLw), txtPosition,
-                Lbl("Bank Account",lx,r0+rh*5), txtBankAccount,
+                Lbl("Company Name",lx,r0+rh*4), txtCompanyName,
+                Lbl("Department *",lx,r0+rh*5), txtDepartment,
+                Lbl("Position *",rLx,r0+rh*5,rLw), txtPosition,
+                Lbl("Bank Account",lx,r0+rh*6), txtBankAccount,
             });
 
             // ── grpEmployment (2 rows) ────────────────────────────────────
@@ -243,7 +248,7 @@
             ResumeLayout(false);
         }
 
-        private TextBox txtEmployeeNumber, txtFirstName, txtMiddleName, txtSurname, txtDepartment, txtPosition, txtBankAccount, txtBranchCreate;
+        private TextBox txtEmployeeNumber, txtFirstName, txtMiddleName, txtSurname, txtCompanyName, txtDepartment, txtPosition, txtBankAccount, txtBranchCreate;
         private DateTimePicker dtpBirthDate, dtpHireDate;
         private ComboBox cboEmployeeType, cboTaxStatus, cboPayrollType;
         private NumericUpDown nudSalary, nudRatePerDay, nudVL, nudSL, nudAllowance, nudLongevityPay;
