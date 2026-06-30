@@ -270,7 +270,7 @@
             MinimizeBox = false;
             Name = "FrmLogin";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "PayrollPH — Login";
+            Text = "Payroll — Login";
             Load += FrmLogin_Load;
             pnlHeader.ResumeLayout(false);
             pnlCard.ResumeLayout(false);

@@ -258,7 +258,7 @@
             MainMenuStrip = menuStrip1;
             Name = "FrmMain";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "PayrollPH";
+            Text = "Payroll";
             WindowState = FormWindowState.Maximized;
             ((System.ComponentModel.ISupportInitialize)dgvEmployees).EndInit();
             menuStrip1.ResumeLayout(false);

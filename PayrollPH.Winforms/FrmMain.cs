@@ -25,7 +25,7 @@ namespace PayrollPH.Winforms
 
             ApplyRoleVisibility();
 
-            this.Text = $"PayrollPH - {UserSession.UserName} ({UserSession.RoleName})";
+            this.Text = $"Payroll - {UserSession.UserName} ({UserSession.RoleName})";
 
             LoadEmployees();
         }
