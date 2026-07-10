@@ -11,7 +11,6 @@ namespace PayrollPH.Winforms
     public partial class FrmEditEmployee : Form
     {
         private readonly PayrollDbContext _db;
-        private bool _syncing = false; // prevents circular update between salary and rate
         private readonly int _employeeId;
         private readonly EmployeeService _employeeService;
         private Employee _employee;
@@ -120,24 +119,6 @@ namespace PayrollPH.Winforms
             nudPagIBIGDefault.Value = Math.Min(_employee.PagIBIGDefault, nudPagIBIGDefault.Maximum);
 
             txtRemarks.Clear();
-        }
-
-        private void nudSalary_ValueChanged(object sender, EventArgs e)
-        {
-            if (_syncing) return;
-            _syncing = true;
-            if (nudSalary.Value > 0)
-                nudRatePerDay.Value = Math.Round(nudSalary.Value / 22m, 2);
-            _syncing = false;
-        }
-
-        private void nudRatePerDay_ValueChanged(object sender, EventArgs e)
-        {
-            if (_syncing) return;
-            _syncing = true;
-            if (nudRatePerDay.Value > 0)
-                nudSalary.Value = Math.Round(nudRatePerDay.Value * 22m, 2);
-            _syncing = false;
         }
 
         private void btnSave_Click(object sender, EventArgs e)

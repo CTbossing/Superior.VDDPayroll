@@ -213,10 +213,10 @@
             // txtSearch
             // 
             txtSearch.Anchor = AnchorStyles.Right | AnchorStyles.Top;
-            txtSearch.Font = new Font("Segoe UI", 9F);
-            txtSearch.Location = new Point(pnlTop.Width - 382, 13);
+            txtSearch.Font = new Font("Segoe UI", 11F);
+            txtSearch.Location = new Point(pnlTop.Width - 382, 11);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(200, 23);
+            txtSearch.Size = new Size(200, 27);
             txtSearch.TabIndex = 2;
             txtSearch.TextChanged += txtSearch_TextChanged;
             // 

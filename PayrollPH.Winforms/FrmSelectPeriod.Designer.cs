@@ -27,7 +27,7 @@
             pnlHeader.SuspendLayout();
             SuspendLayout();
 
-            var f9 = new System.Drawing.Font("Segoe UI", 9F);
+            var f9 = new System.Drawing.Font("Segoe UI", 11F);
             var f9b = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             var blue = System.Drawing.Color.FromArgb(0, 122, 204);
             int lx = 20, lw = 76, cx = 104, cw = 218, rh = 34;

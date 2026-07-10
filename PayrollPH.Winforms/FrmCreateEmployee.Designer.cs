@@ -126,164 +126,164 @@ namespace PayrollPH.Winforms
             this.grpPersonal.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.grpPersonal.Location = new System.Drawing.Point(10, 56);
             this.grpPersonal.Name = "grpPersonal";
-            this.grpPersonal.Size = new System.Drawing.Size(597, 180);
+            this.grpPersonal.Size = new System.Drawing.Size(597, 254);
             this.grpPersonal.TabIndex = 1;
             this.grpPersonal.TabStop = false;
             this.grpPersonal.Text = "Personal Information";
             //
             // lblEmpNo
             //
-            this.lblEmpNo.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblEmpNo.Location = new System.Drawing.Point(12, 20);
+            this.lblEmpNo.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblEmpNo.Location = new System.Drawing.Point(12, 24);
             this.lblEmpNo.Name = "lblEmpNo";
-            this.lblEmpNo.Size = new System.Drawing.Size(145, 20);
+            this.lblEmpNo.Size = new System.Drawing.Size(145, 27);
             this.lblEmpNo.TabIndex = 0;
             this.lblEmpNo.Text = "Employee No. *";
             //
             // txtEmployeeNumber
             //
             this.txtEmployeeNumber.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.txtEmployeeNumber.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtEmployeeNumber.Location = new System.Drawing.Point(160, 18);
+            this.txtEmployeeNumber.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtEmployeeNumber.Location = new System.Drawing.Point(160, 24);
             this.txtEmployeeNumber.Name = "txtEmployeeNumber";
-            this.txtEmployeeNumber.Size = new System.Drawing.Size(200, 20);
+            this.txtEmployeeNumber.Size = new System.Drawing.Size(200, 27);
             this.txtEmployeeNumber.TabIndex = 1;
             //
             // lblFirst
             //
-            this.lblFirst.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblFirst.Location = new System.Drawing.Point(12, 42);
+            this.lblFirst.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblFirst.Location = new System.Drawing.Point(12, 56);
             this.lblFirst.Name = "lblFirst";
-            this.lblFirst.Size = new System.Drawing.Size(145, 20);
+            this.lblFirst.Size = new System.Drawing.Size(145, 27);
             this.lblFirst.TabIndex = 2;
             this.lblFirst.Text = "First Name *";
             //
             // txtFirstName
             //
-            this.txtFirstName.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtFirstName.Location = new System.Drawing.Point(160, 40);
+            this.txtFirstName.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtFirstName.Location = new System.Drawing.Point(160, 56);
             this.txtFirstName.Name = "txtFirstName";
-            this.txtFirstName.Size = new System.Drawing.Size(200, 20);
+            this.txtFirstName.Size = new System.Drawing.Size(200, 27);
             this.txtFirstName.TabIndex = 3;
             //
             // lblMiddle
             //
-            this.lblMiddle.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblMiddle.Location = new System.Drawing.Point(368, 42);
+            this.lblMiddle.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblMiddle.Location = new System.Drawing.Point(368, 56);
             this.lblMiddle.Name = "lblMiddle";
-            this.lblMiddle.Size = new System.Drawing.Size(100, 20);
+            this.lblMiddle.Size = new System.Drawing.Size(100, 27);
             this.lblMiddle.TabIndex = 4;
             this.lblMiddle.Text = "Middle Name";
             //
             // txtMiddleName
             //
-            this.txtMiddleName.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtMiddleName.Location = new System.Drawing.Point(472, 40);
+            this.txtMiddleName.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtMiddleName.Location = new System.Drawing.Point(472, 56);
             this.txtMiddleName.Name = "txtMiddleName";
-            this.txtMiddleName.Size = new System.Drawing.Size(115, 20);
+            this.txtMiddleName.Size = new System.Drawing.Size(115, 27);
             this.txtMiddleName.TabIndex = 5;
             //
             // lblSurname
             //
-            this.lblSurname.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblSurname.Location = new System.Drawing.Point(12, 64);
+            this.lblSurname.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblSurname.Location = new System.Drawing.Point(12, 88);
             this.lblSurname.Name = "lblSurname";
-            this.lblSurname.Size = new System.Drawing.Size(145, 20);
+            this.lblSurname.Size = new System.Drawing.Size(145, 27);
             this.lblSurname.TabIndex = 6;
             this.lblSurname.Text = "Surname *";
             //
             // txtSurname
             //
-            this.txtSurname.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtSurname.Location = new System.Drawing.Point(160, 62);
+            this.txtSurname.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtSurname.Location = new System.Drawing.Point(160, 88);
             this.txtSurname.Name = "txtSurname";
-            this.txtSurname.Size = new System.Drawing.Size(200, 20);
+            this.txtSurname.Size = new System.Drawing.Size(200, 27);
             this.txtSurname.TabIndex = 7;
             //
             // lblBirth
             //
-            this.lblBirth.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblBirth.Location = new System.Drawing.Point(12, 86);
+            this.lblBirth.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblBirth.Location = new System.Drawing.Point(12, 120);
             this.lblBirth.Name = "lblBirth";
-            this.lblBirth.Size = new System.Drawing.Size(145, 20);
+            this.lblBirth.Size = new System.Drawing.Size(145, 27);
             this.lblBirth.TabIndex = 8;
             this.lblBirth.Text = "Birth Date";
             //
             // dtpBirthDate
             //
-            this.dtpBirthDate.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.dtpBirthDate.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.dtpBirthDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpBirthDate.Location = new System.Drawing.Point(160, 84);
+            this.dtpBirthDate.Location = new System.Drawing.Point(160, 120);
             this.dtpBirthDate.Name = "dtpBirthDate";
-            this.dtpBirthDate.Size = new System.Drawing.Size(200, 23);
+            this.dtpBirthDate.Size = new System.Drawing.Size(200, 27);
             this.dtpBirthDate.TabIndex = 9;
             //
             // lblCompany
             //
-            this.lblCompany.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblCompany.Location = new System.Drawing.Point(12, 108);
+            this.lblCompany.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblCompany.Location = new System.Drawing.Point(12, 152);
             this.lblCompany.Name = "lblCompany";
-            this.lblCompany.Size = new System.Drawing.Size(145, 20);
+            this.lblCompany.Size = new System.Drawing.Size(145, 27);
             this.lblCompany.TabIndex = 10;
             this.lblCompany.Text = "Company Name";
             //
             // txtCompanyName
             //
-            this.txtCompanyName.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtCompanyName.Location = new System.Drawing.Point(160, 106);
+            this.txtCompanyName.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtCompanyName.Location = new System.Drawing.Point(160, 152);
             this.txtCompanyName.Name = "txtCompanyName";
-            this.txtCompanyName.Size = new System.Drawing.Size(200, 20);
+            this.txtCompanyName.Size = new System.Drawing.Size(200, 27);
             this.txtCompanyName.TabIndex = 11;
             //
             // lblDept
             //
-            this.lblDept.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblDept.Location = new System.Drawing.Point(12, 130);
+            this.lblDept.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblDept.Location = new System.Drawing.Point(12, 184);
             this.lblDept.Name = "lblDept";
-            this.lblDept.Size = new System.Drawing.Size(145, 20);
+            this.lblDept.Size = new System.Drawing.Size(145, 27);
             this.lblDept.TabIndex = 12;
             this.lblDept.Text = "Department *";
             //
             // txtDepartment
             //
-            this.txtDepartment.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtDepartment.Location = new System.Drawing.Point(160, 128);
+            this.txtDepartment.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtDepartment.Location = new System.Drawing.Point(160, 184);
             this.txtDepartment.Name = "txtDepartment";
-            this.txtDepartment.Size = new System.Drawing.Size(200, 20);
+            this.txtDepartment.Size = new System.Drawing.Size(200, 27);
             this.txtDepartment.TabIndex = 13;
             //
             // lblPos
             //
-            this.lblPos.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblPos.Location = new System.Drawing.Point(368, 130);
+            this.lblPos.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblPos.Location = new System.Drawing.Point(368, 184);
             this.lblPos.Name = "lblPos";
-            this.lblPos.Size = new System.Drawing.Size(100, 20);
+            this.lblPos.Size = new System.Drawing.Size(100, 27);
             this.lblPos.TabIndex = 14;
             this.lblPos.Text = "Position *";
             //
             // txtPosition
             //
-            this.txtPosition.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtPosition.Location = new System.Drawing.Point(472, 128);
+            this.txtPosition.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtPosition.Location = new System.Drawing.Point(472, 184);
             this.txtPosition.Name = "txtPosition";
-            this.txtPosition.Size = new System.Drawing.Size(115, 20);
+            this.txtPosition.Size = new System.Drawing.Size(115, 27);
             this.txtPosition.TabIndex = 15;
             //
             // lblBankAccount
             //
-            this.lblBankAccount.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblBankAccount.Location = new System.Drawing.Point(12, 152);
+            this.lblBankAccount.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblBankAccount.Location = new System.Drawing.Point(12, 216);
             this.lblBankAccount.Name = "lblBankAccount";
-            this.lblBankAccount.Size = new System.Drawing.Size(145, 20);
+            this.lblBankAccount.Size = new System.Drawing.Size(145, 27);
             this.lblBankAccount.TabIndex = 16;
             this.lblBankAccount.Text = "Bank Account";
             //
             // txtBankAccount
             //
-            this.txtBankAccount.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtBankAccount.Location = new System.Drawing.Point(160, 150);
+            this.txtBankAccount.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtBankAccount.Location = new System.Drawing.Point(160, 216);
             this.txtBankAccount.Name = "txtBankAccount";
-            this.txtBankAccount.Size = new System.Drawing.Size(200, 20);
+            this.txtBankAccount.Size = new System.Drawing.Size(200, 27);
             this.txtBankAccount.TabIndex = 17;
             //
             // grpEmployment
@@ -300,109 +300,109 @@ namespace PayrollPH.Winforms
             this.grpEmployment.Controls.Add(this.txtBranchCreate);
             this.grpEmployment.Controls.Add(this.lblNote);
             this.grpEmployment.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.grpEmployment.Location = new System.Drawing.Point(10, 242);
+            this.grpEmployment.Location = new System.Drawing.Point(10, 318);
             this.grpEmployment.Name = "grpEmployment";
-            this.grpEmployment.Size = new System.Drawing.Size(597, 110);
+            this.grpEmployment.Size = new System.Drawing.Size(597, 152);
             this.grpEmployment.TabIndex = 2;
             this.grpEmployment.TabStop = false;
             this.grpEmployment.Text = "Employment Details";
             //
             // lblType
             //
-            this.lblType.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblType.Location = new System.Drawing.Point(12, 20);
+            this.lblType.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblType.Location = new System.Drawing.Point(12, 24);
             this.lblType.Name = "lblType";
-            this.lblType.Size = new System.Drawing.Size(145, 20);
+            this.lblType.Size = new System.Drawing.Size(145, 27);
             this.lblType.TabIndex = 0;
             this.lblType.Text = "Employee Type *";
             //
             // cboEmployeeType
             //
             this.cboEmployeeType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboEmployeeType.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.cboEmployeeType.Location = new System.Drawing.Point(160, 18);
+            this.cboEmployeeType.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.cboEmployeeType.Location = new System.Drawing.Point(160, 24);
             this.cboEmployeeType.Name = "cboEmployeeType";
-            this.cboEmployeeType.Size = new System.Drawing.Size(200, 23);
+            this.cboEmployeeType.Size = new System.Drawing.Size(200, 28);
             this.cboEmployeeType.TabIndex = 1;
             //
             // lblTax
             //
-            this.lblTax.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblTax.Location = new System.Drawing.Point(368, 20);
+            this.lblTax.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblTax.Location = new System.Drawing.Point(368, 24);
             this.lblTax.Name = "lblTax";
-            this.lblTax.Size = new System.Drawing.Size(100, 20);
+            this.lblTax.Size = new System.Drawing.Size(100, 27);
             this.lblTax.TabIndex = 2;
             this.lblTax.Text = "Tax Status *";
             //
             // cboTaxStatus
             //
             this.cboTaxStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboTaxStatus.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.cboTaxStatus.Location = new System.Drawing.Point(472, 18);
+            this.cboTaxStatus.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.cboTaxStatus.Location = new System.Drawing.Point(472, 24);
             this.cboTaxStatus.Name = "cboTaxStatus";
-            this.cboTaxStatus.Size = new System.Drawing.Size(115, 23);
+            this.cboTaxStatus.Size = new System.Drawing.Size(115, 28);
             this.cboTaxStatus.TabIndex = 3;
             //
             // lblPayrollType
             //
-            this.lblPayrollType.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblPayrollType.Location = new System.Drawing.Point(12, 42);
+            this.lblPayrollType.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblPayrollType.Location = new System.Drawing.Point(12, 56);
             this.lblPayrollType.Name = "lblPayrollType";
-            this.lblPayrollType.Size = new System.Drawing.Size(145, 20);
+            this.lblPayrollType.Size = new System.Drawing.Size(145, 27);
             this.lblPayrollType.TabIndex = 4;
             this.lblPayrollType.Text = "Payroll Type *";
             //
             // cboPayrollType
             //
             this.cboPayrollType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboPayrollType.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.cboPayrollType.Location = new System.Drawing.Point(160, 40);
+            this.cboPayrollType.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.cboPayrollType.Location = new System.Drawing.Point(160, 56);
             this.cboPayrollType.Name = "cboPayrollType";
-            this.cboPayrollType.Size = new System.Drawing.Size(200, 23);
+            this.cboPayrollType.Size = new System.Drawing.Size(200, 28);
             this.cboPayrollType.TabIndex = 5;
             //
             // lblHireDate
             //
-            this.lblHireDate.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblHireDate.Location = new System.Drawing.Point(368, 42);
+            this.lblHireDate.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblHireDate.Location = new System.Drawing.Point(368, 56);
             this.lblHireDate.Name = "lblHireDate";
-            this.lblHireDate.Size = new System.Drawing.Size(100, 20);
+            this.lblHireDate.Size = new System.Drawing.Size(100, 27);
             this.lblHireDate.TabIndex = 6;
             this.lblHireDate.Text = "Hire Date *";
             //
             // dtpHireDate
             //
-            this.dtpHireDate.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.dtpHireDate.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.dtpHireDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpHireDate.Location = new System.Drawing.Point(472, 40);
+            this.dtpHireDate.Location = new System.Drawing.Point(472, 56);
             this.dtpHireDate.Name = "dtpHireDate";
-            this.dtpHireDate.Size = new System.Drawing.Size(115, 23);
+            this.dtpHireDate.Size = new System.Drawing.Size(115, 27);
             this.dtpHireDate.TabIndex = 7;
             //
             // lblBranch
             //
-            this.lblBranch.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblBranch.Location = new System.Drawing.Point(12, 64);
+            this.lblBranch.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblBranch.Location = new System.Drawing.Point(12, 88);
             this.lblBranch.Name = "lblBranch";
-            this.lblBranch.Size = new System.Drawing.Size(145, 20);
+            this.lblBranch.Size = new System.Drawing.Size(145, 27);
             this.lblBranch.TabIndex = 8;
             this.lblBranch.Text = "Branch";
             //
             // txtBranchCreate
             //
-            this.txtBranchCreate.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtBranchCreate.Location = new System.Drawing.Point(160, 62);
+            this.txtBranchCreate.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtBranchCreate.Location = new System.Drawing.Point(160, 88);
             this.txtBranchCreate.Name = "txtBranchCreate";
-            this.txtBranchCreate.Size = new System.Drawing.Size(200, 20);
+            this.txtBranchCreate.Size = new System.Drawing.Size(200, 27);
             this.txtBranchCreate.TabIndex = 9;
             //
             // lblNote
             //
-            this.lblNote.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Italic);
+            this.lblNote.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic);
             this.lblNote.ForeColor = System.Drawing.Color.Gray;
-            this.lblNote.Location = new System.Drawing.Point(12, 86);
+            this.lblNote.Location = new System.Drawing.Point(12, 122);
             this.lblNote.Name = "lblNote";
-            this.lblNote.Size = new System.Drawing.Size(560, 16);
+            this.lblNote.Size = new System.Drawing.Size(575, 20);
             this.lblNote.TabIndex = 10;
             this.lblNote.Text = "Status defaults to Active. Longevity pay activates after 2 years of employment.";
             //
@@ -431,143 +431,142 @@ namespace PayrollPH.Winforms
             this.grpComp.Controls.Add(this.nudPagIBIGDefault);
             this.grpComp.Controls.Add(this.lblReq);
             this.grpComp.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.grpComp.Location = new System.Drawing.Point(10, 358);
+            this.grpComp.Location = new System.Drawing.Point(10, 478);
             this.grpComp.Name = "grpComp";
-            this.grpComp.Size = new System.Drawing.Size(597, 176);
+            this.grpComp.Size = new System.Drawing.Size(597, 248);
             this.grpComp.TabIndex = 3;
             this.grpComp.TabStop = false;
             this.grpComp.Text = "Compensation & Leave Credits";
             //
             // lblSal
             //
-            this.lblSal.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblSal.Location = new System.Drawing.Point(12, 20);
+            this.lblSal.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblSal.Location = new System.Drawing.Point(12, 24);
             this.lblSal.Name = "lblSal";
-            this.lblSal.Size = new System.Drawing.Size(145, 20);
+            this.lblSal.Size = new System.Drawing.Size(145, 27);
             this.lblSal.TabIndex = 0;
             this.lblSal.Text = "Monthly Salary *";
             //
             // nudSalary
             //
             this.nudSalary.DecimalPlaces = 2;
-            this.nudSalary.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.nudSalary.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.nudSalary.Increment = new decimal(new int[] { 500, 0, 0, 0 });
-            this.nudSalary.Location = new System.Drawing.Point(160, 18);
+            this.nudSalary.Location = new System.Drawing.Point(160, 24);
             this.nudSalary.Name = "nudSalary";
-            this.nudSalary.Size = new System.Drawing.Size(200, 23);
+            this.nudSalary.Size = new System.Drawing.Size(200, 27);
             this.nudSalary.TabIndex = 1;
             this.nudSalary.ThousandsSeparator = true;
-            this.nudSalary.ValueChanged += new System.EventHandler(this.nudSalary_ValueChanged);
             //
             // lblAutoCalc
             //
-            this.lblAutoCalc.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Italic);
+            this.lblAutoCalc.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic);
             this.lblAutoCalc.ForeColor = System.Drawing.Color.Gray;
-            this.lblAutoCalc.Location = new System.Drawing.Point(364, 21);
+            this.lblAutoCalc.Location = new System.Drawing.Point(366, 28);
             this.lblAutoCalc.Name = "lblAutoCalc";
-            this.lblAutoCalc.Size = new System.Drawing.Size(90, 20);
+            this.lblAutoCalc.Size = new System.Drawing.Size(100, 20);
             this.lblAutoCalc.TabIndex = 2;
-            this.lblAutoCalc.Text = "(auto ÷22)";
+            this.lblAutoCalc.Text = "";
             //
             // lblRate
             //
-            this.lblRate.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblRate.Location = new System.Drawing.Point(12, 42);
+            this.lblRate.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblRate.Location = new System.Drawing.Point(12, 56);
             this.lblRate.Name = "lblRate";
-            this.lblRate.Size = new System.Drawing.Size(145, 20);
+            this.lblRate.Size = new System.Drawing.Size(145, 27);
             this.lblRate.TabIndex = 3;
             this.lblRate.Text = "Rate Per Day *";
             //
             // nudRatePerDay
             //
             this.nudRatePerDay.DecimalPlaces = 2;
-            this.nudRatePerDay.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.nudRatePerDay.Location = new System.Drawing.Point(160, 40);
+            this.nudRatePerDay.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.nudRatePerDay.Location = new System.Drawing.Point(160, 56);
             this.nudRatePerDay.Name = "nudRatePerDay";
-            this.nudRatePerDay.Size = new System.Drawing.Size(200, 23);
+            this.nudRatePerDay.Size = new System.Drawing.Size(200, 27);
             this.nudRatePerDay.TabIndex = 4;
             this.nudRatePerDay.ThousandsSeparator = true;
             //
             // lblVL
             //
-            this.lblVL.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblVL.Location = new System.Drawing.Point(12, 64);
+            this.lblVL.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblVL.Location = new System.Drawing.Point(12, 88);
             this.lblVL.Name = "lblVL";
-            this.lblVL.Size = new System.Drawing.Size(145, 20);
+            this.lblVL.Size = new System.Drawing.Size(145, 27);
             this.lblVL.TabIndex = 5;
             this.lblVL.Text = "VL Credits";
             //
             // nudVL
             //
             this.nudVL.DecimalPlaces = 2;
-            this.nudVL.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.nudVL.Location = new System.Drawing.Point(160, 62);
+            this.nudVL.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.nudVL.Location = new System.Drawing.Point(160, 88);
             this.nudVL.Name = "nudVL";
-            this.nudVL.Size = new System.Drawing.Size(200, 23);
+            this.nudVL.Size = new System.Drawing.Size(200, 27);
             this.nudVL.TabIndex = 6;
             //
             // lblSL
             //
-            this.lblSL.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblSL.Location = new System.Drawing.Point(368, 64);
+            this.lblSL.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblSL.Location = new System.Drawing.Point(368, 88);
             this.lblSL.Name = "lblSL";
-            this.lblSL.Size = new System.Drawing.Size(100, 20);
+            this.lblSL.Size = new System.Drawing.Size(100, 27);
             this.lblSL.TabIndex = 7;
             this.lblSL.Text = "SL Credits";
             //
             // nudSL
             //
             this.nudSL.DecimalPlaces = 2;
-            this.nudSL.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.nudSL.Location = new System.Drawing.Point(472, 62);
+            this.nudSL.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.nudSL.Location = new System.Drawing.Point(472, 88);
             this.nudSL.Name = "nudSL";
-            this.nudSL.Size = new System.Drawing.Size(115, 23);
+            this.nudSL.Size = new System.Drawing.Size(115, 27);
             this.nudSL.TabIndex = 8;
             //
             // lblAllow
             //
-            this.lblAllow.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblAllow.Location = new System.Drawing.Point(12, 86);
+            this.lblAllow.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblAllow.Location = new System.Drawing.Point(12, 120);
             this.lblAllow.Name = "lblAllow";
-            this.lblAllow.Size = new System.Drawing.Size(145, 20);
+            this.lblAllow.Size = new System.Drawing.Size(145, 27);
             this.lblAllow.TabIndex = 9;
             this.lblAllow.Text = "Daily Allow. Rate";
             //
             // nudAllowance
             //
             this.nudAllowance.DecimalPlaces = 2;
-            this.nudAllowance.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.nudAllowance.Location = new System.Drawing.Point(160, 84);
+            this.nudAllowance.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.nudAllowance.Location = new System.Drawing.Point(160, 120);
             this.nudAllowance.Name = "nudAllowance";
-            this.nudAllowance.Size = new System.Drawing.Size(200, 23);
+            this.nudAllowance.Size = new System.Drawing.Size(200, 27);
             this.nudAllowance.TabIndex = 10;
             this.nudAllowance.ThousandsSeparator = true;
             //
             // lblLongevity
             //
-            this.lblLongevity.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblLongevity.Location = new System.Drawing.Point(368, 86);
+            this.lblLongevity.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblLongevity.Location = new System.Drawing.Point(368, 120);
             this.lblLongevity.Name = "lblLongevity";
-            this.lblLongevity.Size = new System.Drawing.Size(100, 20);
+            this.lblLongevity.Size = new System.Drawing.Size(100, 27);
             this.lblLongevity.TabIndex = 11;
             this.lblLongevity.Text = "Longevity Pay";
             //
             // nudLongevityPay
             //
             this.nudLongevityPay.DecimalPlaces = 2;
-            this.nudLongevityPay.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.nudLongevityPay.Location = new System.Drawing.Point(472, 84);
+            this.nudLongevityPay.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.nudLongevityPay.Location = new System.Drawing.Point(472, 120);
             this.nudLongevityPay.Name = "nudLongevityPay";
-            this.nudLongevityPay.Size = new System.Drawing.Size(115, 23);
+            this.nudLongevityPay.Size = new System.Drawing.Size(115, 27);
             this.nudLongevityPay.TabIndex = 12;
             this.nudLongevityPay.ThousandsSeparator = true;
             //
             // lblGovBenefits
             //
-            this.lblGovBenefits.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblGovBenefits.Location = new System.Drawing.Point(12, 108);
+            this.lblGovBenefits.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblGovBenefits.Location = new System.Drawing.Point(12, 152);
             this.lblGovBenefits.Name = "lblGovBenefits";
-            this.lblGovBenefits.Size = new System.Drawing.Size(145, 20);
+            this.lblGovBenefits.Size = new System.Drawing.Size(145, 27);
             this.lblGovBenefits.TabIndex = 13;
             this.lblGovBenefits.Text = "Gov. Benefits";
             //
@@ -575,10 +574,10 @@ namespace PayrollPH.Winforms
             //
             this.chkHasSSS.Checked = true;
             this.chkHasSSS.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkHasSSS.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.chkHasSSS.Location = new System.Drawing.Point(160, 106);
+            this.chkHasSSS.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.chkHasSSS.Location = new System.Drawing.Point(160, 154);
             this.chkHasSSS.Name = "chkHasSSS";
-            this.chkHasSSS.Size = new System.Drawing.Size(60, 20);
+            this.chkHasSSS.Size = new System.Drawing.Size(60, 24);
             this.chkHasSSS.TabIndex = 14;
             this.chkHasSSS.Text = "SSS";
             //
@@ -586,10 +585,10 @@ namespace PayrollPH.Winforms
             //
             this.chkHasPhilHealth.Checked = true;
             this.chkHasPhilHealth.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkHasPhilHealth.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.chkHasPhilHealth.Location = new System.Drawing.Point(225, 106);
+            this.chkHasPhilHealth.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.chkHasPhilHealth.Location = new System.Drawing.Point(230, 154);
             this.chkHasPhilHealth.Name = "chkHasPhilHealth";
-            this.chkHasPhilHealth.Size = new System.Drawing.Size(95, 20);
+            this.chkHasPhilHealth.Size = new System.Drawing.Size(100, 24);
             this.chkHasPhilHealth.TabIndex = 15;
             this.chkHasPhilHealth.Text = "PhilHealth";
             //
@@ -597,62 +596,62 @@ namespace PayrollPH.Winforms
             //
             this.chkHasPagIBIG.Checked = true;
             this.chkHasPagIBIG.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkHasPagIBIG.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.chkHasPagIBIG.Location = new System.Drawing.Point(325, 106);
+            this.chkHasPagIBIG.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.chkHasPagIBIG.Location = new System.Drawing.Point(340, 154);
             this.chkHasPagIBIG.Name = "chkHasPagIBIG";
-            this.chkHasPagIBIG.Size = new System.Drawing.Size(90, 20);
+            this.chkHasPagIBIG.Size = new System.Drawing.Size(95, 24);
             this.chkHasPagIBIG.TabIndex = 16;
             this.chkHasPagIBIG.Text = "Pag-IBIG";
             //
             // lblPhilHealthDef
             //
-            this.lblPhilHealthDef.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblPhilHealthDef.Location = new System.Drawing.Point(12, 130);
+            this.lblPhilHealthDef.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblPhilHealthDef.Location = new System.Drawing.Point(12, 184);
             this.lblPhilHealthDef.Name = "lblPhilHealthDef";
-            this.lblPhilHealthDef.Size = new System.Drawing.Size(145, 20);
+            this.lblPhilHealthDef.Size = new System.Drawing.Size(145, 27);
             this.lblPhilHealthDef.TabIndex = 17;
             this.lblPhilHealthDef.Text = "PhilHealth Default";
             //
             // nudPhilHealthDefault
             //
             this.nudPhilHealthDefault.DecimalPlaces = 2;
-            this.nudPhilHealthDefault.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.nudPhilHealthDefault.Location = new System.Drawing.Point(160, 128);
+            this.nudPhilHealthDefault.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.nudPhilHealthDefault.Location = new System.Drawing.Point(160, 184);
             this.nudPhilHealthDefault.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             this.nudPhilHealthDefault.Name = "nudPhilHealthDefault";
-            this.nudPhilHealthDefault.Size = new System.Drawing.Size(200, 23);
+            this.nudPhilHealthDefault.Size = new System.Drawing.Size(200, 27);
             this.nudPhilHealthDefault.TabIndex = 18;
             this.nudPhilHealthDefault.ThousandsSeparator = true;
             //
             // lblPagIBIGDef
             //
-            this.lblPagIBIGDef.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblPagIBIGDef.Location = new System.Drawing.Point(368, 130);
+            this.lblPagIBIGDef.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblPagIBIGDef.Location = new System.Drawing.Point(368, 184);
             this.lblPagIBIGDef.Name = "lblPagIBIGDef";
-            this.lblPagIBIGDef.Size = new System.Drawing.Size(100, 20);
+            this.lblPagIBIGDef.Size = new System.Drawing.Size(100, 27);
             this.lblPagIBIGDef.TabIndex = 19;
             this.lblPagIBIGDef.Text = "Pag-IBIG Default";
             //
             // nudPagIBIGDefault
             //
             this.nudPagIBIGDefault.DecimalPlaces = 2;
-            this.nudPagIBIGDefault.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.nudPagIBIGDefault.Location = new System.Drawing.Point(472, 128);
+            this.nudPagIBIGDefault.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.nudPagIBIGDefault.Location = new System.Drawing.Point(472, 184);
             this.nudPagIBIGDefault.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             this.nudPagIBIGDefault.Name = "nudPagIBIGDefault";
-            this.nudPagIBIGDefault.Size = new System.Drawing.Size(115, 23);
+            this.nudPagIBIGDefault.Size = new System.Drawing.Size(115, 27);
             this.nudPagIBIGDefault.TabIndex = 20;
             this.nudPagIBIGDefault.ThousandsSeparator = true;
             //
             // lblReq
             //
-            this.lblReq.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Italic);
+            this.lblReq.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic);
             this.lblReq.ForeColor = System.Drawing.Color.Gray;
-            this.lblReq.Location = new System.Drawing.Point(12, 152);
+            this.lblReq.Location = new System.Drawing.Point(12, 216);
             this.lblReq.Name = "lblReq";
-            this.lblReq.Size = new System.Drawing.Size(560, 16);
+            this.lblReq.Size = new System.Drawing.Size(575, 20);
             this.lblReq.TabIndex = 21;
-            this.lblReq.Text = "* Required  |  Rate Per Day auto-calculated from Monthly Salary ÷ 22";
+            this.lblReq.Text = "* Required";
             //
             // btnSave
             //
@@ -661,9 +660,9 @@ namespace PayrollPH.Winforms
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(372, 542);
+            this.btnSave.Location = new System.Drawing.Point(372, 734);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(130, 30);
+            this.btnSave.Size = new System.Drawing.Size(130, 32);
             this.btnSave.TabIndex = 4;
             this.btnSave.Text = "Save Employee";
             this.btnSave.UseVisualStyleBackColor = false;
@@ -676,9 +675,9 @@ namespace PayrollPH.Winforms
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnCancel.ForeColor = System.Drawing.Color.White;
-            this.btnCancel.Location = new System.Drawing.Point(510, 542);
+            this.btnCancel.Location = new System.Drawing.Point(510, 734);
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(97, 30);
+            this.btnCancel.Size = new System.Drawing.Size(97, 32);
             this.btnCancel.TabIndex = 5;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = false;
@@ -688,7 +687,7 @@ namespace PayrollPH.Winforms
             //
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(620, 582);
+            this.ClientSize = new System.Drawing.Size(620, 778);
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.grpPersonal);
             this.Controls.Add(this.grpEmployment);

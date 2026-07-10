@@ -53,6 +53,7 @@ namespace PayrollPH.Winforms
             txtPosition.Text = _employee.Position;
             txtEmployeeType.Text = _employee.EmployeeType.ToString();
             txtTaxStatus.Text = _employee.TaxStatus;
+            txtHireDate.Text = _employee.HireDate == default ? "" : _employee.HireDate.ToString("yyyy-MM-dd");
             txtSalary.Text = _employee.MonthlyBasicSalary.ToString("N2");
             txtRatePerDay.Text = _employee.RatePerDay.ToString("N2");
             txtVLCredit.Text = _employee.VLCredit.ToString("N2");

@@ -89,7 +89,7 @@
             txtCurrentPassword.Top = 62;
             txtCurrentPassword.Width = 358;
             txtCurrentPassword.Height = 28;
-            txtCurrentPassword.Font = new System.Drawing.Font("Segoe UI", 10f);
+            txtCurrentPassword.Font = new System.Drawing.Font("Segoe UI", 11f);
             txtCurrentPassword.PasswordChar = '*';
             txtCurrentPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             txtCurrentPassword.Name = "txtCurrentPassword";
@@ -107,7 +107,7 @@
             txtNewPassword.Top = 120;
             txtNewPassword.Width = 358;
             txtNewPassword.Height = 28;
-            txtNewPassword.Font = new System.Drawing.Font("Segoe UI", 10f);
+            txtNewPassword.Font = new System.Drawing.Font("Segoe UI", 11f);
             txtNewPassword.PasswordChar = '*';
             txtNewPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             txtNewPassword.Name = "txtNewPassword";
@@ -125,7 +125,7 @@
             txtConfirmPassword.Top = 178;
             txtConfirmPassword.Width = 358;
             txtConfirmPassword.Height = 28;
-            txtConfirmPassword.Font = new System.Drawing.Font("Segoe UI", 10f);
+            txtConfirmPassword.Font = new System.Drawing.Font("Segoe UI", 11f);
             txtConfirmPassword.PasswordChar = '*';
             txtConfirmPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             txtConfirmPassword.Name = "txtConfirmPassword";

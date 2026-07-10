@@ -54,13 +54,6 @@ namespace PayrollPH.Winforms
             nudSL.Maximum = 999;
         }
 
-        private void nudSalary_ValueChanged(object sender, EventArgs e)
-        {
-            // Auto-compute Rate Per Day (Monthly / 22 working days)
-            if (nudSalary.Value > 0)
-                nudRatePerDay.Value = Math.Round(nudSalary.Value / 22m, 2);
-        }
-
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!ValidateInputs()) return;

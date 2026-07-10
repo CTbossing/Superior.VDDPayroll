@@ -39,7 +39,7 @@
             // txtUserName
             // 
             txtUserName.BorderStyle = BorderStyle.FixedSingle;
-            txtUserName.Font = new Font("Segoe UI", 10F);
+            txtUserName.Font = new Font("Segoe UI", 11F);
             txtUserName.Location = new Point(31, 120);
             txtUserName.Margin = new Padding(4, 5, 4, 5);
             txtUserName.Name = "txtUserName";
@@ -50,7 +50,7 @@
             // txtPassword
             // 
             txtPassword.BorderStyle = BorderStyle.FixedSingle;
-            txtPassword.Font = new Font("Segoe UI", 10F);
+            txtPassword.Font = new Font("Segoe UI", 11F);
             txtPassword.Location = new Point(31, 217);
             txtPassword.Margin = new Padding(4, 5, 4, 5);
             txtPassword.Name = "txtPassword";

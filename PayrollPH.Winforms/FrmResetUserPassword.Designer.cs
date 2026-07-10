@@ -73,7 +73,7 @@
             // cboUsers
             // 
             cboUsers.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboUsers.Font = new Font("Segoe UI", 10F);
+            cboUsers.Font = new Font("Segoe UI", 11F);
             cboUsers.Location = new Point(16, 38);
             cboUsers.Name = "cboUsers";
             cboUsers.Size = new Size(358, 25);
