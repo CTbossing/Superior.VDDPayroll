@@ -719,7 +719,7 @@ namespace PayrollPH.Winforms
             grpGovDed.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             grpGovDed.Location = new Point(377, 134);
             grpGovDed.Name = "grpGovDed";
-            grpGovDed.Size = new Size(439, 118);
+            grpGovDed.Size = new Size(473, 118);
             grpGovDed.TabIndex = 6;
             grpGovDed.TabStop = false;
             grpGovDed.Text = "4. Government Deductions";
@@ -736,7 +736,7 @@ namespace PayrollPH.Winforms
             // txtSSS
             // 
             txtSSS.Font = new Font("Segoe UI", 9F);
-            txtSSS.Location = new Point(114, 16);
+            txtSSS.Location = new Point(139, 16);
             txtSSS.Name = "txtSSS";
             txtSSS.Size = new Size(100, 23);
             txtSSS.TabIndex = 10;
@@ -745,7 +745,7 @@ namespace PayrollPH.Winforms
             // lblRefLbl
             // 
             lblRefLbl.Font = new Font("Segoe UI", 9F);
-            lblRefLbl.Location = new Point(221, 18);
+            lblRefLbl.Location = new Point(246, 18);
             lblRefLbl.Name = "lblRefLbl";
             lblRefLbl.Size = new Size(110, 20);
             lblRefLbl.TabIndex = 11;
@@ -754,7 +754,7 @@ namespace PayrollPH.Winforms
             // txtSSSRefund
             // 
             txtSSSRefund.Font = new Font("Segoe UI", 9F);
-            txtSSSRefund.Location = new Point(333, 16);
+            txtSSSRefund.Location = new Point(358, 16);
             txtSSSRefund.Name = "txtSSSRefund";
             txtSSSRefund.Size = new Size(100, 23);
             txtSSSRefund.TabIndex = 11;
@@ -772,7 +772,7 @@ namespace PayrollPH.Winforms
             // txtPhilHealth
             // 
             txtPhilHealth.Font = new Font("Segoe UI", 9F);
-            txtPhilHealth.Location = new Point(114, 40);
+            txtPhilHealth.Location = new Point(139, 40);
             txtPhilHealth.Name = "txtPhilHealth";
             txtPhilHealth.Size = new Size(100, 23);
             txtPhilHealth.TabIndex = 12;
@@ -782,7 +782,7 @@ namespace PayrollPH.Winforms
             // 
             lblRefNote.Font = new Font("Segoe UI", 8F);
             lblRefNote.ForeColor = Color.Gray;
-            lblRefNote.Location = new Point(221, 42);
+            lblRefNote.Location = new Point(246, 42);
             lblRefNote.Name = "lblRefNote";
             lblRefNote.Size = new Size(130, 16);
             lblRefNote.TabIndex = 13;
@@ -800,7 +800,7 @@ namespace PayrollPH.Winforms
             // txtPagIBIG
             // 
             txtPagIBIG.Font = new Font("Segoe UI", 9F);
-            txtPagIBIG.Location = new Point(114, 64);
+            txtPagIBIG.Location = new Point(139, 64);
             txtPagIBIG.Name = "txtPagIBIG";
             txtPagIBIG.Size = new Size(100, 23);
             txtPagIBIG.TabIndex = 13;
@@ -811,7 +811,7 @@ namespace PayrollPH.Winforms
             btnResetContributions.BackColor = Color.FromArgb(230, 230, 230);
             btnResetContributions.FlatStyle = FlatStyle.Flat;
             btnResetContributions.Font = new Font("Segoe UI", 8F);
-            btnResetContributions.Location = new Point(295, 61);
+            btnResetContributions.Location = new Point(320, 61);
             btnResetContributions.Name = "btnResetContributions";
             btnResetContributions.Size = new Size(138, 26);
             btnResetContributions.TabIndex = 15;
@@ -831,7 +831,7 @@ namespace PayrollPH.Winforms
             // txtWithholdingTax
             // 
             txtWithholdingTax.Font = new Font("Segoe UI", 9F);
-            txtWithholdingTax.Location = new Point(114, 88);
+            txtWithholdingTax.Location = new Point(139, 88);
             txtWithholdingTax.Name = "txtWithholdingTax";
             txtWithholdingTax.Size = new Size(100, 23);
             txtWithholdingTax.TabIndex = 14;
@@ -841,7 +841,7 @@ namespace PayrollPH.Winforms
             // 
             lblAutoTax.Font = new Font("Segoe UI", 7.5F);
             lblAutoTax.ForeColor = Color.Gray;
-            lblAutoTax.Location = new Point(221, 90);
+            lblAutoTax.Location = new Point(246, 90);
             lblAutoTax.Name = "lblAutoTax";
             lblAutoTax.Size = new Size(180, 16);
             lblAutoTax.TabIndex = 17;
@@ -860,7 +860,7 @@ namespace PayrollPH.Winforms
             grpLoans.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             grpLoans.Location = new Point(377, 258);
             grpLoans.Name = "grpLoans";
-            grpLoans.Size = new Size(439, 70);
+            grpLoans.Size = new Size(473, 70);
             grpLoans.TabIndex = 7;
             grpLoans.TabStop = false;
             grpLoans.Text = "5. Loans & Other Deductions";
@@ -877,7 +877,7 @@ namespace PayrollPH.Winforms
             // txtSSSLoan
             // 
             txtSSSLoan.Font = new Font("Segoe UI", 9F);
-            txtSSSLoan.Location = new Point(114, 16);
+            txtSSSLoan.Location = new Point(139, 16);
             txtSSSLoan.Name = "txtSSSLoan";
             txtSSSLoan.Size = new Size(100, 23);
             txtSSSLoan.TabIndex = 14;
@@ -886,7 +886,7 @@ namespace PayrollPH.Winforms
             // lblSAdjTxt
             // 
             lblSAdjTxt.Font = new Font("Segoe UI", 9F);
-            lblSAdjTxt.Location = new Point(221, 18);
+            lblSAdjTxt.Location = new Point(246, 18);
             lblSAdjTxt.Name = "lblSAdjTxt";
             lblSAdjTxt.Size = new Size(110, 20);
             lblSAdjTxt.TabIndex = 15;
@@ -895,7 +895,7 @@ namespace PayrollPH.Winforms
             // txtSSSAdjustment
             // 
             txtSSSAdjustment.Font = new Font("Segoe UI", 9F);
-            txtSSSAdjustment.Location = new Point(333, 16);
+            txtSSSAdjustment.Location = new Point(358, 16);
             txtSSSAdjustment.Name = "txtSSSAdjustment";
             txtSSSAdjustment.Size = new Size(100, 23);
             txtSSSAdjustment.TabIndex = 15;
@@ -913,7 +913,7 @@ namespace PayrollPH.Winforms
             // txtCashAdvance
             // 
             txtCashAdvance.Font = new Font("Segoe UI", 9F);
-            txtCashAdvance.Location = new Point(114, 40);
+            txtCashAdvance.Location = new Point(139, 40);
             txtCashAdvance.Name = "txtCashAdvance";
             txtCashAdvance.Size = new Size(100, 23);
             txtCashAdvance.TabIndex = 16;
@@ -922,7 +922,7 @@ namespace PayrollPH.Winforms
             // lblMLTxt
             // 
             lblMLTxt.Font = new Font("Segoe UI", 9F);
-            lblMLTxt.Location = new Point(221, 42);
+            lblMLTxt.Location = new Point(246, 42);
             lblMLTxt.Name = "lblMLTxt";
             lblMLTxt.Size = new Size(110, 20);
             lblMLTxt.TabIndex = 17;
@@ -931,7 +931,7 @@ namespace PayrollPH.Winforms
             // txtMealLodging
             // 
             txtMealLodging.Font = new Font("Segoe UI", 9F);
-            txtMealLodging.Location = new Point(333, 40);
+            txtMealLodging.Location = new Point(358, 40);
             txtMealLodging.Name = "txtMealLodging";
             txtMealLodging.Size = new Size(100, 23);
             txtMealLodging.TabIndex = 17;
@@ -946,7 +946,7 @@ namespace PayrollPH.Winforms
             grpAdj.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             grpAdj.Location = new Point(377, 334);
             grpAdj.Name = "grpAdj";
-            grpAdj.Size = new Size(439, 46);
+            grpAdj.Size = new Size(473, 46);
             grpAdj.TabIndex = 8;
             grpAdj.TabStop = false;
             grpAdj.Text = "6. Adjustments";
@@ -963,7 +963,7 @@ namespace PayrollPH.Winforms
             // txtEarnAdjust
             // 
             txtEarnAdjust.Font = new Font("Segoe UI", 9F);
-            txtEarnAdjust.Location = new Point(114, 16);
+            txtEarnAdjust.Location = new Point(139, 16);
             txtEarnAdjust.Name = "txtEarnAdjust";
             txtEarnAdjust.Size = new Size(100, 23);
             txtEarnAdjust.TabIndex = 18;
@@ -972,7 +972,7 @@ namespace PayrollPH.Winforms
             // lblDATxt
             // 
             lblDATxt.Font = new Font("Segoe UI", 9F);
-            lblDATxt.Location = new Point(221, 18);
+            lblDATxt.Location = new Point(246, 18);
             lblDATxt.Name = "lblDATxt";
             lblDATxt.Size = new Size(110, 20);
             lblDATxt.TabIndex = 19;
@@ -981,7 +981,7 @@ namespace PayrollPH.Winforms
             // txtDeductAdjust
             // 
             txtDeductAdjust.Font = new Font("Segoe UI", 9F);
-            txtDeductAdjust.Location = new Point(333, 16);
+            txtDeductAdjust.Location = new Point(358, 16);
             txtDeductAdjust.Name = "txtDeductAdjust";
             txtDeductAdjust.Size = new Size(100, 23);
             txtDeductAdjust.TabIndex = 19;
@@ -999,7 +999,7 @@ namespace PayrollPH.Winforms
             grpSummary.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             grpSummary.Location = new Point(377, 386);
             grpSummary.Name = "grpSummary";
-            grpSummary.Size = new Size(439, 134);
+            grpSummary.Size = new Size(473, 134);
             grpSummary.TabIndex = 9;
             grpSummary.TabStop = false;
             grpSummary.Text = "Summary";
@@ -1017,7 +1017,7 @@ namespace PayrollPH.Winforms
             // 
             lblGrossPay.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblGrossPay.ForeColor = Color.FromArgb(0, 122, 204);
-            lblGrossPay.Location = new Point(280, 18);
+            lblGrossPay.Location = new Point(305, 18);
             lblGrossPay.Name = "lblGrossPay";
             lblGrossPay.Size = new Size(141, 20);
             lblGrossPay.TabIndex = 1;
@@ -1037,7 +1037,7 @@ namespace PayrollPH.Winforms
             // 
             lblTotalDed.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblTotalDed.ForeColor = Color.Crimson;
-            lblTotalDed.Location = new Point(280, 42);
+            lblTotalDed.Location = new Point(305, 42);
             lblTotalDed.Name = "lblTotalDed";
             lblTotalDed.Size = new Size(141, 20);
             lblTotalDed.TabIndex = 3;
@@ -1047,9 +1047,9 @@ namespace PayrollPH.Winforms
             // pnlSep
             // 
             pnlSep.BackColor = Color.Silver;
-            pnlSep.Location = new Point(10, 68);
+            pnlSep.Location = new Point(14, 68);
             pnlSep.Name = "pnlSep";
-            pnlSep.Size = new Size(421, 1);
+            pnlSep.Size = new Size(431, 1);
             pnlSep.TabIndex = 4;
             // 
             // lblNPLbl
@@ -1065,7 +1065,7 @@ namespace PayrollPH.Winforms
             // 
             lblNetPay.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
             lblNetPay.ForeColor = Color.FromArgb(0, 150, 80);
-            lblNetPay.Location = new Point(10, 74);
+            lblNetPay.Location = new Point(38, 74);
             lblNetPay.Name = "lblNetPay";
             lblNetPay.Size = new Size(403, 50);
             lblNetPay.TabIndex = 6;
@@ -1107,7 +1107,7 @@ namespace PayrollPH.Winforms
             btnCompute.FlatStyle = FlatStyle.Flat;
             btnCompute.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnCompute.ForeColor = Color.White;
-            btnCompute.Location = new Point(333, 530);
+            btnCompute.Location = new Point(361, 530);
             btnCompute.Name = "btnCompute";
             btnCompute.Size = new Size(115, 34);
             btnCompute.TabIndex = 11;
@@ -1123,7 +1123,7 @@ namespace PayrollPH.Winforms
             btnSave.FlatStyle = FlatStyle.Flat;
             btnSave.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnSave.ForeColor = Color.White;
-            btnSave.Location = new Point(456, 530);
+            btnSave.Location = new Point(484, 530);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(115, 34);
             btnSave.TabIndex = 12;
@@ -1139,7 +1139,7 @@ namespace PayrollPH.Winforms
             btnExport.FlatStyle = FlatStyle.Flat;
             btnExport.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnExport.ForeColor = Color.White;
-            btnExport.Location = new Point(579, 530);
+            btnExport.Location = new Point(607, 530);
             btnExport.Name = "btnExport";
             btnExport.Size = new Size(115, 34);
             btnExport.TabIndex = 13;
@@ -1154,7 +1154,7 @@ namespace PayrollPH.Winforms
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnClose.ForeColor = Color.White;
-            btnClose.Location = new Point(702, 530);
+            btnClose.Location = new Point(730, 530);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(115, 34);
             btnClose.TabIndex = 14;
@@ -1180,7 +1180,7 @@ namespace PayrollPH.Winforms
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(825, 576);
+            ClientSize = new Size(862, 576);
             Controls.Add(pnlEmp);
             Controls.Add(pnlPeriod);
             Controls.Add(grpBasic);

@@ -32,6 +32,12 @@ namespace PayrollPH.Winforms
             this.txtPosition = new System.Windows.Forms.TextBox();
             this.lblBankAccount = new System.Windows.Forms.Label();
             this.txtBankAccount = new System.Windows.Forms.TextBox();
+            this.lblSSSNo = new System.Windows.Forms.Label();
+            this.txtSSSNumber = new System.Windows.Forms.TextBox();
+            this.lblPhilHealthNo = new System.Windows.Forms.Label();
+            this.txtPhilHealthNumber = new System.Windows.Forms.TextBox();
+            this.lblPagIBIGNo = new System.Windows.Forms.Label();
+            this.txtPagIBIGNumber = new System.Windows.Forms.TextBox();
             this.grpEmployment = new System.Windows.Forms.GroupBox();
             this.lblType = new System.Windows.Forms.Label();
             this.cboEmployeeType = new System.Windows.Forms.ComboBox();
@@ -89,7 +95,7 @@ namespace PayrollPH.Winforms
             this.pnlHeader.Controls.Add(this.lblHeader);
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(620, 48);
+            this.pnlHeader.Size = new System.Drawing.Size(1224, 48);
             this.pnlHeader.TabIndex = 0;
             //
             // lblHeader
@@ -123,6 +129,12 @@ namespace PayrollPH.Winforms
             this.grpPersonal.Controls.Add(this.txtPosition);
             this.grpPersonal.Controls.Add(this.lblBankAccount);
             this.grpPersonal.Controls.Add(this.txtBankAccount);
+            this.grpPersonal.Controls.Add(this.lblSSSNo);
+            this.grpPersonal.Controls.Add(this.txtSSSNumber);
+            this.grpPersonal.Controls.Add(this.lblPhilHealthNo);
+            this.grpPersonal.Controls.Add(this.txtPhilHealthNumber);
+            this.grpPersonal.Controls.Add(this.lblPagIBIGNo);
+            this.grpPersonal.Controls.Add(this.txtPagIBIGNumber);
             this.grpPersonal.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.grpPersonal.Location = new System.Drawing.Point(10, 56);
             this.grpPersonal.Name = "grpPersonal";
@@ -286,6 +298,57 @@ namespace PayrollPH.Winforms
             this.txtBankAccount.Size = new System.Drawing.Size(200, 27);
             this.txtBankAccount.TabIndex = 17;
             //
+            // lblSSSNo
+            //
+            this.lblSSSNo.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblSSSNo.Location = new System.Drawing.Point(368, 88);
+            this.lblSSSNo.Name = "lblSSSNo";
+            this.lblSSSNo.Size = new System.Drawing.Size(100, 27);
+            this.lblSSSNo.TabIndex = 18;
+            this.lblSSSNo.Text = "SSS No.";
+            //
+            // txtSSSNumber
+            //
+            this.txtSSSNumber.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtSSSNumber.Location = new System.Drawing.Point(472, 88);
+            this.txtSSSNumber.Name = "txtSSSNumber";
+            this.txtSSSNumber.Size = new System.Drawing.Size(115, 27);
+            this.txtSSSNumber.TabIndex = 19;
+            //
+            // lblPhilHealthNo
+            //
+            this.lblPhilHealthNo.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblPhilHealthNo.Location = new System.Drawing.Point(368, 120);
+            this.lblPhilHealthNo.Name = "lblPhilHealthNo";
+            this.lblPhilHealthNo.Size = new System.Drawing.Size(100, 27);
+            this.lblPhilHealthNo.TabIndex = 20;
+            this.lblPhilHealthNo.Text = "PhilHealth No.";
+            //
+            // txtPhilHealthNumber
+            //
+            this.txtPhilHealthNumber.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtPhilHealthNumber.Location = new System.Drawing.Point(472, 120);
+            this.txtPhilHealthNumber.Name = "txtPhilHealthNumber";
+            this.txtPhilHealthNumber.Size = new System.Drawing.Size(115, 27);
+            this.txtPhilHealthNumber.TabIndex = 21;
+            //
+            // lblPagIBIGNo
+            //
+            this.lblPagIBIGNo.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblPagIBIGNo.Location = new System.Drawing.Point(368, 152);
+            this.lblPagIBIGNo.Name = "lblPagIBIGNo";
+            this.lblPagIBIGNo.Size = new System.Drawing.Size(100, 27);
+            this.lblPagIBIGNo.TabIndex = 22;
+            this.lblPagIBIGNo.Text = "Pag-IBIG No.";
+            //
+            // txtPagIBIGNumber
+            //
+            this.txtPagIBIGNumber.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtPagIBIGNumber.Location = new System.Drawing.Point(472, 152);
+            this.txtPagIBIGNumber.Name = "txtPagIBIGNumber";
+            this.txtPagIBIGNumber.Size = new System.Drawing.Size(115, 27);
+            this.txtPagIBIGNumber.TabIndex = 23;
+            //
             // grpEmployment
             //
             this.grpEmployment.Controls.Add(this.lblType);
@@ -431,7 +494,7 @@ namespace PayrollPH.Winforms
             this.grpComp.Controls.Add(this.nudPagIBIGDefault);
             this.grpComp.Controls.Add(this.lblReq);
             this.grpComp.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.grpComp.Location = new System.Drawing.Point(10, 478);
+            this.grpComp.Location = new System.Drawing.Point(617, 56);
             this.grpComp.Name = "grpComp";
             this.grpComp.Size = new System.Drawing.Size(597, 248);
             this.grpComp.TabIndex = 3;
@@ -660,7 +723,7 @@ namespace PayrollPH.Winforms
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(372, 734);
+            this.btnSave.Location = new System.Drawing.Point(979, 480);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(130, 32);
             this.btnSave.TabIndex = 4;
@@ -675,7 +738,7 @@ namespace PayrollPH.Winforms
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnCancel.ForeColor = System.Drawing.Color.White;
-            this.btnCancel.Location = new System.Drawing.Point(510, 734);
+            this.btnCancel.Location = new System.Drawing.Point(1117, 480);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(97, 32);
             this.btnCancel.TabIndex = 5;
@@ -687,7 +750,7 @@ namespace PayrollPH.Winforms
             //
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(620, 778);
+            this.ClientSize = new System.Drawing.Size(1224, 524);
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.grpPersonal);
             this.Controls.Add(this.grpEmployment);
@@ -740,6 +803,12 @@ namespace PayrollPH.Winforms
         private System.Windows.Forms.TextBox txtPosition;
         private System.Windows.Forms.Label lblBankAccount;
         private System.Windows.Forms.TextBox txtBankAccount;
+        private System.Windows.Forms.Label lblSSSNo;
+        private System.Windows.Forms.TextBox txtSSSNumber;
+        private System.Windows.Forms.Label lblPhilHealthNo;
+        private System.Windows.Forms.TextBox txtPhilHealthNumber;
+        private System.Windows.Forms.Label lblPagIBIGNo;
+        private System.Windows.Forms.TextBox txtPagIBIGNumber;
         private System.Windows.Forms.GroupBox grpEmployment;
         private System.Windows.Forms.Label lblType;
         private System.Windows.Forms.ComboBox cboEmployeeType;

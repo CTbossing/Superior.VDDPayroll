@@ -48,6 +48,9 @@ namespace PayrollPH.Winforms
             txtMiddleName.Text = _employee.MiddleName;
             txtSurname.Text = _employee.Surname;
             txtBirthDate.Text = _employee.BirthDate?.ToString("yyyy-MM-dd") ?? "";
+            txtSSSNumber.Text = string.IsNullOrWhiteSpace(_employee.SSSNumber) ? "-" : _employee.SSSNumber;
+            txtPhilHealthNumber.Text = string.IsNullOrWhiteSpace(_employee.PhilHealthNumber) ? "-" : _employee.PhilHealthNumber;
+            txtPagIBIGNumber.Text = string.IsNullOrWhiteSpace(_employee.PagIBIGNumber) ? "-" : _employee.PagIBIGNumber;
             txtCompanyName.Text = _employee.CompanyName ?? "-";
             txtDepartment.Text = _employee.Department;
             txtPosition.Text = _employee.Position;

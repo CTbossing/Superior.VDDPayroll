@@ -72,6 +72,9 @@ namespace PayrollPH.Services.Employees
             existing.HasPagIBIG = employee.HasPagIBIG;
             existing.PhilHealthDefault = employee.PhilHealthDefault;
             existing.PagIBIGDefault = employee.PagIBIGDefault;
+            existing.SSSNumber = employee.SSSNumber;
+            existing.PhilHealthNumber = employee.PhilHealthNumber;
+            existing.PagIBIGNumber = employee.PagIBIGNumber;
             existing.UpdatedAt = DateTime.Now;
 
             _db.SaveChanges();

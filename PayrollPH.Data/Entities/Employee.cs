@@ -45,11 +45,11 @@ namespace PayrollPH.Data.Entities
         public decimal PhilHealthDefault { get; set; } = 0m;
         public decimal PagIBIGDefault { get; set; } = 0m;
 
-        public string SSSNumber { get; set; }
-        public string PhilHealthNumber { get; set; }
-        public string PagIBIGNumber { get; set; }
+        public string? SSSNumber { get; set; }
+        public string? PhilHealthNumber { get; set; }
+        public string? PagIBIGNumber { get; set; }
         public string? BankAccount { get; set; }
-        public string TIN { get; set; }
+        public string? TIN { get; set; }
 
         public decimal VLCredit { get; set; }
         public decimal SLCredit { get; set; }

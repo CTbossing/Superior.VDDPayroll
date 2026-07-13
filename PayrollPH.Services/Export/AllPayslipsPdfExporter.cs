@@ -58,6 +58,17 @@ namespace PayrollPH.Services.Export
                                     text.Span("Department: ").Bold();
                                     text.Span(emp.Department ?? "-");
                                 });
+                                c.Item().Text(text =>
+                                {
+                                    text.Span("SSS No: ").Bold();
+                                    text.Span(string.IsNullOrWhiteSpace(emp.SSSNumber) ? "-" : emp.SSSNumber);
+                                    text.Span("     ");
+                                    text.Span("PhilHealth No: ").Bold();
+                                    text.Span(string.IsNullOrWhiteSpace(emp.PhilHealthNumber) ? "-" : emp.PhilHealthNumber);
+                                    text.Span("     ");
+                                    text.Span("Pag-IBIG No: ").Bold();
+                                    text.Span(string.IsNullOrWhiteSpace(emp.PagIBIGNumber) ? "-" : emp.PagIBIGNumber);
+                                });
                             });
 
                             col.Item().PaddingTop(4).LineHorizontal(1).LineColor("#000000");

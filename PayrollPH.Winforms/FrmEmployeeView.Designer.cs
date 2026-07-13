@@ -26,6 +26,12 @@ namespace PayrollPH.Winforms
             txtSurname = new TextBox();
             lblBirth = new Label();
             txtBirthDate = new TextBox();
+            lblSSSNo = new Label();
+            txtSSSNumber = new TextBox();
+            lblPhilHealthNo = new Label();
+            txtPhilHealthNumber = new TextBox();
+            lblPagIBIGNo = new Label();
+            txtPagIBIGNumber = new TextBox();
             grpEmployment = new GroupBox();
             lblCompany = new Label();
             txtCompanyName = new TextBox();
@@ -89,10 +95,16 @@ namespace PayrollPH.Winforms
             grpPersonal.Controls.Add(txtSurname);
             grpPersonal.Controls.Add(lblBirth);
             grpPersonal.Controls.Add(txtBirthDate);
+            grpPersonal.Controls.Add(lblSSSNo);
+            grpPersonal.Controls.Add(txtSSSNumber);
+            grpPersonal.Controls.Add(lblPhilHealthNo);
+            grpPersonal.Controls.Add(txtPhilHealthNumber);
+            grpPersonal.Controls.Add(lblPagIBIGNo);
+            grpPersonal.Controls.Add(txtPagIBIGNumber);
             grpPersonal.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             grpPersonal.Location = new Point(10, 62);
             grpPersonal.Name = "grpPersonal";
-            grpPersonal.Size = new Size(597, 200);
+            grpPersonal.Size = new Size(597, 302);
             grpPersonal.TabIndex = 1;
             grpPersonal.TabStop = false;
             grpPersonal.Text = "Personal Information";
@@ -202,6 +214,69 @@ namespace PayrollPH.Winforms
             txtBirthDate.Size = new Size(395, 27);
             txtBirthDate.TabIndex = 9;
             //
+            // lblSSSNo
+            //
+            lblSSSNo.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblSSSNo.ForeColor = Color.FromArgb(70, 70, 70);
+            lblSSSNo.Location = new Point(12, 194);
+            lblSSSNo.Name = "lblSSSNo";
+            lblSSSNo.Size = new Size(165, 27);
+            lblSSSNo.TabIndex = 10;
+            lblSSSNo.Text = "SSS Number:";
+            //
+            // txtSSSNumber
+            //
+            txtSSSNumber.BackColor = Color.FromArgb(245, 247, 250);
+            txtSSSNumber.BorderStyle = BorderStyle.FixedSingle;
+            txtSSSNumber.Font = new Font("Segoe UI", 11F);
+            txtSSSNumber.Location = new Point(180, 194);
+            txtSSSNumber.Name = "txtSSSNumber";
+            txtSSSNumber.ReadOnly = true;
+            txtSSSNumber.Size = new Size(395, 27);
+            txtSSSNumber.TabIndex = 11;
+            //
+            // lblPhilHealthNo
+            //
+            lblPhilHealthNo.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblPhilHealthNo.ForeColor = Color.FromArgb(70, 70, 70);
+            lblPhilHealthNo.Location = new Point(12, 228);
+            lblPhilHealthNo.Name = "lblPhilHealthNo";
+            lblPhilHealthNo.Size = new Size(165, 27);
+            lblPhilHealthNo.TabIndex = 12;
+            lblPhilHealthNo.Text = "PhilHealth Number:";
+            //
+            // txtPhilHealthNumber
+            //
+            txtPhilHealthNumber.BackColor = Color.FromArgb(245, 247, 250);
+            txtPhilHealthNumber.BorderStyle = BorderStyle.FixedSingle;
+            txtPhilHealthNumber.Font = new Font("Segoe UI", 11F);
+            txtPhilHealthNumber.Location = new Point(180, 228);
+            txtPhilHealthNumber.Name = "txtPhilHealthNumber";
+            txtPhilHealthNumber.ReadOnly = true;
+            txtPhilHealthNumber.Size = new Size(395, 27);
+            txtPhilHealthNumber.TabIndex = 13;
+            //
+            // lblPagIBIGNo
+            //
+            lblPagIBIGNo.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblPagIBIGNo.ForeColor = Color.FromArgb(70, 70, 70);
+            lblPagIBIGNo.Location = new Point(12, 262);
+            lblPagIBIGNo.Name = "lblPagIBIGNo";
+            lblPagIBIGNo.Size = new Size(165, 27);
+            lblPagIBIGNo.TabIndex = 14;
+            lblPagIBIGNo.Text = "Pag-IBIG Number:";
+            //
+            // txtPagIBIGNumber
+            //
+            txtPagIBIGNumber.BackColor = Color.FromArgb(245, 247, 250);
+            txtPagIBIGNumber.BorderStyle = BorderStyle.FixedSingle;
+            txtPagIBIGNumber.Font = new Font("Segoe UI", 11F);
+            txtPagIBIGNumber.Location = new Point(180, 262);
+            txtPagIBIGNumber.Name = "txtPagIBIGNumber";
+            txtPagIBIGNumber.ReadOnly = true;
+            txtPagIBIGNumber.Size = new Size(395, 27);
+            txtPagIBIGNumber.TabIndex = 15;
+            //
             // grpEmployment
             //
             grpEmployment.Controls.Add(lblCompany);
@@ -219,7 +294,7 @@ namespace PayrollPH.Winforms
             grpEmployment.Controls.Add(lblActive);
             grpEmployment.Controls.Add(lblActiveStatus);
             grpEmployment.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            grpEmployment.Location = new Point(10, 270);
+            grpEmployment.Location = new Point(10, 372);
             grpEmployment.Name = "grpEmployment";
             grpEmployment.Size = new Size(597, 268);
             grpEmployment.TabIndex = 2;
@@ -383,7 +458,7 @@ namespace PayrollPH.Winforms
             grpComp.Controls.Add(lblSL);
             grpComp.Controls.Add(txtSLCredit);
             grpComp.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            grpComp.Location = new Point(10, 546);
+            grpComp.Location = new Point(10, 648);
             grpComp.Name = "grpComp";
             grpComp.Size = new Size(597, 132);
             grpComp.TabIndex = 3;
@@ -481,7 +556,7 @@ namespace PayrollPH.Winforms
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnClose.ForeColor = Color.White;
-            btnClose.Location = new Point(510, 688);
+            btnClose.Location = new Point(510, 790);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(97, 32);
             btnClose.TabIndex = 4;
@@ -494,7 +569,7 @@ namespace PayrollPH.Winforms
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(240, 244, 248);
-            ClientSize = new Size(620, 732);
+            ClientSize = new Size(620, 834);
             Controls.Add(pnlHeader);
             Controls.Add(grpPersonal);
             Controls.Add(grpEmployment);
@@ -530,6 +605,12 @@ namespace PayrollPH.Winforms
         private System.Windows.Forms.TextBox txtSurname;
         private System.Windows.Forms.Label lblBirth;
         private System.Windows.Forms.TextBox txtBirthDate;
+        private System.Windows.Forms.Label lblSSSNo;
+        private System.Windows.Forms.TextBox txtSSSNumber;
+        private System.Windows.Forms.Label lblPhilHealthNo;
+        private System.Windows.Forms.TextBox txtPhilHealthNumber;
+        private System.Windows.Forms.Label lblPagIBIGNo;
+        private System.Windows.Forms.TextBox txtPagIBIGNumber;
         private System.Windows.Forms.GroupBox grpEmployment;
         private System.Windows.Forms.Label lblCompany;
         private System.Windows.Forms.TextBox txtCompanyName;

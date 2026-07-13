@@ -112,6 +112,10 @@ namespace PayrollPH.Winforms
             txtBankAccount.Enabled = canManage;
             txtBankAccount.Text = _employee.BankAccount ?? string.Empty;
 
+            txtSSSNumber.Text = _employee.SSSNumber ?? string.Empty;
+            txtPhilHealthNumber.Text = _employee.PhilHealthNumber ?? string.Empty;
+            txtPagIBIGNumber.Text = _employee.PagIBIGNumber ?? string.Empty;
+
             chkHasSSS.Checked = _employee.HasSSS;
             chkHasPhilHealth.Checked = _employee.HasPhilHealth;
             chkHasPagIBIG.Checked = _employee.HasPagIBIG;
@@ -150,6 +154,9 @@ namespace PayrollPH.Winforms
                 _employee.HireDate = dtpHireDate.Value.Date;
                 if (txtBranch.Enabled) _employee.Branch = txtBranch.Text.Trim();
                 if (txtBankAccount.Enabled) _employee.BankAccount = txtBankAccount.Text.Trim();
+                _employee.SSSNumber = txtSSSNumber.Text.Trim();
+                _employee.PhilHealthNumber = txtPhilHealthNumber.Text.Trim();
+                _employee.PagIBIGNumber = txtPagIBIGNumber.Text.Trim();
                 _employee.HasSSS = chkHasSSS.Checked;
                 _employee.HasPhilHealth = chkHasPhilHealth.Checked;
                 _employee.HasPagIBIG = chkHasPagIBIG.Checked;
