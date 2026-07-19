@@ -4,6 +4,8 @@ using PayrollPH.Data;
 using PayrollPH.Services.Audit;
 using PayrollPH.WinForms;
 using System;
+using System.ComponentModel;
+using System.Data;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -108,6 +110,8 @@ namespace PayrollPH.Winforms
         }
 
         // ── Load / Filter ──────────────────────────────────────────────────
+        // Bound as a DataTable/DataView so the grid supports header-click
+        // sorting on every column and in-memory keyword filtering.
         private void LoadEmployees()
         {
             var employees = _db.Employees
@@ -132,9 +136,10 @@ namespace PayrollPH.Winforms
                 {
                     e.EmployeeId,
                     e.EmployeeNumber,
+                    // Surname-first display: "Dela Cruz, Juan Santos"
                     FullName = string.IsNullOrWhiteSpace(e.MiddleName)
-                        ? $"{e.FirstName} {e.Surname}"
-                        : $"{e.FirstName} {e.MiddleName} {e.Surname}",
+                        ? $"{e.Surname}, {e.FirstName}"
+                        : $"{e.Surname}, {e.FirstName} {e.MiddleName}",
                     e.Department,
                     e.Position,
                     EmployeeType = e.EmployeeType.ToString(),
@@ -142,77 +147,59 @@ namespace PayrollPH.Winforms
                     e.MonthlyBasicSalary,
                     LastUpdated = e.UpdatedAt ?? e.CreatedAt
                 })
-                .OrderBy(e => e.Status == "Inactive" || e.Status == "Retired" ? 1 : 0)
-                .ThenBy(e => e.EmployeeNumber)
                 .ToList();
 
-            dgvEmployees.DataSource = employees;
+            var table = new DataTable();
+            table.Columns.Add("EmployeeId", typeof(int));
+            table.Columns.Add("EmployeeNumber", typeof(string));
+            table.Columns.Add("FullName", typeof(string));
+            table.Columns.Add("Department", typeof(string));
+            table.Columns.Add("Position", typeof(string));
+            table.Columns.Add("EmployeeType", typeof(string));
+            table.Columns.Add("Status", typeof(string));
+            table.Columns.Add("MonthlyBasicSalary", typeof(decimal));
+            table.Columns.Add("LastUpdated", typeof(DateTime));
+
+            foreach (var e in employees)
+                table.Rows.Add(e.EmployeeId, e.EmployeeNumber, e.FullName,
+                    e.Department, e.Position, e.EmployeeType, e.Status,
+                    e.MonthlyBasicSalary, e.LastUpdated);
+
+            dgvEmployees.DataSource = table.DefaultView;
 
             if (dgvEmployees.Columns.Contains("EmployeeId"))
                 dgvEmployees.Columns["EmployeeId"].Visible = false;
 
             AddButtonColumns();
+
+            // Default sort: full name (surname first), ascending
+            if (dgvEmployees.Columns.Contains("FullName"))
+                dgvEmployees.Sort(dgvEmployees.Columns["FullName"], ListSortDirection.Ascending);
+
+            // Keep any active search applied after a reload
+            if (!string.IsNullOrWhiteSpace(txtSearch.Text))
+                FilterGrid(txtSearch.Text);
         }
 
         private void FilterGrid(string keyword)
         {
-            if (dgvEmployees.DataSource == null) return;
+            if (dgvEmployees.DataSource is not DataView view) return;
 
-            var employees = _db.Employees
-                .Where(e => e.Status != PayrollPH.Common.Enums.EmployeeStatus.Deleted)
-                .Select(e => new
-                {
-                    e.EmployeeId,
-                    e.EmployeeNumber,
-                    e.FirstName,
-                    e.MiddleName,
-                    e.Surname,
-                    e.Department,
-                    e.Position,
-                    e.EmployeeType,
-                    e.Status,
-                    e.MonthlyBasicSalary,
-                    e.UpdatedAt,
-                    e.CreatedAt
-                })
-                .AsEnumerable()
-                .Select(e => new
-                {
-                    e.EmployeeId,
-                    e.EmployeeNumber,
-                    FullName = string.IsNullOrWhiteSpace(e.MiddleName)
-                        ? $"{e.FirstName} {e.Surname}"
-                        : $"{e.FirstName} {e.MiddleName} {e.Surname}",
-                    e.Department,
-                    e.Position,
-                    EmployeeType = e.EmployeeType.ToString(),
-                    Status = e.Status.ToString(),
-                    e.MonthlyBasicSalary,
-                    LastUpdated = e.UpdatedAt ?? e.CreatedAt
-                })
-                .OrderBy(e => e.Status == "Inactive" || e.Status == "Retired" ? 1 : 0)
-                .ThenBy(e => e.EmployeeNumber)
-                .ToList();
-
-            if (!string.IsNullOrWhiteSpace(keyword))
+            if (string.IsNullOrWhiteSpace(keyword))
             {
-                var kw = keyword.ToLower();
-                employees = employees
-                    .Where(e =>
-                        (e.EmployeeNumber?.ToLower().Contains(kw) ?? false) ||
-                        (e.FullName?.ToLower().Contains(kw) ?? false) ||
-                        (e.Department?.ToLower().Contains(kw) ?? false) ||
-                        (e.Position?.ToLower().Contains(kw) ?? false))
-                    .ToList();
+                view.RowFilter = string.Empty;
+                return;
             }
 
-            dgvEmployees.DataSource = employees;
-
-            if (dgvEmployees.Columns.Contains("EmployeeId"))
-                dgvEmployees.Columns["EmployeeId"].Visible = false;
-
-            AddButtonColumns();
+            string kw = EscapeRowFilter(keyword.Trim());
+            view.RowFilter =
+                $"EmployeeNumber LIKE '%{kw}%' OR FullName LIKE '%{kw}%' OR " +
+                $"Department LIKE '%{kw}%' OR Position LIKE '%{kw}%'";
         }
+
+        // Escape characters that are special in DataView.RowFilter LIKE patterns
+        private static string EscapeRowFilter(string s) =>
+            s.Replace("'", "''").Replace("[", "[[]").Replace("%", "[%]").Replace("*", "[*]");
 
         // ── Grid click handler ─────────────────────────────────────────────
         private void dgvEmployees_CellContentClick(object sender, DataGridViewCellEventArgs e)

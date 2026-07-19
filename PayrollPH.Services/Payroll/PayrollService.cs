@@ -19,6 +19,8 @@ namespace PayrollPH.Services.Payroll
         public decimal DaysPresent { get; set; }
         public decimal AllowanceDays { get; set; }
         public decimal Allowance { get; set; }
+        // Default true preserves the historical behavior (allowance taxed)
+        public bool AllowanceTaxable { get; set; } = true;
         public decimal OtherEarning { get; set; }
         public bool OtherEarningTaxable { get; set; }
 
@@ -111,12 +113,13 @@ namespace PayrollPH.Services.Payroll
             // ── Total Deductions ───────────────────────────────────────────
             // Withholding Tax — TRAIN Law 2023
             // Taxable = gross earnings minus mandatory contributions (non-taxable)
-            // OtherEarning is included in tax only if checkbox is ticked
+            // Allowance and OtherEarning are taxed only if their checkbox is ticked
             decimal taxableIncome = Math.Max(0m,
-                basicPay + allowanceTotal + longevityPay
+                basicPay + longevityPay
                 + holidayPay + nightDifferentialPay
                 + regularOTPay + restdayOTPay + holidayOTPay
                 + inp.EarnAdjustment
+                + (inp.AllowanceTaxable ? allowanceTotal : 0m)
                 + (inp.OtherEarningTaxable ? inp.OtherEarning : 0m)
                 - inp.SSS - inp.PhilHealth - inp.PagIBIG);
             decimal withholdingTax = ComputeWithholdingTax(taxableIncome, employee.PayrollType, taxBrackets);

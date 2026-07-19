@@ -54,14 +54,25 @@ namespace PayrollPH.Winforms
             txtCompanyName.Text = _employee.CompanyName ?? "-";
             txtDepartment.Text = _employee.Department;
             txtPosition.Text = _employee.Position;
+            txtBankAccount.Text = string.IsNullOrWhiteSpace(_employee.BankAccount) ? "-" : _employee.BankAccount;
             txtEmployeeType.Text = _employee.EmployeeType.ToString();
             txtTaxStatus.Text = _employee.TaxStatus;
+            txtStatus.Text = _employee.Status.ToString();
+            txtPayrollType.Text = _employee.PayrollType == PayrollPH.Common.Enums.PayrollType.SemiMonthly
+                ? "Semi-Monthly" : "Monthly";
+            txtBranch.Text = string.IsNullOrWhiteSpace(_employee.Branch) ? "-" : _employee.Branch;
             txtHireDate.Text = _employee.HireDate == default ? "" : _employee.HireDate.ToString("yyyy-MM-dd");
             txtSalary.Text = _employee.MonthlyBasicSalary.ToString("N2");
             txtRatePerDay.Text = _employee.RatePerDay.ToString("N2");
             txtVLCredit.Text = _employee.VLCredit.ToString("N2");
             txtSLCredit.Text = _employee.SLCredit.ToString("N2");
-            lblActiveStatus.Text = _employee.Status.ToString();
+            txtAllowance.Text = _employee.Allowance.ToString("N2");
+            txtLongevityPay.Text = _employee.LongevityPay.ToString("N2");
+            chkHasSSS.Checked = _employee.HasSSS;
+            chkHasPhilHealth.Checked = _employee.HasPhilHealth;
+            chkHasPagIBIG.Checked = _employee.HasPagIBIG;
+            txtPhilHealthDefault.Text = _employee.PhilHealthDefault.ToString("N2");
+            txtPagIBIGDefault.Text = _employee.PagIBIGDefault.ToString("N2");
         }
 
         private void btnClose_Click(object sender, EventArgs e)

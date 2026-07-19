@@ -268,6 +268,7 @@ namespace PayrollPH.Winforms
                 ResetInputs();
                 PreFillContributions();
                 nudAllowanceDays.Value = nudDaysPresent.Value;
+                chkAllowanceTaxable.Checked = true;
                 nudOtherEarning.Value = 0;
                 chkOtherEarningTaxable.Checked = false;
                 UpdateAllowanceLabel();
@@ -317,6 +318,7 @@ namespace PayrollPH.Winforms
         private void ResetInputs()
         {
             nudDaysPresent.Value = 0; nudAllowanceDays.Value = 0;
+            chkAllowanceTaxable.Checked = true;
             nudOtherEarning.Value = 0; chkOtherEarningTaxable.Checked = false;
             nudHolidayHours.Value = 0; nudNDHours.Value = 0;
             nudRegOTHours.Value = 0; nudRstOTHours.Value = 0; nudHolOTHours.Value = 0;
@@ -381,6 +383,7 @@ namespace PayrollPH.Winforms
             DaysPresent = nudDaysPresent.Value,
             AllowanceDays = nudAllowanceDays.Value,
             Allowance = _employee != null ? Math.Round(_employee.Allowance * nudAllowanceDays.Value, 2) : 0m,
+            AllowanceTaxable = chkAllowanceTaxable.Checked,
             OtherEarning = nudOtherEarning.Value,
             OtherEarningTaxable = chkOtherEarningTaxable.Checked,
             HolidayHours = nudHolidayHours.Value,
@@ -408,7 +411,6 @@ namespace PayrollPH.Winforms
             decimal days = nudAllowanceDays.Value;
             decimal rate = _employee.Allowance;
             lblAWRes.Text = $"₱{Math.Round(rate * days, 2):N2}";
-            lblAWRateHint.Text = $"₱{rate:N2}/day × {days:N1} days";
         }
 
         private void nudAllowanceDays_ValueChanged(object sender, EventArgs e) => UpdateAllowanceLabel();
