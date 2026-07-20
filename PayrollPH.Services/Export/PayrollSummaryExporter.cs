@@ -119,20 +119,23 @@ namespace PayrollPH.Services.Export
                                         .AlignLeft().AlignMiddle()
                                         .Text(t).FontSize(6f).FontColor("#000000");
 
+                                // Zero amounts print as blank cells
+                                void CZ(decimal v) => C(v == 0m ? "" : $"{v:N2}");
+
                                 C($"{i + 1}");
                                 CL(emp.EmployeeNumber ?? "-");
                                 CL(emp.FullName ?? "-");
                                 C($"{pay.DaysPresent:N1}");
-                                C($"{pay.BasicPay:N2}");
-                                C($"{(pay.RegularOTPay + pay.RestdayOTPay + pay.HolidayOTPay):N2}");
-                                C($"{pay.Allowance:N2}");
-                                C($"{pay.OtherEarning:N2}");
+                                CZ(pay.BasicPay);
+                                CZ(pay.RegularOTPay + pay.RestdayOTPay + pay.HolidayOTPay);
+                                CZ(pay.Allowance);
+                                CZ(pay.OtherEarning);
                                 C($"{pay.GrossPay:N2}", "#EEEEEE", "#000000");
-                                C($"{pay.SSS:N2}");
-                                C($"{pay.PhilHealth:N2}");
-                                C($"{pay.PagIBIG:N2}");
-                                C($"{pay.WithholdingTax:N2}");
-                                C($"{(pay.SSSLoan + pay.CashAdvance + pay.SSSAdjustment + pay.MealLodging):N2}");
+                                CZ(pay.SSS);
+                                CZ(pay.PhilHealth);
+                                CZ(pay.PagIBIG);
+                                CZ(pay.WithholdingTax);
+                                CZ(pay.SSSLoan + pay.CashAdvance + pay.SSSAdjustment + pay.MealLodging);
                                 C($"{pay.TotalDeductions:N2}", "#EEEEEE", "#000000");
                                 C($"{pay.NetPay:N2}", "#EEEEEE", "#000000");
                             }

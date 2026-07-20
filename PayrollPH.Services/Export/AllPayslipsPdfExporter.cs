@@ -85,17 +85,25 @@ namespace PayrollPH.Services.Export
                                     earn.Item().Background("#EEEEEE").Padding(4)
                                         .Text("EARNINGS").Bold().FontSize(9).FontColor("#000000");
 
-                                    EarnRow(earn, "Monthly Basic Salary", $"Ph {emp.MonthlyBasicSalary:N2}");
-                                    EarnRow(earn, $"Basic Pay ({pay.DaysPresent:N1} days)", $"Ph {pay.BasicPay:N2}", "#F5F5F5");
-                                    EarnRow(earn, "Allowance", $"Ph {pay.Allowance:N2}");
+                                    // Zero-amount rows are skipped; stripe from a running index
+                                    int earnIdx = 0;
+                                    void Earn(string label, decimal amount, bool always = false)
+                                    {
+                                        if (!always && amount == 0m) return;
+                                        EarnRow(earn, label, $"Ph {amount:N2}", earnIdx++ % 2 == 1 ? "#F5F5F5" : "#FFFFFF");
+                                    }
+
+                                    Earn("Monthly Basic Salary", emp.MonthlyBasicSalary, always: true);
+                                    Earn($"Basic Pay ({pay.DaysPresent:N1} days)", pay.BasicPay, always: true);
+                                    Earn("Allowance", pay.Allowance);
                                     var oTax = pay.OtherEarningTaxable ? " (Taxable)" : " (Non-taxable)";
-                                    EarnRow(earn, $"Other Earning{oTax}", $"Ph {pay.OtherEarning:N2}", "#F5F5F5");
-                                    EarnRow(earn, "Longevity Pay", $"Ph {pay.LongevityPay:N2}");
-                                    EarnRow(earn, $"Holiday Pay ({pay.HolidayHours:N2} hrs)", $"Ph {pay.HolidayPay:N2}");
-                                    EarnRow(earn, $"Night Diff. ({pay.NightDifferentialHours:N2} hrs)", $"Ph {pay.NightDifferentialPay:N2}", "#F5F5F5");
-                                    EarnRow(earn, $"Regular OT ({pay.RegularOTHours:N2} hrs)", $"Ph {pay.RegularOTPay:N2}");
-                                    EarnRow(earn, $"Rest Day OT ({pay.RestdayOTHours:N2} hrs)", $"Ph {pay.RestdayOTPay:N2}", "#F5F5F5");
-                                    EarnRow(earn, $"Holiday OT ({pay.HolidayOTHours:N2} hrs)", $"Ph {pay.HolidayOTPay:N2}");
+                                    Earn($"Other Earning{oTax}", pay.OtherEarning);
+                                    Earn("Longevity Pay", pay.LongevityPay);
+                                    Earn($"Holiday Pay ({pay.HolidayHours:N2} hrs)", pay.HolidayPay);
+                                    Earn($"Night Diff. ({pay.NightDifferentialHours:N2} hrs)", pay.NightDifferentialPay);
+                                    Earn($"Regular OT ({pay.RegularOTHours:N2} hrs)", pay.RegularOTPay);
+                                    Earn($"Rest Day OT ({pay.RestdayOTHours:N2} hrs)", pay.RestdayOTPay);
+                                    Earn($"Holiday OT ({pay.HolidayOTHours:N2} hrs)", pay.HolidayOTPay);
 
                                     earn.Item().Background("#E0E0E0").Padding(4).Row(r =>
                                     {
@@ -113,17 +121,25 @@ namespace PayrollPH.Services.Export
                                     ded.Item().Background("#EEEEEE").Padding(4)
                                         .Text("DEDUCTIONS").Bold().FontSize(9).FontColor("#000000");
 
-                                    DedRow(ded, "SSS", $"Ph {pay.SSS:N2}");
-                                    DedRow(ded, "PhilHealth", $"Ph {pay.PhilHealth:N2}", "#F7F7F7");
-                                    DedRow(ded, "Pag-IBIG", $"Ph {pay.PagIBIG:N2}");
-                                    DedRow(ded, "SSS Refund", $"- Ph {pay.SSSRefund:N2}", "#F7F7F7");
-                                    DedRow(ded, "Withholding Tax", $"Ph {pay.WithholdingTax:N2}");
-                                    DedRow(ded, "SSS Loan", $"Ph {pay.SSSLoan:N2}", "#F7F7F7");
-                                    DedRow(ded, "Cash Advance", $"Ph {pay.CashAdvance:N2}");
-                                    DedRow(ded, "SSS Adjustment", $"Ph {pay.SSSAdjustment:N2}", "#F7F7F7");
-                                    DedRow(ded, "Meal & Lodging", $"Ph {pay.MealLodging:N2}");
-                                    DedRow(ded, "Earn Adjustment", $"Ph {pay.EarnAdjustment:N2}", "#F7F7F7");
-                                    DedRow(ded, "Ded. Adjustment", $"Ph {pay.DeductionAdjustment:N2}");
+                                    // Zero-amount rows are skipped; stripe from a running index
+                                    int dedIdx = 0;
+                                    void Ded(string label, decimal amount, string? value = null)
+                                    {
+                                        if (amount == 0m) return;
+                                        DedRow(ded, label, value ?? $"Ph {amount:N2}", dedIdx++ % 2 == 1 ? "#F7F7F7" : "#FFFFFF");
+                                    }
+
+                                    Ded("SSS", pay.SSS);
+                                    Ded("PhilHealth", pay.PhilHealth);
+                                    Ded("Pag-IBIG", pay.PagIBIG);
+                                    Ded("SSS Refund", pay.SSSRefund, $"- Ph {pay.SSSRefund:N2}");
+                                    Ded("Withholding Tax", pay.WithholdingTax);
+                                    Ded("SSS Loan", pay.SSSLoan);
+                                    Ded("Cash Advance", pay.CashAdvance);
+                                    Ded("SSS Adjustment", pay.SSSAdjustment);
+                                    Ded("Meal & Lodging", pay.MealLodging);
+                                    Ded("Earn Adjustment", pay.EarnAdjustment);
+                                    Ded("Ded. Adjustment", pay.DeductionAdjustment);
 
                                     ded.Item().Background("#E0E0E0").Padding(4).Row(r =>
                                     {
