@@ -1,4 +1,4 @@
-﻿using QuestPDF.Fluent;
+using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 using PayrollPH.Data.Entities;
@@ -21,195 +21,176 @@ namespace PayrollPH.Services.Export
 
             var document = Document.Create(container =>
             {
-                foreach (var (emp, pay) in records)
+                container.Page(page =>
                 {
-                    container.Page(page =>
+                    page.Size(PageSizes.A4);
+                    page.Margin(18);
+                    page.DefaultTextStyle(x => x.FontFamily("Arial").FontSize(7));
+
+                    page.Content().Column(col =>
                     {
-                        page.Size(PageSizes.A4.Landscape());
-                        page.Margin(18);
-                        page.DefaultTextStyle(x => x.FontFamily("Arial").FontSize(8));
-
-                        // ── Header ────────────────────────────────────────
-                        page.Header().Column(col =>
+                        for (int i = 0; i < records.Count; i++)
                         {
-                            col.Item().Background("#000000").Padding(6).Row(row =>
-                            {
-                                row.RelativeItem().Text("PAYROLL SLIP")
-                                    .FontSize(14).Bold().FontColor("#FFFFFF");
-                                row.RelativeItem().AlignRight().Text(monthName)
-                                    .FontSize(12).Bold().FontColor("#FFFFFF");
-                            });
+                            if (i > 0)
+                                col.Item().PaddingVertical(6).LineHorizontal(0.5f).LineColor("#999999");
 
-                            col.Item().PaddingTop(4).Column(c =>
-                            {
-                                c.Item().Text(text =>
-                                {
-                                    text.Span("Employee No: ").Bold();
-                                    text.Span(emp.EmployeeNumber ?? "-");
-                                    text.Span("     ");
-                                    text.Span("Name: ").Bold();
-                                    text.Span(emp.FullName ?? "-");
-                                });
-                                c.Item().Text(text =>
-                                {
-                                    text.Span("Company: ").Bold();
-                                    text.Span(emp.CompanyName ?? "-");
-                                    text.Span("     ");
-                                    text.Span("Department: ").Bold();
-                                    text.Span(emp.Department ?? "-");
-                                });
-                                c.Item().Text(text =>
-                                {
-                                    text.Span("SSS No: ").Bold();
-                                    text.Span(string.IsNullOrWhiteSpace(emp.SSSNumber) ? "-" : emp.SSSNumber);
-                                    text.Span("     ");
-                                    text.Span("PhilHealth No: ").Bold();
-                                    text.Span(string.IsNullOrWhiteSpace(emp.PhilHealthNumber) ? "-" : emp.PhilHealthNumber);
-                                    text.Span("     ");
-                                    text.Span("Pag-IBIG No: ").Bold();
-                                    text.Span(string.IsNullOrWhiteSpace(emp.PagIBIGNumber) ? "-" : emp.PagIBIGNumber);
-                                });
-                            });
-
-                            col.Item().PaddingTop(4).LineHorizontal(1).LineColor("#000000");
-                        });
-
-                        // ── Content ───────────────────────────────────────
-                        page.Content().PaddingTop(6).Column(col =>
-                        {
-                            col.Item().Row(row =>
-                            {
-                                // Earnings
-                                row.RelativeItem().Column(earn =>
-                                {
-                                    earn.Item().Background("#EEEEEE").Padding(4)
-                                        .Text("EARNINGS").Bold().FontSize(9).FontColor("#000000");
-
-                                    // Zero-amount rows are skipped; stripe from a running index
-                                    int earnIdx = 0;
-                                    void Earn(string label, decimal amount, bool always = false)
-                                    {
-                                        if (!always && amount == 0m) return;
-                                        EarnRow(earn, label, $"Ph {amount:N2}", earnIdx++ % 2 == 1 ? "#F5F5F5" : "#FFFFFF");
-                                    }
-
-                                    Earn($"Basic Pay ({pay.DaysPresent:N1} days)", pay.BasicPay, always: true);
-                                    Earn("Allowance", pay.Allowance);
-                                    var oTax = pay.OtherEarningTaxable ? " (Taxable)" : " (Non-taxable)";
-                                    Earn($"Other Earning{oTax}", pay.OtherEarning);
-                                    Earn("Longevity Pay", pay.LongevityPay);
-                                    Earn($"Holiday Pay ({pay.HolidayHours:N2} hrs)", pay.HolidayPay);
-                                    Earn($"Night Diff. ({pay.NightDifferentialHours:N2} hrs)", pay.NightDifferentialPay);
-                                    Earn($"Regular OT ({pay.RegularOTHours:N2} hrs)", pay.RegularOTPay);
-                                    Earn($"Rest Day OT ({pay.RestdayOTHours:N2} hrs)", pay.RestdayOTPay);
-                                    Earn($"Holiday OT ({pay.HolidayOTHours:N2} hrs)", pay.HolidayOTPay);
-
-                                    earn.Item().Background("#E0E0E0").Padding(4).Row(r =>
-                                    {
-                                        r.RelativeItem().Text("GROSS PAY").Bold().FontSize(9).FontColor("#000000");
-                                        r.ConstantItem(100).AlignRight()
-                                            .Text($"Ph {pay.GrossPay:N2}").Bold().FontSize(9).FontColor("#000000");
-                                    });
-                                });
-
-                                row.ConstantItem(12);
-
-                                // Deductions
-                                row.RelativeItem().Column(ded =>
-                                {
-                                    ded.Item().Background("#EEEEEE").Padding(4)
-                                        .Text("DEDUCTIONS").Bold().FontSize(9).FontColor("#000000");
-
-                                    // Zero-amount rows are skipped; stripe from a running index
-                                    int dedIdx = 0;
-                                    void Ded(string label, decimal amount, string? value = null)
-                                    {
-                                        if (amount == 0m) return;
-                                        DedRow(ded, label, value ?? $"Ph {amount:N2}", dedIdx++ % 2 == 1 ? "#F7F7F7" : "#FFFFFF");
-                                    }
-
-                                    Ded("SSS", pay.SSS);
-                                    Ded("PhilHealth", pay.PhilHealth);
-                                    Ded("Pag-IBIG", pay.PagIBIG);
-                                    Ded("SSS Refund", pay.SSSRefund, $"- Ph {pay.SSSRefund:N2}");
-                                    Ded("Withholding Tax", pay.WithholdingTax);
-                                    Ded("SSS Loan", pay.SSSLoan);
-                                    Ded("Cash Advance", pay.CashAdvance);
-                                    Ded("SSS Adjustment", pay.SSSAdjustment);
-                                    Ded("Meal & Lodging", pay.MealLodging);
-                                    Ded("Earn Adjustment", pay.EarnAdjustment);
-                                    Ded("Ded. Adjustment", pay.DeductionAdjustment);
-
-                                    ded.Item().Background("#E0E0E0").Padding(4).Row(r =>
-                                    {
-                                        r.RelativeItem().Text("TOTAL DEDUCTIONS").Bold().FontSize(9).FontColor("#000000");
-                                        r.ConstantItem(100).AlignRight()
-                                            .Text($"Ph {pay.TotalDeductions:N2}").Bold().FontSize(9).FontColor("#000000");
-                                    });
-                                });
-                            });
-
-                            // Net Pay
-                            col.Item().PaddingTop(8).BorderTop(2).BorderColor("#000000")
-                                .PaddingTop(4).AlignRight()
-                                .Text($"NET PAY:  Ph {pay.NetPay:N2}")
-                                .Bold().FontSize(18).FontColor("#000000");
-
-                            // Signature block
-                            col.Item().PaddingTop(16).Row(row =>
-                            {
-                                row.RelativeItem().Column(c =>
-                                {
-                                    c.Item().Height(30);
-                                    c.Item().BorderBottom(1).BorderColor("#000000");
-                                    c.Item().PaddingTop(3).Text("Employee Signature")
-                                        .FontSize(7).FontColor("#444444");
-                                });
-                                row.ConstantItem(80);
-                                row.RelativeItem().Column(c =>
-                                {
-                                    c.Item().Height(30);
-                                    c.Item().BorderBottom(1).BorderColor("#000000");
-                                    c.Item().PaddingTop(3).Text("Authorized by")
-                                        .FontSize(7).FontColor("#444444");
-                                });
-                            });
-                        });
-
-                        // ── Footer ────────────────────────────────────────
-                        page.Footer().AlignCenter().Text(text =>
-                        {
-                            text.Span($"Generated: {DateTime.Now:MMMM dd, yyyy hh:mm tt}  |  System-generated document.  |  Page ")
-                                .FontSize(7).FontColor("#666666");
-                            text.CurrentPageNumber().FontSize(7).FontColor("#666666");
-                            text.Span(" of ").FontSize(7).FontColor("#666666");
-                            text.TotalPages().FontSize(7).FontColor("#666666");
-                        });
+                            var (emp, pay) = records[i];
+                            // ShowEntire keeps each slip on one page; slips stack
+                            // until the page is full (2-3 per page)
+                            col.Item().ShowEntire().Column(slip => BuildSlip(slip, emp, pay, monthName));
+                        }
                     });
-                }
+
+                    page.Footer().AlignCenter().Text(text =>
+                    {
+                        text.Span($"Generated: {DateTime.Now:MMMM dd, yyyy hh:mm tt}  |  System-generated document.  |  Page ")
+                            .FontSize(6).FontColor("#666666");
+                        text.CurrentPageNumber().FontSize(6).FontColor("#666666");
+                        text.Span(" of ").FontSize(6).FontColor("#666666");
+                        text.TotalPages().FontSize(6).FontColor("#666666");
+                    });
+                });
             });
 
             document.GeneratePdf(filePath);
             return filePath;
         }
 
-        // ── Row helpers — no bool parameter, no Bold(bool) call ────────────
-
-        private static void EarnRow(ColumnDescriptor col, string label, string value, string bg = "#FFFFFF")
+        private static void BuildSlip(ColumnDescriptor slip, Employee emp, PayrollResult pay, string monthName)
         {
-            col.Item().Background(bg).Padding(3).Row(r =>
+            // ── Header ────────────────────────────────────────────────────
+            slip.Item().Row(row =>
             {
-                r.RelativeItem().Text(label).FontSize(8);
-                r.ConstantItem(100).AlignRight().Text(value).FontSize(8);
+                row.RelativeItem().Text("PAYROLL SLIP").FontSize(9).Bold();
+                row.RelativeItem().AlignRight().Text(monthName).FontSize(9).Bold();
+            });
+            slip.Item().PaddingTop(1).LineHorizontal(1).LineColor("#000000");
+
+            slip.Item().PaddingTop(2).Text(text =>
+            {
+                text.Span("Employee No: ").Bold();
+                text.Span(emp.EmployeeNumber ?? "-");
+                text.Span("     ");
+                text.Span("Name: ").Bold();
+                text.Span(emp.FullName ?? "-");
+                text.Span("     ");
+                text.Span("Company: ").Bold();
+                text.Span(emp.CompanyName ?? "-");
+                text.Span("     ");
+                text.Span("Department: ").Bold();
+                text.Span(emp.Department ?? "-");
+            });
+            slip.Item().Text(text =>
+            {
+                text.Span("SSS No: ").Bold();
+                text.Span(string.IsNullOrWhiteSpace(emp.SSSNumber) ? "-" : emp.SSSNumber);
+                text.Span("     ");
+                text.Span("PhilHealth No: ").Bold();
+                text.Span(string.IsNullOrWhiteSpace(emp.PhilHealthNumber) ? "-" : emp.PhilHealthNumber);
+                text.Span("     ");
+                text.Span("Pag-IBIG No: ").Bold();
+                text.Span(string.IsNullOrWhiteSpace(emp.PagIBIGNumber) ? "-" : emp.PagIBIGNumber);
+            });
+
+            // ── Earnings | Deductions ─────────────────────────────────────
+            slip.Item().PaddingTop(3).Row(row =>
+            {
+                row.RelativeItem().Column(earn =>
+                {
+                    earn.Item().BorderBottom(1).BorderColor("#000000").PaddingBottom(1)
+                        .Text("EARNINGS").Bold().FontSize(7.5f);
+
+                    // Zero-amount rows are skipped
+                    void Earn(string label, decimal amount, bool always = false)
+                    {
+                        if (!always && amount == 0m) return;
+                        LineRow(earn, label, $"Ph {amount:N2}");
+                    }
+
+                    Earn($"Basic Pay ({pay.DaysPresent:N1} days)", pay.BasicPay, always: true);
+                    Earn("Allowance", pay.Allowance);
+                    var oTax = pay.OtherEarningTaxable ? " (Taxable)" : " (Non-taxable)";
+                    Earn($"Other Earning{oTax}", pay.OtherEarning);
+                    Earn("Longevity Pay", pay.LongevityPay);
+                    Earn($"Holiday Pay ({pay.HolidayHours:N2} hrs)", pay.HolidayPay);
+                    Earn($"Night Diff. ({pay.NightDifferentialHours:N2} hrs)", pay.NightDifferentialPay);
+                    Earn($"Regular OT ({pay.RegularOTHours:N2} hrs)", pay.RegularOTPay);
+                    Earn($"Rest Day OT ({pay.RestdayOTHours:N2} hrs)", pay.RestdayOTPay);
+                    Earn($"Holiday OT ({pay.HolidayOTHours:N2} hrs)", pay.HolidayOTPay);
+
+                    earn.Item().BorderTop(1).BorderColor("#000000").PaddingTop(1).Row(r =>
+                    {
+                        r.RelativeItem().Text("GROSS PAY").Bold().FontSize(7.5f);
+                        r.ConstantItem(85).AlignRight()
+                            .Text($"Ph {pay.GrossPay:N2}").Bold().FontSize(7.5f);
+                    });
+                });
+
+                row.ConstantItem(16);
+
+                row.RelativeItem().Column(ded =>
+                {
+                    ded.Item().BorderBottom(1).BorderColor("#000000").PaddingBottom(1)
+                        .Text("DEDUCTIONS").Bold().FontSize(7.5f);
+
+                    // Zero-amount rows are skipped
+                    void Ded(string label, decimal amount, string? value = null)
+                    {
+                        if (amount == 0m) return;
+                        LineRow(ded, label, value ?? $"Ph {amount:N2}");
+                    }
+
+                    Ded("SSS", pay.SSS);
+                    Ded("PhilHealth", pay.PhilHealth);
+                    Ded("Pag-IBIG", pay.PagIBIG);
+                    Ded("SSS Refund", pay.SSSRefund, $"- Ph {pay.SSSRefund:N2}");
+                    Ded("Withholding Tax", pay.WithholdingTax);
+                    Ded("SSS Loan", pay.SSSLoan);
+                    Ded("Cash Advance", pay.CashAdvance);
+                    Ded("SSS Adjustment", pay.SSSAdjustment);
+                    Ded("Meal & Lodging", pay.MealLodging);
+                    Ded("Earn Adjustment", pay.EarnAdjustment);
+                    Ded("Ded. Adjustment", pay.DeductionAdjustment);
+
+                    ded.Item().BorderTop(1).BorderColor("#000000").PaddingTop(1).Row(r =>
+                    {
+                        r.RelativeItem().Text("TOTAL DEDUCTIONS").Bold().FontSize(7.5f);
+                        r.ConstantItem(85).AlignRight()
+                            .Text($"Ph {pay.TotalDeductions:N2}").Bold().FontSize(7.5f);
+                    });
+                });
+            });
+
+            // ── Net Pay + Signatures ──────────────────────────────────────
+            slip.Item().PaddingTop(3).Row(row =>
+            {
+                row.RelativeItem().Column(c =>
+                {
+                    c.Item().Height(14);
+                    c.Item().BorderBottom(1).BorderColor("#000000");
+                    c.Item().PaddingTop(2).Text("Employee Signature")
+                        .FontSize(6).FontColor("#444444");
+                });
+                row.ConstantItem(40);
+                row.RelativeItem().Column(c =>
+                {
+                    c.Item().Height(14);
+                    c.Item().BorderBottom(1).BorderColor("#000000");
+                    c.Item().PaddingTop(2).Text("Authorized by")
+                        .FontSize(6).FontColor("#444444");
+                });
+                row.ConstantItem(40);
+                row.RelativeItem().AlignRight().AlignBottom()
+                    .Text($"NET PAY:  Ph {pay.NetPay:N2}").Bold().FontSize(10);
             });
         }
 
-        private static void DedRow(ColumnDescriptor col, string label, string value, string bg = "#FFFFFF")
+        private static void LineRow(ColumnDescriptor col, string label, string value)
         {
-            col.Item().Background(bg).Padding(3).Row(r =>
+            col.Item().Padding(1.5f).Row(r =>
             {
-                r.RelativeItem().Text(label).FontSize(8);
-                r.ConstantItem(100).AlignRight().Text(value).FontSize(8);
+                r.RelativeItem().Text(label).FontSize(7);
+                r.ConstantItem(85).AlignRight().Text(value).FontSize(7);
             });
         }
     }

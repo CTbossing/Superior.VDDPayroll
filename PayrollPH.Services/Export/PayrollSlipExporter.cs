@@ -28,13 +28,14 @@ namespace PayrollPH.Services.Export
                     // ── Header ────────────────────────────────────────────
                     page.Header().Column(col =>
                     {
-                        col.Item().Background("#000000").Padding(5).Row(row =>
+                        col.Item().Row(row =>
                         {
                             row.RelativeItem().Text("PAYROLL SLIP")
-                                .FontSize(10).Bold().FontColor("#FFFFFF");
+                                .FontSize(10).Bold();
                             row.RelativeItem().AlignRight().Text(monthName)
-                                .FontSize(9).Bold().FontColor("#FFFFFF");
+                                .FontSize(9).Bold();
                         });
+                        col.Item().PaddingTop(2).LineHorizontal(1).LineColor("#000000");
 
                         col.Item().PaddingTop(2).Column(c =>
                         {
@@ -79,15 +80,14 @@ namespace PayrollPH.Services.Export
                             // ── Earnings ──────────────────────────────────
                             row.RelativeItem().Column(earn =>
                             {
-                                earn.Item().Background("#EEEEEE").Padding(2)
-                                    .Text("EARNINGS").Bold().FontSize(7).FontColor("#000000");
+                                earn.Item().BorderBottom(1).BorderColor("#000000").PaddingBottom(1)
+                                    .Text("EARNINGS").Bold().FontSize(7);
 
-                                // Zero-amount rows are skipped; stripe from a running index
-                                int earnIdx = 0;
+                                // Zero-amount rows are skipped
                                 void Earn(string label, decimal amount, bool always = false)
                                 {
                                     if (!always && amount == 0m) return;
-                                    EarnRow(earn, label, $"Ph {amount:N2}", earnIdx++ % 2 == 1 ? "#F5F5F5" : "#FFFFFF");
+                                    EarnRow(earn, label, $"Ph {amount:N2}");
                                 }
 
                                 Earn($"Basic Pay ({payroll.DaysPresent:N1} days)", payroll.BasicPay, always: true);
@@ -101,11 +101,11 @@ namespace PayrollPH.Services.Export
                                 Earn($"Rest Day OT ({payroll.RestdayOTHours:N2} hrs)", payroll.RestdayOTPay);
                                 Earn($"Holiday OT ({payroll.HolidayOTHours:N2} hrs)", payroll.HolidayOTPay);
 
-                                earn.Item().Background("#E0E0E0").Padding(3).Row(r =>
+                                earn.Item().BorderTop(1).BorderColor("#000000").PaddingTop(2).Row(r =>
                                 {
-                                    r.RelativeItem().Text("GROSS PAY").Bold().FontSize(7).FontColor("#000000");
+                                    r.RelativeItem().Text("GROSS PAY").Bold().FontSize(7);
                                     r.ConstantItem(90).AlignRight()
-                                        .Text($"Ph {payroll.GrossPay:N2}").Bold().FontSize(7).FontColor("#000000");
+                                        .Text($"Ph {payroll.GrossPay:N2}").Bold().FontSize(7);
                                 });
                             });
 
@@ -114,15 +114,14 @@ namespace PayrollPH.Services.Export
                             // ── Deductions ────────────────────────────────
                             row.RelativeItem().Column(ded =>
                             {
-                                ded.Item().Background("#EEEEEE").Padding(2)
-                                    .Text("DEDUCTIONS").Bold().FontSize(7).FontColor("#000000");
+                                ded.Item().BorderBottom(1).BorderColor("#000000").PaddingBottom(1)
+                                    .Text("DEDUCTIONS").Bold().FontSize(7);
 
-                                // Zero-amount rows are skipped; stripe from a running index
-                                int dedIdx = 0;
+                                // Zero-amount rows are skipped
                                 void Ded(string label, decimal amount, string? value = null)
                                 {
                                     if (amount == 0m) return;
-                                    DedRow(ded, label, value ?? $"Ph {amount:N2}", dedIdx++ % 2 == 1 ? "#F7F7F7" : "#FFFFFF");
+                                    DedRow(ded, label, value ?? $"Ph {amount:N2}");
                                 }
 
                                 Ded("SSS", payroll.SSS);
@@ -137,11 +136,11 @@ namespace PayrollPH.Services.Export
                                 Ded("Ded. Adjustment", payroll.DeductionAdjustment);
                                 Ded("Withholding Tax", payroll.WithholdingTax);
 
-                                ded.Item().Background("#E0E0E0").Padding(3).Row(r =>
+                                ded.Item().BorderTop(1).BorderColor("#000000").PaddingTop(2).Row(r =>
                                 {
-                                    r.RelativeItem().Text("TOTAL DEDUCTIONS").Bold().FontSize(7).FontColor("#000000");
+                                    r.RelativeItem().Text("TOTAL DEDUCTIONS").Bold().FontSize(7);
                                     r.ConstantItem(90).AlignRight()
-                                        .Text($"Ph {payroll.TotalDeductions:N2}").Bold().FontSize(7).FontColor("#000000");
+                                        .Text($"Ph {payroll.TotalDeductions:N2}").Bold().FontSize(7);
                                 });
                             });
                         });
@@ -151,7 +150,7 @@ namespace PayrollPH.Services.Export
                             .BorderTop(1).BorderColor("#000000")
                             .PaddingTop(5).AlignRight()
                             .Text($"NET PAY:  Ph {payroll.NetPay:N2}")
-                            .Bold().FontSize(13).FontColor("#000000");
+                            .Bold().FontSize(13);
 
                         // ── Signature block ───────────────────────────────
                         col.Item().PaddingTop(10).Row(row =>
@@ -187,18 +186,18 @@ namespace PayrollPH.Services.Export
             return filePath;
         }
 
-        private static void EarnRow(ColumnDescriptor col, string label, string value, string bg = "#FFFFFF")
+        private static void EarnRow(ColumnDescriptor col, string label, string value)
         {
-            col.Item().Background(bg).Padding(1.5f).Row(r =>
+            col.Item().Padding(1.5f).Row(r =>
             {
                 r.RelativeItem().Text(label).FontSize(6);
                 r.ConstantItem(90).AlignRight().Text(value).FontSize(6);
             });
         }
 
-        private static void DedRow(ColumnDescriptor col, string label, string value, string bg = "#FFFFFF")
+        private static void DedRow(ColumnDescriptor col, string label, string value)
         {
-            col.Item().Background(bg).Padding(1.5f).Row(r =>
+            col.Item().Padding(1.5f).Row(r =>
             {
                 r.RelativeItem().Text(label).FontSize(6);
                 r.ConstantItem(90).AlignRight().Text(value).FontSize(6);
