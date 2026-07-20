@@ -90,7 +90,6 @@ namespace PayrollPH.Services.Export
                                     EarnRow(earn, label, $"Ph {amount:N2}", earnIdx++ % 2 == 1 ? "#F5F5F5" : "#FFFFFF");
                                 }
 
-                                Earn("Monthly Basic Salary", employee.MonthlyBasicSalary, always: true);
                                 Earn($"Basic Pay ({payroll.DaysPresent:N1} days)", payroll.BasicPay, always: true);
                                 Earn("Allowance", payroll.Allowance);
                                 var otherTax = payroll.OtherEarningTaxable ? " (Taxable)" : " (Non-taxable)";
