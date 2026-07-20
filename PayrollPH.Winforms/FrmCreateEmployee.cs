@@ -35,6 +35,12 @@ namespace PayrollPH.Winforms
             { "S", "S1", "S2", "S3", "S4", "ME", "ME1", "ME2", "ME3", "ME4" });
             cboTaxStatus.SelectedIndex = 0;
 
+            cboCompanyName.Items.Clear();
+            cboCompanyName.Items.AddRange(EmployeeOptions.Companies);
+
+            cboBranchCreate.Items.Clear();
+            cboBranchCreate.Items.AddRange(EmployeeOptions.Branches);
+
             dtpBirthDate.Value = DateTime.Today.AddYears(-20);
             dtpBirthDate.MaxDate = DateTime.Today;
 
@@ -69,7 +75,7 @@ namespace PayrollPH.Winforms
                                             : txtMiddleName.Text.Trim(),
                     Surname = txtSurname.Text.Trim(),
                     BirthDate = dtpBirthDate.Value.Date,
-                    CompanyName = string.IsNullOrWhiteSpace(txtCompanyName.Text) ? null : txtCompanyName.Text.Trim(),
+                    CompanyName = cboCompanyName.SelectedItem?.ToString(),
                     Department = txtDepartment.Text.Trim(),
                     Position = txtPosition.Text.Trim(),
                     EmployeeType = cboEmployeeType.SelectedIndex == 0
@@ -87,7 +93,7 @@ namespace PayrollPH.Winforms
                     HireDate = dtpHireDate.Value.Date,
                     Allowance = nudAllowance.Value,
                     LongevityPay = nudLongevityPay.Value,
-                    Branch = txtBranchCreate.Text.Trim(),
+                    Branch = cboBranchCreate.SelectedItem?.ToString(),
                     BankAccount = txtBankAccount.Text.Trim(),
                     SSSNumber = txtSSSNumber.Text.Trim(),
                     PhilHealthNumber = txtPhilHealthNumber.Text.Trim(),

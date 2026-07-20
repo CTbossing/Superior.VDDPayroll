@@ -25,7 +25,7 @@ namespace PayrollPH.Winforms
             lblBirth = new Label();
             dtpBirthDate = new DateTimePicker();
             lblCompany = new Label();
-            txtCompanyName = new TextBox();
+            cboCompanyName = new ComboBox();
             lblDept = new Label();
             txtDepartment = new TextBox();
             lblPos = new Label();
@@ -50,7 +50,7 @@ namespace PayrollPH.Winforms
             lblHireDate = new Label();
             dtpHireDate = new DateTimePicker();
             lblBranch = new Label();
-            txtBranch = new TextBox();
+            cboBranch = new ComboBox();
             grpComp = new GroupBox();
             lblSal = new Label();
             nudSalary = new NumericUpDown();
@@ -124,7 +124,7 @@ namespace PayrollPH.Winforms
             grpPersonal.Controls.Add(lblBirth);
             grpPersonal.Controls.Add(dtpBirthDate);
             grpPersonal.Controls.Add(lblCompany);
-            grpPersonal.Controls.Add(txtCompanyName);
+            grpPersonal.Controls.Add(cboCompanyName);
             grpPersonal.Controls.Add(lblDept);
             grpPersonal.Controls.Add(txtDepartment);
             grpPersonal.Controls.Add(lblPos);
@@ -241,13 +241,14 @@ namespace PayrollPH.Winforms
             lblCompany.TabIndex = 10;
             lblCompany.Text = "Company Name";
             // 
-            // txtCompanyName
-            // 
-            txtCompanyName.Font = new Font("Segoe UI", 11F);
-            txtCompanyName.Location = new Point(160, 152);
-            txtCompanyName.Name = "txtCompanyName";
-            txtCompanyName.Size = new Size(200, 27);
-            txtCompanyName.TabIndex = 11;
+            // cboCompanyName
+            //
+            cboCompanyName.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboCompanyName.Font = new Font("Segoe UI", 11F);
+            cboCompanyName.Location = new Point(160, 152);
+            cboCompanyName.Name = "cboCompanyName";
+            cboCompanyName.Size = new Size(200, 28);
+            cboCompanyName.TabIndex = 11;
             // 
             // lblDept
             // 
@@ -364,7 +365,7 @@ namespace PayrollPH.Winforms
             grpEmployment.Controls.Add(lblHireDate);
             grpEmployment.Controls.Add(dtpHireDate);
             grpEmployment.Controls.Add(lblBranch);
-            grpEmployment.Controls.Add(txtBranch);
+            grpEmployment.Controls.Add(cboBranch);
             grpEmployment.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             grpEmployment.Location = new Point(10, 318);
             grpEmployment.Name = "grpEmployment";
@@ -472,13 +473,14 @@ namespace PayrollPH.Winforms
             lblBranch.TabIndex = 10;
             lblBranch.Text = "Branch";
             // 
-            // txtBranch
-            // 
-            txtBranch.Font = new Font("Segoe UI", 11F);
-            txtBranch.Location = new Point(160, 88);
-            txtBranch.Name = "txtBranch";
-            txtBranch.Size = new Size(200, 27);
-            txtBranch.TabIndex = 11;
+            // cboBranch
+            //
+            cboBranch.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboBranch.Font = new Font("Segoe UI", 11F);
+            cboBranch.Location = new Point(160, 88);
+            cboBranch.Name = "cboBranch";
+            cboBranch.Size = new Size(200, 28);
+            cboBranch.TabIndex = 11;
             // 
             // grpComp
             // 
@@ -807,7 +809,7 @@ namespace PayrollPH.Winforms
         private System.Windows.Forms.Label lblBirth;
         private System.Windows.Forms.DateTimePicker dtpBirthDate;
         private System.Windows.Forms.Label lblCompany;
-        private System.Windows.Forms.TextBox txtCompanyName;
+        private System.Windows.Forms.ComboBox cboCompanyName;
         private System.Windows.Forms.Label lblDept;
         private System.Windows.Forms.TextBox txtDepartment;
         private System.Windows.Forms.Label lblPos;
@@ -832,7 +834,7 @@ namespace PayrollPH.Winforms
         private System.Windows.Forms.Label lblHireDate;
         private System.Windows.Forms.DateTimePicker dtpHireDate;
         private System.Windows.Forms.Label lblBranch;
-        private System.Windows.Forms.TextBox txtBranch;
+        private System.Windows.Forms.ComboBox cboBranch;
         private System.Windows.Forms.GroupBox grpComp;
         private System.Windows.Forms.Label lblSal;
         private System.Windows.Forms.NumericUpDown nudSalary;

@@ -46,6 +46,12 @@ namespace PayrollPH.Winforms
             cboTaxStatus.Items.AddRange(new object[]
             { "S", "S1", "S2", "S3", "S4", "ME", "ME1", "ME2", "ME3", "ME4" });
 
+            cboCompanyName.Items.Clear();
+            cboCompanyName.Items.AddRange(EmployeeOptions.Companies);
+
+            cboBranch.Items.Clear();
+            cboBranch.Items.AddRange(EmployeeOptions.Branches);
+
             cboStatus.Items.Clear();
             cboStatus.Items.Add("Active");
             cboStatus.Items.Add("Inactive");
@@ -78,7 +84,7 @@ namespace PayrollPH.Winforms
             if (_employee.BirthDate.HasValue)
                 dtpBirthDate.Value = _employee.BirthDate.Value;
 
-            txtCompanyName.Text = _employee.CompanyName ?? string.Empty;
+            SelectComboValue(cboCompanyName, _employee.CompanyName);
             txtDepartment.Text = _employee.Department;
             txtPosition.Text = _employee.Position;
 
@@ -107,8 +113,8 @@ namespace PayrollPH.Winforms
 
             // Branch — HR/SuperAdmin only
             bool canManage = PayrollPH.Common.Roles.CanManageEmployees(UserSession.RoleName);
-            txtBranch.Enabled = canManage;
-            txtBranch.Text = _employee.Branch ?? string.Empty;
+            cboBranch.Enabled = canManage;
+            SelectComboValue(cboBranch, _employee.Branch);
             txtBankAccount.Enabled = canManage;
             txtBankAccount.Text = _employee.BankAccount ?? string.Empty;
 
@@ -138,7 +144,7 @@ namespace PayrollPH.Winforms
                                                 : txtMiddleName.Text.Trim();
                 _employee.Surname = txtSurname.Text.Trim();
                 _employee.BirthDate = dtpBirthDate.Value.Date;
-                _employee.CompanyName = string.IsNullOrWhiteSpace(txtCompanyName.Text) ? null : txtCompanyName.Text.Trim();
+                _employee.CompanyName = cboCompanyName.SelectedItem?.ToString();
                 _employee.Department = txtDepartment.Text.Trim();
                 _employee.Position = txtPosition.Text.Trim();
                 _employee.EmployeeType = cboEmployeeType.SelectedIndex == 0
@@ -152,7 +158,7 @@ namespace PayrollPH.Winforms
                 _employee.VLCredit = nudVL.Value;
                 _employee.SLCredit = nudSL.Value;
                 _employee.HireDate = dtpHireDate.Value.Date;
-                if (txtBranch.Enabled) _employee.Branch = txtBranch.Text.Trim();
+                if (cboBranch.Enabled) _employee.Branch = cboBranch.SelectedItem?.ToString();
                 if (txtBankAccount.Enabled) _employee.BankAccount = txtBankAccount.Text.Trim();
                 _employee.SSSNumber = txtSSSNumber.Text.Trim();
                 _employee.PhilHealthNumber = txtPhilHealthNumber.Text.Trim();
@@ -230,5 +236,25 @@ namespace PayrollPH.Winforms
 
         private static void ShowWarning(string msg) =>
             MessageBox.Show(msg, "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+        /// <summary>
+        /// Selects the given value in a DropDownList combo; a legacy value not in
+        /// the fixed list is appended so the record still displays correctly.
+        /// </summary>
+        private static void SelectComboValue(ComboBox combo, string? value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                combo.SelectedIndex = -1;
+                return;
+            }
+
+            combo.SelectedItem = value;
+            if (combo.SelectedIndex < 0)
+            {
+                combo.Items.Add(value);
+                combo.SelectedItem = value;
+            }
+        }
     }
 }

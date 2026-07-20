@@ -25,7 +25,7 @@ namespace PayrollPH.Winforms
             this.lblBirth = new System.Windows.Forms.Label();
             this.dtpBirthDate = new System.Windows.Forms.DateTimePicker();
             this.lblCompany = new System.Windows.Forms.Label();
-            this.txtCompanyName = new System.Windows.Forms.TextBox();
+            this.cboCompanyName = new System.Windows.Forms.ComboBox();
             this.lblDept = new System.Windows.Forms.Label();
             this.txtDepartment = new System.Windows.Forms.TextBox();
             this.lblPos = new System.Windows.Forms.Label();
@@ -48,7 +48,7 @@ namespace PayrollPH.Winforms
             this.lblHireDate = new System.Windows.Forms.Label();
             this.dtpHireDate = new System.Windows.Forms.DateTimePicker();
             this.lblBranch = new System.Windows.Forms.Label();
-            this.txtBranchCreate = new System.Windows.Forms.TextBox();
+            this.cboBranchCreate = new System.Windows.Forms.ComboBox();
             this.lblNote = new System.Windows.Forms.Label();
             this.grpComp = new System.Windows.Forms.GroupBox();
             this.lblSal = new System.Windows.Forms.Label();
@@ -122,7 +122,7 @@ namespace PayrollPH.Winforms
             this.grpPersonal.Controls.Add(this.lblBirth);
             this.grpPersonal.Controls.Add(this.dtpBirthDate);
             this.grpPersonal.Controls.Add(this.lblCompany);
-            this.grpPersonal.Controls.Add(this.txtCompanyName);
+            this.grpPersonal.Controls.Add(this.cboCompanyName);
             this.grpPersonal.Controls.Add(this.lblDept);
             this.grpPersonal.Controls.Add(this.txtDepartment);
             this.grpPersonal.Controls.Add(this.lblPos);
@@ -239,13 +239,14 @@ namespace PayrollPH.Winforms
             this.lblCompany.TabIndex = 10;
             this.lblCompany.Text = "Company Name";
             //
-            // txtCompanyName
+            // cboCompanyName
             //
-            this.txtCompanyName.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txtCompanyName.Location = new System.Drawing.Point(160, 152);
-            this.txtCompanyName.Name = "txtCompanyName";
-            this.txtCompanyName.Size = new System.Drawing.Size(200, 27);
-            this.txtCompanyName.TabIndex = 11;
+            this.cboCompanyName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboCompanyName.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.cboCompanyName.Location = new System.Drawing.Point(160, 152);
+            this.cboCompanyName.Name = "cboCompanyName";
+            this.cboCompanyName.Size = new System.Drawing.Size(200, 28);
+            this.cboCompanyName.TabIndex = 11;
             //
             // lblDept
             //
@@ -360,7 +361,7 @@ namespace PayrollPH.Winforms
             this.grpEmployment.Controls.Add(this.lblHireDate);
             this.grpEmployment.Controls.Add(this.dtpHireDate);
             this.grpEmployment.Controls.Add(this.lblBranch);
-            this.grpEmployment.Controls.Add(this.txtBranchCreate);
+            this.grpEmployment.Controls.Add(this.cboBranchCreate);
             this.grpEmployment.Controls.Add(this.lblNote);
             this.grpEmployment.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.grpEmployment.Location = new System.Drawing.Point(10, 318);
@@ -451,13 +452,14 @@ namespace PayrollPH.Winforms
             this.lblBranch.TabIndex = 8;
             this.lblBranch.Text = "Branch";
             //
-            // txtBranchCreate
+            // cboBranchCreate
             //
-            this.txtBranchCreate.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txtBranchCreate.Location = new System.Drawing.Point(160, 88);
-            this.txtBranchCreate.Name = "txtBranchCreate";
-            this.txtBranchCreate.Size = new System.Drawing.Size(200, 27);
-            this.txtBranchCreate.TabIndex = 9;
+            this.cboBranchCreate.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboBranchCreate.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.cboBranchCreate.Location = new System.Drawing.Point(160, 88);
+            this.cboBranchCreate.Name = "cboBranchCreate";
+            this.cboBranchCreate.Size = new System.Drawing.Size(200, 28);
+            this.cboBranchCreate.TabIndex = 9;
             //
             // lblNote
             //
@@ -796,7 +798,7 @@ namespace PayrollPH.Winforms
         private System.Windows.Forms.Label lblBirth;
         private System.Windows.Forms.DateTimePicker dtpBirthDate;
         private System.Windows.Forms.Label lblCompany;
-        private System.Windows.Forms.TextBox txtCompanyName;
+        private System.Windows.Forms.ComboBox cboCompanyName;
         private System.Windows.Forms.Label lblDept;
         private System.Windows.Forms.TextBox txtDepartment;
         private System.Windows.Forms.Label lblPos;
@@ -819,7 +821,7 @@ namespace PayrollPH.Winforms
         private System.Windows.Forms.Label lblHireDate;
         private System.Windows.Forms.DateTimePicker dtpHireDate;
         private System.Windows.Forms.Label lblBranch;
-        private System.Windows.Forms.TextBox txtBranchCreate;
+        private System.Windows.Forms.ComboBox cboBranchCreate;
         private System.Windows.Forms.Label lblNote;
         private System.Windows.Forms.GroupBox grpComp;
         private System.Windows.Forms.Label lblSal;
