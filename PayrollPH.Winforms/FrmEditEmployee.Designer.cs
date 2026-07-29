@@ -52,8 +52,6 @@ namespace PayrollPH.Winforms
             lblBranch = new Label();
             txtBranch = new TextBox();
             grpComp = new GroupBox();
-            lblSal = new Label();
-            nudSalary = new NumericUpDown();
             lblRate = new Label();
             nudRatePerDay = new NumericUpDown();
             lblVL = new Label();
@@ -80,7 +78,6 @@ namespace PayrollPH.Winforms
             grpPersonal.SuspendLayout();
             grpEmployment.SuspendLayout();
             grpComp.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)nudSalary).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudRatePerDay).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudVL).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudSL).BeginInit();
@@ -482,8 +479,6 @@ namespace PayrollPH.Winforms
             // 
             // grpComp
             // 
-            grpComp.Controls.Add(lblSal);
-            grpComp.Controls.Add(nudSalary);
             grpComp.Controls.Add(lblRate);
             grpComp.Controls.Add(nudRatePerDay);
             grpComp.Controls.Add(lblVL);
@@ -505,119 +500,99 @@ namespace PayrollPH.Winforms
             grpComp.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             grpComp.Location = new Point(617, 56);
             grpComp.Name = "grpComp";
-            grpComp.Size = new Size(597, 222);
+            grpComp.Size = new Size(597, 190);
             grpComp.TabIndex = 3;
             grpComp.TabStop = false;
             grpComp.Text = "Compensation & Leave Credits";
-            // 
-            // lblSal
-            // 
-            lblSal.Font = new Font("Segoe UI", 10F);
-            lblSal.Location = new Point(12, 24);
-            lblSal.Name = "lblSal";
-            lblSal.Size = new Size(145, 27);
-            lblSal.TabIndex = 0;
-            lblSal.Text = "Monthly Salary *";
-            // 
-            // nudSalary
-            // 
-            nudSalary.DecimalPlaces = 2;
-            nudSalary.Font = new Font("Segoe UI", 11F);
-            nudSalary.Increment = new decimal(new int[] { 500, 0, 0, 0 });
-            nudSalary.Location = new Point(160, 24);
-            nudSalary.Name = "nudSalary";
-            nudSalary.Size = new Size(200, 27);
-            nudSalary.TabIndex = 1;
-            nudSalary.ThousandsSeparator = true;
-            // 
+            //
             // lblRate
-            // 
+            //
             lblRate.Font = new Font("Segoe UI", 10F);
-            lblRate.Location = new Point(12, 56);
+            lblRate.Location = new Point(12, 24);
             lblRate.Name = "lblRate";
             lblRate.Size = new Size(145, 27);
             lblRate.TabIndex = 2;
             lblRate.Text = "Rate Per Day";
-            // 
+            //
             // nudRatePerDay
-            // 
+            //
             nudRatePerDay.DecimalPlaces = 2;
             nudRatePerDay.Font = new Font("Segoe UI", 11F);
-            nudRatePerDay.Location = new Point(160, 56);
+            nudRatePerDay.Location = new Point(160, 24);
             nudRatePerDay.Name = "nudRatePerDay";
             nudRatePerDay.Size = new Size(200, 27);
             nudRatePerDay.TabIndex = 3;
             nudRatePerDay.ThousandsSeparator = true;
-            // 
+            //
             // lblVL
-            // 
+            //
             lblVL.Font = new Font("Segoe UI", 10F);
-            lblVL.Location = new Point(12, 88);
+            lblVL.Location = new Point(12, 56);
             lblVL.Name = "lblVL";
             lblVL.Size = new Size(145, 27);
             lblVL.TabIndex = 4;
             lblVL.Text = "VL Credits";
-            // 
+            //
             // nudVL
-            // 
+            //
             nudVL.DecimalPlaces = 2;
             nudVL.Font = new Font("Segoe UI", 11F);
-            nudVL.Location = new Point(160, 88);
+            nudVL.Location = new Point(160, 56);
             nudVL.Name = "nudVL";
             nudVL.Size = new Size(200, 27);
             nudVL.TabIndex = 5;
-            // 
+            //
             // lblSL
-            // 
+            //
             lblSL.Font = new Font("Segoe UI", 10F);
-            lblSL.Location = new Point(368, 88);
+            lblSL.Location = new Point(368, 56);
             lblSL.Name = "lblSL";
             lblSL.Size = new Size(100, 27);
             lblSL.TabIndex = 6;
             lblSL.Text = "SL Credits";
-            // 
+            //
             // nudSL
-            // 
+            //
             nudSL.DecimalPlaces = 2;
             nudSL.Font = new Font("Segoe UI", 11F);
-            nudSL.Location = new Point(472, 88);
+            nudSL.Location = new Point(472, 56);
             nudSL.Name = "nudSL";
             nudSL.Size = new Size(115, 27);
             nudSL.TabIndex = 7;
-            // 
+            //
             // lblAllow
-            // 
+            //
             lblAllow.Font = new Font("Segoe UI", 10F);
-            lblAllow.Location = new Point(12, 120);
+            lblAllow.Location = new Point(12, 88);
             lblAllow.Name = "lblAllow";
             lblAllow.Size = new Size(145, 27);
             lblAllow.TabIndex = 8;
             lblAllow.Text = "Daily Allow. Rate";
-            // 
+            //
             // nudAllowance
-            // 
+            //
             nudAllowance.DecimalPlaces = 2;
             nudAllowance.Font = new Font("Segoe UI", 11F);
-            nudAllowance.Location = new Point(160, 120);
+            nudAllowance.Location = new Point(160, 88);
             nudAllowance.Name = "nudAllowance";
             nudAllowance.Size = new Size(200, 27);
             nudAllowance.TabIndex = 9;
             nudAllowance.ThousandsSeparator = true;
-            // 
+            //
             // lblLongevity
-            // 
+            //
             lblLongevity.Font = new Font("Segoe UI", 10F);
-            lblLongevity.Location = new Point(368, 120);
+            lblLongevity.Location = new Point(368, 88);
             lblLongevity.Name = "lblLongevity";
             lblLongevity.Size = new Size(100, 27);
             lblLongevity.TabIndex = 10;
             lblLongevity.Text = "Longevity Pay";
-            // 
+            //
             // nudLongevityPay
-            // 
+            //
             nudLongevityPay.DecimalPlaces = 2;
             nudLongevityPay.Font = new Font("Segoe UI", 11F);
-            nudLongevityPay.Location = new Point(472, 120);
+            nudLongevityPay.Location = new Point(472, 88);
             nudLongevityPay.Name = "nudLongevityPay";
             nudLongevityPay.Size = new Size(115, 27);
             nudLongevityPay.TabIndex = 11;
@@ -626,79 +601,79 @@ namespace PayrollPH.Winforms
             // lblGovBenefits
             // 
             lblGovBenefits.Font = new Font("Segoe UI", 10F);
-            lblGovBenefits.Location = new Point(12, 152);
+            lblGovBenefits.Location = new Point(12, 120);
             lblGovBenefits.Name = "lblGovBenefits";
             lblGovBenefits.Size = new Size(145, 27);
             lblGovBenefits.TabIndex = 12;
             lblGovBenefits.Text = "Gov. Benefits";
-            // 
+            //
             // chkHasSSS
-            // 
+            //
             chkHasSSS.Checked = true;
             chkHasSSS.CheckState = CheckState.Checked;
             chkHasSSS.Font = new Font("Segoe UI", 10F);
-            chkHasSSS.Location = new Point(160, 154);
+            chkHasSSS.Location = new Point(160, 122);
             chkHasSSS.Name = "chkHasSSS";
             chkHasSSS.Size = new Size(60, 24);
             chkHasSSS.TabIndex = 13;
             chkHasSSS.Text = "SSS";
-            // 
+            //
             // chkHasPhilHealth
-            // 
+            //
             chkHasPhilHealth.Checked = true;
             chkHasPhilHealth.CheckState = CheckState.Checked;
             chkHasPhilHealth.Font = new Font("Segoe UI", 10F);
-            chkHasPhilHealth.Location = new Point(230, 154);
+            chkHasPhilHealth.Location = new Point(230, 122);
             chkHasPhilHealth.Name = "chkHasPhilHealth";
             chkHasPhilHealth.Size = new Size(100, 24);
             chkHasPhilHealth.TabIndex = 14;
             chkHasPhilHealth.Text = "PhilHealth";
-            // 
+            //
             // chkHasPagIBIG
-            // 
+            //
             chkHasPagIBIG.Checked = true;
             chkHasPagIBIG.CheckState = CheckState.Checked;
             chkHasPagIBIG.Font = new Font("Segoe UI", 10F);
-            chkHasPagIBIG.Location = new Point(340, 154);
+            chkHasPagIBIG.Location = new Point(340, 122);
             chkHasPagIBIG.Name = "chkHasPagIBIG";
             chkHasPagIBIG.Size = new Size(95, 24);
             chkHasPagIBIG.TabIndex = 15;
             chkHasPagIBIG.Text = "Pag-IBIG";
-            // 
+            //
             // lblPhilHealthDef
-            // 
+            //
             lblPhilHealthDef.Font = new Font("Segoe UI", 10F);
-            lblPhilHealthDef.Location = new Point(12, 184);
+            lblPhilHealthDef.Location = new Point(12, 152);
             lblPhilHealthDef.Name = "lblPhilHealthDef";
             lblPhilHealthDef.Size = new Size(145, 27);
             lblPhilHealthDef.TabIndex = 16;
             lblPhilHealthDef.Text = "PhilHealth Default";
-            // 
+            //
             // nudPhilHealthDefault
-            // 
+            //
             nudPhilHealthDefault.DecimalPlaces = 2;
             nudPhilHealthDefault.Font = new Font("Segoe UI", 11F);
-            nudPhilHealthDefault.Location = new Point(160, 184);
+            nudPhilHealthDefault.Location = new Point(160, 152);
             nudPhilHealthDefault.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             nudPhilHealthDefault.Name = "nudPhilHealthDefault";
             nudPhilHealthDefault.Size = new Size(200, 27);
             nudPhilHealthDefault.TabIndex = 17;
             nudPhilHealthDefault.ThousandsSeparator = true;
-            // 
+            //
             // lblPagIBIGDef
-            // 
+            //
             lblPagIBIGDef.Font = new Font("Segoe UI", 10F);
-            lblPagIBIGDef.Location = new Point(368, 184);
+            lblPagIBIGDef.Location = new Point(368, 152);
             lblPagIBIGDef.Name = "lblPagIBIGDef";
             lblPagIBIGDef.Size = new Size(100, 27);
             lblPagIBIGDef.TabIndex = 18;
             lblPagIBIGDef.Text = "Pag-IBIG Default";
-            // 
+            //
             // nudPagIBIGDefault
-            // 
+            //
             nudPagIBIGDefault.DecimalPlaces = 2;
             nudPagIBIGDefault.Font = new Font("Segoe UI", 11F);
-            nudPagIBIGDefault.Location = new Point(472, 184);
+            nudPagIBIGDefault.Location = new Point(472, 152);
             nudPagIBIGDefault.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             nudPagIBIGDefault.Name = "nudPagIBIGDefault";
             nudPagIBIGDefault.Size = new Size(115, 27);
@@ -780,7 +755,6 @@ namespace PayrollPH.Winforms
             grpEmployment.ResumeLayout(false);
             grpEmployment.PerformLayout();
             grpComp.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)nudSalary).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudRatePerDay).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudVL).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudSL).EndInit();
@@ -834,8 +808,6 @@ namespace PayrollPH.Winforms
         private System.Windows.Forms.Label lblBranch;
         private System.Windows.Forms.TextBox txtBranch;
         private System.Windows.Forms.GroupBox grpComp;
-        private System.Windows.Forms.Label lblSal;
-        private System.Windows.Forms.NumericUpDown nudSalary;
         private System.Windows.Forms.Label lblRate;
         private System.Windows.Forms.NumericUpDown nudRatePerDay;
         private System.Windows.Forms.Label lblVL;

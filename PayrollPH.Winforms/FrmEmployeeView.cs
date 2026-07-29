@@ -62,7 +62,6 @@ namespace PayrollPH.Winforms
                 ? "Semi-Monthly" : "Monthly";
             txtBranch.Text = string.IsNullOrWhiteSpace(_employee.Branch) ? "-" : _employee.Branch;
             txtHireDate.Text = _employee.HireDate == default ? "" : _employee.HireDate.ToString("yyyy-MM-dd");
-            txtSalary.Text = _employee.MonthlyBasicSalary.ToString("N2");
             txtRatePerDay.Text = _employee.RatePerDay.ToString("N2");
             txtVLCredit.Text = _employee.VLCredit.ToString("N2");
             txtSLCredit.Text = _employee.SLCredit.ToString("N2");

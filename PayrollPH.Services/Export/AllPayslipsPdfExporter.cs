@@ -85,17 +85,17 @@ namespace PayrollPH.Services.Export
                                     earn.Item().Background("#EEEEEE").Padding(4)
                                         .Text("EARNINGS").Bold().FontSize(9).FontColor("#000000");
 
-                                    EarnRow(earn, "Monthly Basic Salary", $"Ph {emp.MonthlyBasicSalary:N2}");
                                     EarnRow(earn, $"Basic Pay ({pay.DaysPresent:N1} days)", $"Ph {pay.BasicPay:N2}", "#F5F5F5");
                                     EarnRow(earn, "Allowance", $"Ph {pay.Allowance:N2}");
                                     var oTax = pay.OtherEarningTaxable ? " (Taxable)" : " (Non-taxable)";
                                     EarnRow(earn, $"Other Earning{oTax}", $"Ph {pay.OtherEarning:N2}", "#F5F5F5");
                                     EarnRow(earn, "Longevity Pay", $"Ph {pay.LongevityPay:N2}");
-                                    EarnRow(earn, $"Holiday Pay ({pay.HolidayHours:N2} hrs)", $"Ph {pay.HolidayPay:N2}");
-                                    EarnRow(earn, $"Night Diff. ({pay.NightDifferentialHours:N2} hrs)", $"Ph {pay.NightDifferentialPay:N2}", "#F5F5F5");
+                                    EarnRow(earn, $"Reg. Holiday ({pay.HolidayHours:N2} hrs)", $"Ph {pay.HolidayPay:N2}");
+                                    EarnRow(earn, $"Special Day ({pay.SpecialHolidayHours:N2} hrs)", $"Ph {pay.SpecialHolidayPay:N2}", "#F5F5F5");
+                                    EarnRow(earn, $"Night Diff. ({pay.NightDifferentialHours:N2} hrs)", $"Ph {pay.NightDifferentialPay:N2}");
                                     EarnRow(earn, $"Regular OT ({pay.RegularOTHours:N2} hrs)", $"Ph {pay.RegularOTPay:N2}");
                                     EarnRow(earn, $"Rest Day OT ({pay.RestdayOTHours:N2} hrs)", $"Ph {pay.RestdayOTPay:N2}", "#F5F5F5");
-                                    EarnRow(earn, $"Holiday OT ({pay.HolidayOTHours:N2} hrs)", $"Ph {pay.HolidayOTPay:N2}");
+                                    EarnRow(earn, $"Reg. Holiday OT ({pay.HolidayOTHours:N2} hrs)", $"Ph {pay.HolidayOTPay:N2}");
 
                                     earn.Item().Background("#E0E0E0").Padding(4).Row(r =>
                                     {

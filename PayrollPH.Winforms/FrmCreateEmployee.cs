@@ -46,7 +46,6 @@ namespace PayrollPH.Winforms
             dtpHireDate.Value = DateTime.Today;
             dtpHireDate.MaxDate = DateTime.Today;
 
-            nudSalary.Maximum = 9_999_999;
             nudRatePerDay.Maximum = 999_999;
             nudAllowance.Maximum = 999_999;
             nudLongevityPay.Maximum = 999_999;
@@ -76,7 +75,6 @@ namespace PayrollPH.Winforms
                                             ? EmployeeType.Regular
                                             : EmployeeType.Contractual,
                     Status = PayrollPH.Common.Enums.EmployeeStatus.Active,
-                    MonthlyBasicSalary = nudSalary.Value,
                     RatePerDay = nudRatePerDay.Value,
                     TaxStatus = cboTaxStatus.SelectedItem?.ToString(),
                     VLCredit = nudVL.Value,
@@ -138,9 +136,6 @@ namespace PayrollPH.Winforms
 
             if (string.IsNullOrWhiteSpace(txtPosition.Text))
             { ShowWarning("Position is required."); txtPosition.Focus(); return false; }
-
-            if (nudSalary.Value <= 0)
-            { ShowWarning("Monthly Basic Salary must be greater than zero."); nudSalary.Focus(); return false; }
 
             if (nudRatePerDay.Value <= 0)
             { ShowWarning("Rate Per Day must be greater than zero."); nudRatePerDay.Focus(); return false; }

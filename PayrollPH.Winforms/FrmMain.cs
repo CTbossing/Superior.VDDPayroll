@@ -127,7 +127,6 @@ namespace PayrollPH.Winforms
                     e.Position,
                     e.EmployeeType,
                     e.Status,
-                    e.MonthlyBasicSalary,
                     e.UpdatedAt,
                     e.CreatedAt
                 })
@@ -144,7 +143,6 @@ namespace PayrollPH.Winforms
                     e.Position,
                     EmployeeType = e.EmployeeType.ToString(),
                     Status = e.Status.ToString(),
-                    e.MonthlyBasicSalary,
                     LastUpdated = e.UpdatedAt ?? e.CreatedAt
                 })
                 .ToList();
@@ -157,13 +155,12 @@ namespace PayrollPH.Winforms
             table.Columns.Add("Position", typeof(string));
             table.Columns.Add("EmployeeType", typeof(string));
             table.Columns.Add("Status", typeof(string));
-            table.Columns.Add("MonthlyBasicSalary", typeof(decimal));
             table.Columns.Add("LastUpdated", typeof(DateTime));
 
             foreach (var e in employees)
                 table.Rows.Add(e.EmployeeId, e.EmployeeNumber, e.FullName,
                     e.Department, e.Position, e.EmployeeType, e.Status,
-                    e.MonthlyBasicSalary, e.LastUpdated);
+                    e.LastUpdated);
 
             dgvEmployees.DataSource = table.DefaultView;
 

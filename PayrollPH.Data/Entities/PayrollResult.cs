@@ -26,8 +26,12 @@ namespace PayrollPH.Data.Entities
 
         // ── Premium Pay ───────────────────────────────────────────────────
         public decimal LongevityPay { get; set; }
+        // Regular Holiday (worked): +100% premium on top of the day's basic pay
         public decimal HolidayHours { get; set; }
         public decimal HolidayPay { get; set; }
+        // Special (non-working) Day (worked): +30% premium on top of basic pay
+        public decimal SpecialHolidayHours { get; set; }
+        public decimal SpecialHolidayPay { get; set; }
         public decimal NightDifferentialHours { get; set; }
         public decimal NightDifferentialPay { get; set; }
 

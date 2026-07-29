@@ -56,7 +56,6 @@ namespace PayrollPH.Winforms
             cboPayrollType.Items.Add("Semi-Monthly");
             cboPayrollType.Items.Add("Monthly");
 
-            nudSalary.Maximum = 9_999_999;
             nudRatePerDay.Maximum = 999_999;
             nudAllowance.Maximum = 999_999;
             nudLongevityPay.Maximum = 999_999;
@@ -89,7 +88,6 @@ namespace PayrollPH.Winforms
             if (cboTaxStatus.SelectedIndex < 0)
                 cboTaxStatus.SelectedIndex = 0;
 
-            nudSalary.Value = _employee.MonthlyBasicSalary;
             nudRatePerDay.Value = _employee.RatePerDay;
             nudVL.Value = _employee.VLCredit;
             nudSL.Value = _employee.SLCredit;
@@ -145,7 +143,6 @@ namespace PayrollPH.Winforms
                                                 ? EmployeeType.Regular
                                                 : EmployeeType.Contractual;
                 _employee.TaxStatus = cboTaxStatus.SelectedItem?.ToString();
-                _employee.MonthlyBasicSalary = nudSalary.Value;
                 _employee.RatePerDay = nudRatePerDay.Value;
                 _employee.Allowance = nudAllowance.Value;
                 _employee.LongevityPay = nudLongevityPay.Value;
@@ -208,9 +205,6 @@ namespace PayrollPH.Winforms
 
             if (string.IsNullOrWhiteSpace(txtPosition.Text))
             { ShowWarning("Position is required."); txtPosition.Focus(); return false; }
-
-            if (nudSalary.Value <= 0)
-            { ShowWarning("Monthly Basic Salary must be greater than zero."); nudSalary.Focus(); return false; }
 
             if (nudRatePerDay.Value <= 0)
             { ShowWarning("Rate Per Day must be greater than zero."); nudRatePerDay.Focus(); return false; }

@@ -54,8 +54,6 @@ namespace PayrollPH.Winforms
             this.lblHireDate = new System.Windows.Forms.Label();
             this.txtHireDate = new System.Windows.Forms.TextBox();
             this.grpComp = new System.Windows.Forms.GroupBox();
-            this.lblSal = new System.Windows.Forms.Label();
-            this.txtSalary = new System.Windows.Forms.TextBox();
             this.lblRate = new System.Windows.Forms.Label();
             this.txtRatePerDay = new System.Windows.Forms.TextBox();
             this.lblVL = new System.Windows.Forms.Label();
@@ -484,8 +482,6 @@ namespace PayrollPH.Winforms
             //
             // grpComp
             //
-            this.grpComp.Controls.Add(this.lblSal);
-            this.grpComp.Controls.Add(this.txtSalary);
             this.grpComp.Controls.Add(this.lblRate);
             this.grpComp.Controls.Add(this.txtRatePerDay);
             this.grpComp.Controls.Add(this.lblVL);
@@ -507,33 +503,15 @@ namespace PayrollPH.Winforms
             this.grpComp.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.grpComp.Location = new System.Drawing.Point(617, 56);
             this.grpComp.Name = "grpComp";
-            this.grpComp.Size = new System.Drawing.Size(597, 222);
+            this.grpComp.Size = new System.Drawing.Size(597, 190);
             this.grpComp.TabIndex = 3;
             this.grpComp.TabStop = false;
             this.grpComp.Text = "Compensation & Leave Credits";
             //
-            // lblSal
-            //
-            this.lblSal.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblSal.Location = new System.Drawing.Point(12, 24);
-            this.lblSal.Name = "lblSal";
-            this.lblSal.Size = new System.Drawing.Size(145, 27);
-            this.lblSal.TabIndex = 0;
-            this.lblSal.Text = "Monthly Salary";
-            //
-            // txtSalary
-            //
-            this.txtSalary.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txtSalary.Location = new System.Drawing.Point(160, 24);
-            this.txtSalary.Name = "txtSalary";
-            this.txtSalary.ReadOnly = true;
-            this.txtSalary.Size = new System.Drawing.Size(200, 27);
-            this.txtSalary.TabIndex = 1;
-            //
             // lblRate
             //
             this.lblRate.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblRate.Location = new System.Drawing.Point(12, 56);
+            this.lblRate.Location = new System.Drawing.Point(12, 24);
             this.lblRate.Name = "lblRate";
             this.lblRate.Size = new System.Drawing.Size(145, 27);
             this.lblRate.TabIndex = 2;
@@ -542,7 +520,7 @@ namespace PayrollPH.Winforms
             // txtRatePerDay
             //
             this.txtRatePerDay.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txtRatePerDay.Location = new System.Drawing.Point(160, 56);
+            this.txtRatePerDay.Location = new System.Drawing.Point(160, 24);
             this.txtRatePerDay.Name = "txtRatePerDay";
             this.txtRatePerDay.ReadOnly = true;
             this.txtRatePerDay.Size = new System.Drawing.Size(200, 27);
@@ -551,7 +529,7 @@ namespace PayrollPH.Winforms
             // lblVL
             //
             this.lblVL.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblVL.Location = new System.Drawing.Point(12, 88);
+            this.lblVL.Location = new System.Drawing.Point(12, 56);
             this.lblVL.Name = "lblVL";
             this.lblVL.Size = new System.Drawing.Size(145, 27);
             this.lblVL.TabIndex = 4;
@@ -560,7 +538,7 @@ namespace PayrollPH.Winforms
             // txtVLCredit
             //
             this.txtVLCredit.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txtVLCredit.Location = new System.Drawing.Point(160, 88);
+            this.txtVLCredit.Location = new System.Drawing.Point(160, 56);
             this.txtVLCredit.Name = "txtVLCredit";
             this.txtVLCredit.ReadOnly = true;
             this.txtVLCredit.Size = new System.Drawing.Size(200, 27);
@@ -569,7 +547,7 @@ namespace PayrollPH.Winforms
             // lblSL
             //
             this.lblSL.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblSL.Location = new System.Drawing.Point(368, 88);
+            this.lblSL.Location = new System.Drawing.Point(368, 56);
             this.lblSL.Name = "lblSL";
             this.lblSL.Size = new System.Drawing.Size(100, 27);
             this.lblSL.TabIndex = 6;
@@ -578,7 +556,7 @@ namespace PayrollPH.Winforms
             // txtSLCredit
             //
             this.txtSLCredit.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txtSLCredit.Location = new System.Drawing.Point(472, 88);
+            this.txtSLCredit.Location = new System.Drawing.Point(472, 56);
             this.txtSLCredit.Name = "txtSLCredit";
             this.txtSLCredit.ReadOnly = true;
             this.txtSLCredit.Size = new System.Drawing.Size(115, 27);
@@ -587,7 +565,7 @@ namespace PayrollPH.Winforms
             // lblAllow
             //
             this.lblAllow.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblAllow.Location = new System.Drawing.Point(12, 120);
+            this.lblAllow.Location = new System.Drawing.Point(12, 88);
             this.lblAllow.Name = "lblAllow";
             this.lblAllow.Size = new System.Drawing.Size(145, 27);
             this.lblAllow.TabIndex = 8;
@@ -596,7 +574,7 @@ namespace PayrollPH.Winforms
             // txtAllowance
             //
             this.txtAllowance.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txtAllowance.Location = new System.Drawing.Point(160, 120);
+            this.txtAllowance.Location = new System.Drawing.Point(160, 88);
             this.txtAllowance.Name = "txtAllowance";
             this.txtAllowance.ReadOnly = true;
             this.txtAllowance.Size = new System.Drawing.Size(200, 27);
@@ -605,7 +583,7 @@ namespace PayrollPH.Winforms
             // lblLongevity
             //
             this.lblLongevity.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblLongevity.Location = new System.Drawing.Point(368, 120);
+            this.lblLongevity.Location = new System.Drawing.Point(368, 88);
             this.lblLongevity.Name = "lblLongevity";
             this.lblLongevity.Size = new System.Drawing.Size(100, 27);
             this.lblLongevity.TabIndex = 10;
@@ -614,7 +592,7 @@ namespace PayrollPH.Winforms
             // txtLongevityPay
             //
             this.txtLongevityPay.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txtLongevityPay.Location = new System.Drawing.Point(472, 120);
+            this.txtLongevityPay.Location = new System.Drawing.Point(472, 88);
             this.txtLongevityPay.Name = "txtLongevityPay";
             this.txtLongevityPay.ReadOnly = true;
             this.txtLongevityPay.Size = new System.Drawing.Size(115, 27);
@@ -623,7 +601,7 @@ namespace PayrollPH.Winforms
             // lblGovBenefits
             //
             this.lblGovBenefits.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblGovBenefits.Location = new System.Drawing.Point(12, 152);
+            this.lblGovBenefits.Location = new System.Drawing.Point(12, 120);
             this.lblGovBenefits.Name = "lblGovBenefits";
             this.lblGovBenefits.Size = new System.Drawing.Size(145, 27);
             this.lblGovBenefits.TabIndex = 12;
@@ -633,7 +611,7 @@ namespace PayrollPH.Winforms
             //
             this.chkHasSSS.AutoCheck = false;
             this.chkHasSSS.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.chkHasSSS.Location = new System.Drawing.Point(160, 154);
+            this.chkHasSSS.Location = new System.Drawing.Point(160, 122);
             this.chkHasSSS.Name = "chkHasSSS";
             this.chkHasSSS.Size = new System.Drawing.Size(60, 24);
             this.chkHasSSS.TabIndex = 13;
@@ -643,7 +621,7 @@ namespace PayrollPH.Winforms
             //
             this.chkHasPhilHealth.AutoCheck = false;
             this.chkHasPhilHealth.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.chkHasPhilHealth.Location = new System.Drawing.Point(230, 154);
+            this.chkHasPhilHealth.Location = new System.Drawing.Point(230, 122);
             this.chkHasPhilHealth.Name = "chkHasPhilHealth";
             this.chkHasPhilHealth.Size = new System.Drawing.Size(100, 24);
             this.chkHasPhilHealth.TabIndex = 14;
@@ -653,7 +631,7 @@ namespace PayrollPH.Winforms
             //
             this.chkHasPagIBIG.AutoCheck = false;
             this.chkHasPagIBIG.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.chkHasPagIBIG.Location = new System.Drawing.Point(340, 154);
+            this.chkHasPagIBIG.Location = new System.Drawing.Point(340, 122);
             this.chkHasPagIBIG.Name = "chkHasPagIBIG";
             this.chkHasPagIBIG.Size = new System.Drawing.Size(95, 24);
             this.chkHasPagIBIG.TabIndex = 15;
@@ -662,7 +640,7 @@ namespace PayrollPH.Winforms
             // lblPhilHealthDef
             //
             this.lblPhilHealthDef.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblPhilHealthDef.Location = new System.Drawing.Point(12, 184);
+            this.lblPhilHealthDef.Location = new System.Drawing.Point(12, 152);
             this.lblPhilHealthDef.Name = "lblPhilHealthDef";
             this.lblPhilHealthDef.Size = new System.Drawing.Size(145, 27);
             this.lblPhilHealthDef.TabIndex = 16;
@@ -671,7 +649,7 @@ namespace PayrollPH.Winforms
             // txtPhilHealthDefault
             //
             this.txtPhilHealthDefault.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txtPhilHealthDefault.Location = new System.Drawing.Point(160, 184);
+            this.txtPhilHealthDefault.Location = new System.Drawing.Point(160, 152);
             this.txtPhilHealthDefault.Name = "txtPhilHealthDefault";
             this.txtPhilHealthDefault.ReadOnly = true;
             this.txtPhilHealthDefault.Size = new System.Drawing.Size(200, 27);
@@ -680,7 +658,7 @@ namespace PayrollPH.Winforms
             // lblPagIBIGDef
             //
             this.lblPagIBIGDef.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblPagIBIGDef.Location = new System.Drawing.Point(368, 184);
+            this.lblPagIBIGDef.Location = new System.Drawing.Point(368, 152);
             this.lblPagIBIGDef.Name = "lblPagIBIGDef";
             this.lblPagIBIGDef.Size = new System.Drawing.Size(100, 27);
             this.lblPagIBIGDef.TabIndex = 18;
@@ -689,7 +667,7 @@ namespace PayrollPH.Winforms
             // txtPagIBIGDefault
             //
             this.txtPagIBIGDefault.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txtPagIBIGDefault.Location = new System.Drawing.Point(472, 184);
+            this.txtPagIBIGDefault.Location = new System.Drawing.Point(472, 152);
             this.txtPagIBIGDefault.Name = "txtPagIBIGDefault";
             this.txtPagIBIGDefault.ReadOnly = true;
             this.txtPagIBIGDefault.Size = new System.Drawing.Size(115, 27);
@@ -778,8 +756,6 @@ namespace PayrollPH.Winforms
         private System.Windows.Forms.Label lblHireDate;
         private System.Windows.Forms.TextBox txtHireDate;
         private System.Windows.Forms.GroupBox grpComp;
-        private System.Windows.Forms.Label lblSal;
-        private System.Windows.Forms.TextBox txtSalary;
         private System.Windows.Forms.Label lblRate;
         private System.Windows.Forms.TextBox txtRatePerDay;
         private System.Windows.Forms.Label lblVL;

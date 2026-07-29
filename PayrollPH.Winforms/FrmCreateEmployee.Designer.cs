@@ -51,9 +51,6 @@ namespace PayrollPH.Winforms
             this.txtBranchCreate = new System.Windows.Forms.TextBox();
             this.lblNote = new System.Windows.Forms.Label();
             this.grpComp = new System.Windows.Forms.GroupBox();
-            this.lblSal = new System.Windows.Forms.Label();
-            this.nudSalary = new System.Windows.Forms.NumericUpDown();
-            this.lblAutoCalc = new System.Windows.Forms.Label();
             this.lblRate = new System.Windows.Forms.Label();
             this.nudRatePerDay = new System.Windows.Forms.NumericUpDown();
             this.lblVL = new System.Windows.Forms.Label();
@@ -79,7 +76,6 @@ namespace PayrollPH.Winforms
             this.grpPersonal.SuspendLayout();
             this.grpEmployment.SuspendLayout();
             this.grpComp.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.nudSalary)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudRatePerDay)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudVL)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudSL)).BeginInit();
@@ -471,9 +467,6 @@ namespace PayrollPH.Winforms
             //
             // grpComp
             //
-            this.grpComp.Controls.Add(this.lblSal);
-            this.grpComp.Controls.Add(this.nudSalary);
-            this.grpComp.Controls.Add(this.lblAutoCalc);
             this.grpComp.Controls.Add(this.lblRate);
             this.grpComp.Controls.Add(this.nudRatePerDay);
             this.grpComp.Controls.Add(this.lblVL);
@@ -496,45 +489,15 @@ namespace PayrollPH.Winforms
             this.grpComp.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.grpComp.Location = new System.Drawing.Point(617, 56);
             this.grpComp.Name = "grpComp";
-            this.grpComp.Size = new System.Drawing.Size(597, 248);
+            this.grpComp.Size = new System.Drawing.Size(597, 216);
             this.grpComp.TabIndex = 3;
             this.grpComp.TabStop = false;
             this.grpComp.Text = "Compensation & Leave Credits";
             //
-            // lblSal
-            //
-            this.lblSal.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblSal.Location = new System.Drawing.Point(12, 24);
-            this.lblSal.Name = "lblSal";
-            this.lblSal.Size = new System.Drawing.Size(145, 27);
-            this.lblSal.TabIndex = 0;
-            this.lblSal.Text = "Monthly Salary *";
-            //
-            // nudSalary
-            //
-            this.nudSalary.DecimalPlaces = 2;
-            this.nudSalary.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.nudSalary.Increment = new decimal(new int[] { 500, 0, 0, 0 });
-            this.nudSalary.Location = new System.Drawing.Point(160, 24);
-            this.nudSalary.Name = "nudSalary";
-            this.nudSalary.Size = new System.Drawing.Size(200, 27);
-            this.nudSalary.TabIndex = 1;
-            this.nudSalary.ThousandsSeparator = true;
-            //
-            // lblAutoCalc
-            //
-            this.lblAutoCalc.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic);
-            this.lblAutoCalc.ForeColor = System.Drawing.Color.Gray;
-            this.lblAutoCalc.Location = new System.Drawing.Point(366, 28);
-            this.lblAutoCalc.Name = "lblAutoCalc";
-            this.lblAutoCalc.Size = new System.Drawing.Size(100, 20);
-            this.lblAutoCalc.TabIndex = 2;
-            this.lblAutoCalc.Text = "";
-            //
             // lblRate
             //
             this.lblRate.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblRate.Location = new System.Drawing.Point(12, 56);
+            this.lblRate.Location = new System.Drawing.Point(12, 24);
             this.lblRate.Name = "lblRate";
             this.lblRate.Size = new System.Drawing.Size(145, 27);
             this.lblRate.TabIndex = 3;
@@ -544,7 +507,7 @@ namespace PayrollPH.Winforms
             //
             this.nudRatePerDay.DecimalPlaces = 2;
             this.nudRatePerDay.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.nudRatePerDay.Location = new System.Drawing.Point(160, 56);
+            this.nudRatePerDay.Location = new System.Drawing.Point(160, 24);
             this.nudRatePerDay.Name = "nudRatePerDay";
             this.nudRatePerDay.Size = new System.Drawing.Size(200, 27);
             this.nudRatePerDay.TabIndex = 4;
@@ -553,7 +516,7 @@ namespace PayrollPH.Winforms
             // lblVL
             //
             this.lblVL.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblVL.Location = new System.Drawing.Point(12, 88);
+            this.lblVL.Location = new System.Drawing.Point(12, 56);
             this.lblVL.Name = "lblVL";
             this.lblVL.Size = new System.Drawing.Size(145, 27);
             this.lblVL.TabIndex = 5;
@@ -563,7 +526,7 @@ namespace PayrollPH.Winforms
             //
             this.nudVL.DecimalPlaces = 2;
             this.nudVL.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.nudVL.Location = new System.Drawing.Point(160, 88);
+            this.nudVL.Location = new System.Drawing.Point(160, 56);
             this.nudVL.Name = "nudVL";
             this.nudVL.Size = new System.Drawing.Size(200, 27);
             this.nudVL.TabIndex = 6;
@@ -571,7 +534,7 @@ namespace PayrollPH.Winforms
             // lblSL
             //
             this.lblSL.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblSL.Location = new System.Drawing.Point(368, 88);
+            this.lblSL.Location = new System.Drawing.Point(368, 56);
             this.lblSL.Name = "lblSL";
             this.lblSL.Size = new System.Drawing.Size(100, 27);
             this.lblSL.TabIndex = 7;
@@ -581,7 +544,7 @@ namespace PayrollPH.Winforms
             //
             this.nudSL.DecimalPlaces = 2;
             this.nudSL.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.nudSL.Location = new System.Drawing.Point(472, 88);
+            this.nudSL.Location = new System.Drawing.Point(472, 56);
             this.nudSL.Name = "nudSL";
             this.nudSL.Size = new System.Drawing.Size(115, 27);
             this.nudSL.TabIndex = 8;
@@ -589,7 +552,7 @@ namespace PayrollPH.Winforms
             // lblAllow
             //
             this.lblAllow.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblAllow.Location = new System.Drawing.Point(12, 120);
+            this.lblAllow.Location = new System.Drawing.Point(12, 88);
             this.lblAllow.Name = "lblAllow";
             this.lblAllow.Size = new System.Drawing.Size(145, 27);
             this.lblAllow.TabIndex = 9;
@@ -599,7 +562,7 @@ namespace PayrollPH.Winforms
             //
             this.nudAllowance.DecimalPlaces = 2;
             this.nudAllowance.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.nudAllowance.Location = new System.Drawing.Point(160, 120);
+            this.nudAllowance.Location = new System.Drawing.Point(160, 88);
             this.nudAllowance.Name = "nudAllowance";
             this.nudAllowance.Size = new System.Drawing.Size(200, 27);
             this.nudAllowance.TabIndex = 10;
@@ -608,7 +571,7 @@ namespace PayrollPH.Winforms
             // lblLongevity
             //
             this.lblLongevity.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblLongevity.Location = new System.Drawing.Point(368, 120);
+            this.lblLongevity.Location = new System.Drawing.Point(368, 88);
             this.lblLongevity.Name = "lblLongevity";
             this.lblLongevity.Size = new System.Drawing.Size(100, 27);
             this.lblLongevity.TabIndex = 11;
@@ -618,7 +581,7 @@ namespace PayrollPH.Winforms
             //
             this.nudLongevityPay.DecimalPlaces = 2;
             this.nudLongevityPay.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.nudLongevityPay.Location = new System.Drawing.Point(472, 120);
+            this.nudLongevityPay.Location = new System.Drawing.Point(472, 88);
             this.nudLongevityPay.Name = "nudLongevityPay";
             this.nudLongevityPay.Size = new System.Drawing.Size(115, 27);
             this.nudLongevityPay.TabIndex = 12;
@@ -627,7 +590,7 @@ namespace PayrollPH.Winforms
             // lblGovBenefits
             //
             this.lblGovBenefits.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblGovBenefits.Location = new System.Drawing.Point(12, 152);
+            this.lblGovBenefits.Location = new System.Drawing.Point(12, 120);
             this.lblGovBenefits.Name = "lblGovBenefits";
             this.lblGovBenefits.Size = new System.Drawing.Size(145, 27);
             this.lblGovBenefits.TabIndex = 13;
@@ -638,7 +601,7 @@ namespace PayrollPH.Winforms
             this.chkHasSSS.Checked = true;
             this.chkHasSSS.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkHasSSS.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.chkHasSSS.Location = new System.Drawing.Point(160, 154);
+            this.chkHasSSS.Location = new System.Drawing.Point(160, 122);
             this.chkHasSSS.Name = "chkHasSSS";
             this.chkHasSSS.Size = new System.Drawing.Size(60, 24);
             this.chkHasSSS.TabIndex = 14;
@@ -649,7 +612,7 @@ namespace PayrollPH.Winforms
             this.chkHasPhilHealth.Checked = true;
             this.chkHasPhilHealth.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkHasPhilHealth.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.chkHasPhilHealth.Location = new System.Drawing.Point(230, 154);
+            this.chkHasPhilHealth.Location = new System.Drawing.Point(230, 122);
             this.chkHasPhilHealth.Name = "chkHasPhilHealth";
             this.chkHasPhilHealth.Size = new System.Drawing.Size(100, 24);
             this.chkHasPhilHealth.TabIndex = 15;
@@ -660,7 +623,7 @@ namespace PayrollPH.Winforms
             this.chkHasPagIBIG.Checked = true;
             this.chkHasPagIBIG.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkHasPagIBIG.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.chkHasPagIBIG.Location = new System.Drawing.Point(340, 154);
+            this.chkHasPagIBIG.Location = new System.Drawing.Point(340, 122);
             this.chkHasPagIBIG.Name = "chkHasPagIBIG";
             this.chkHasPagIBIG.Size = new System.Drawing.Size(95, 24);
             this.chkHasPagIBIG.TabIndex = 16;
@@ -669,7 +632,7 @@ namespace PayrollPH.Winforms
             // lblPhilHealthDef
             //
             this.lblPhilHealthDef.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblPhilHealthDef.Location = new System.Drawing.Point(12, 184);
+            this.lblPhilHealthDef.Location = new System.Drawing.Point(12, 152);
             this.lblPhilHealthDef.Name = "lblPhilHealthDef";
             this.lblPhilHealthDef.Size = new System.Drawing.Size(145, 27);
             this.lblPhilHealthDef.TabIndex = 17;
@@ -679,7 +642,7 @@ namespace PayrollPH.Winforms
             //
             this.nudPhilHealthDefault.DecimalPlaces = 2;
             this.nudPhilHealthDefault.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.nudPhilHealthDefault.Location = new System.Drawing.Point(160, 184);
+            this.nudPhilHealthDefault.Location = new System.Drawing.Point(160, 152);
             this.nudPhilHealthDefault.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             this.nudPhilHealthDefault.Name = "nudPhilHealthDefault";
             this.nudPhilHealthDefault.Size = new System.Drawing.Size(200, 27);
@@ -689,7 +652,7 @@ namespace PayrollPH.Winforms
             // lblPagIBIGDef
             //
             this.lblPagIBIGDef.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblPagIBIGDef.Location = new System.Drawing.Point(368, 184);
+            this.lblPagIBIGDef.Location = new System.Drawing.Point(368, 152);
             this.lblPagIBIGDef.Name = "lblPagIBIGDef";
             this.lblPagIBIGDef.Size = new System.Drawing.Size(100, 27);
             this.lblPagIBIGDef.TabIndex = 19;
@@ -699,7 +662,7 @@ namespace PayrollPH.Winforms
             //
             this.nudPagIBIGDefault.DecimalPlaces = 2;
             this.nudPagIBIGDefault.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.nudPagIBIGDefault.Location = new System.Drawing.Point(472, 184);
+            this.nudPagIBIGDefault.Location = new System.Drawing.Point(472, 152);
             this.nudPagIBIGDefault.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             this.nudPagIBIGDefault.Name = "nudPagIBIGDefault";
             this.nudPagIBIGDefault.Size = new System.Drawing.Size(115, 27);
@@ -710,7 +673,7 @@ namespace PayrollPH.Winforms
             //
             this.lblReq.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic);
             this.lblReq.ForeColor = System.Drawing.Color.Gray;
-            this.lblReq.Location = new System.Drawing.Point(12, 216);
+            this.lblReq.Location = new System.Drawing.Point(12, 184);
             this.lblReq.Name = "lblReq";
             this.lblReq.Size = new System.Drawing.Size(575, 20);
             this.lblReq.TabIndex = 21;
@@ -771,7 +734,6 @@ namespace PayrollPH.Winforms
             this.grpEmployment.PerformLayout();
             this.grpComp.ResumeLayout(false);
             this.grpComp.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.nudSalary)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudRatePerDay)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudVL)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudSL)).EndInit();
@@ -822,9 +784,6 @@ namespace PayrollPH.Winforms
         private System.Windows.Forms.TextBox txtBranchCreate;
         private System.Windows.Forms.Label lblNote;
         private System.Windows.Forms.GroupBox grpComp;
-        private System.Windows.Forms.Label lblSal;
-        private System.Windows.Forms.NumericUpDown nudSalary;
-        private System.Windows.Forms.Label lblAutoCalc;
         private System.Windows.Forms.Label lblRate;
         private System.Windows.Forms.NumericUpDown nudRatePerDay;
         private System.Windows.Forms.Label lblVL;

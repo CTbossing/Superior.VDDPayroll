@@ -43,7 +43,6 @@ namespace PayrollPH.Winforms
             lblEmpNo.Text = _employee.EmployeeNumber;
             lblDept.Text = _employee.Department;
             lblPosition.Text = _employee.Position;
-            lblSalary.Text = $"₱{_employee.MonthlyBasicSalary:N2}";
             lblRateDay.Text = $"₱{_employee.RatePerDay:N2}";
             lblTaxStatus.Text = _employee.TaxStatus;
             lblPayrollType.Text = _employee.PayrollType == PayrollType.SemiMonthly
@@ -167,6 +166,9 @@ namespace PayrollPH.Winforms
 
             // SSS is based on Basic Pay for THIS period (Days Present × Daily Rate), not monthly salary.
             decimal basicPay = Math.Round(_employee.RatePerDay * nudDaysPresent.Value, 2);
+            // PhilHealth / Pag-IBIG are monthly-based: derive a monthly basic from the
+            // Daily Rate (Rate/Day × 22 working days).
+            decimal monthlyBase = Math.Round(_employee.RatePerDay * 22m, 2);
             txtSSS.Text = _employee.HasSSS
                 ? Math.Round(PayrollService.ComputeSSS(basicPay, _sssRate), 2).ToString("N2") : "0.00";
             txtSSS.Enabled = _employee.HasSSS;
@@ -183,7 +185,7 @@ namespace PayrollPH.Winforms
             else if (_employee.PhilHealthDefault > 0m)
                 txtPhilHealth.Text = Math.Round(_employee.PhilHealthDefault, 2).ToString("N2");
             else
-                txtPhilHealth.Text = Math.Round(PayrollService.ComputePhilHealth(_employee.MonthlyBasicSalary, _phRate), 2).ToString("N2");
+                txtPhilHealth.Text = Math.Round(PayrollService.ComputePhilHealth(monthlyBase, _phRate), 2).ToString("N2");
             txtPhilHealth.Enabled = _employee.HasPhilHealth && deductMonthlyContribs;
 
             // Pag-IBIG: fixed Default Value overrides computation when > 0
@@ -192,7 +194,7 @@ namespace PayrollPH.Winforms
             else if (_employee.PagIBIGDefault > 0m)
                 txtPagIBIG.Text = Math.Round(_employee.PagIBIGDefault, 2).ToString("N2");
             else
-                txtPagIBIG.Text = Math.Round(PayrollService.ComputePagIBIG(_employee.MonthlyBasicSalary, _piRate, _piMax), 2).ToString("N2");
+                txtPagIBIG.Text = Math.Round(PayrollService.ComputePagIBIG(monthlyBase, _piRate, _piMax), 2).ToString("N2");
             txtPagIBIG.Enabled = _employee.HasPagIBIG && deductMonthlyContribs;
         }
 
@@ -213,7 +215,7 @@ namespace PayrollPH.Winforms
             LoadContributionRates();
             RecomputeMandatoryContributions();
             decimal divisor = _employee.PayrollType == PayrollType.SemiMonthly ? 2m : 1m;
-            decimal estTaxable = Math.Max(0m, (_employee.MonthlyBasicSalary / divisor)
+            decimal estTaxable = Math.Max(0m, ((_employee.RatePerDay * 22m) / divisor)
                 - D(txtSSS.Text) - D(txtPhilHealth.Text) - D(txtPagIBIG.Text));
             txtWithholdingTax.Text = PayrollService.ComputeWithholdingTax(estTaxable, _employee.PayrollType, _taxBrackets).ToString("N2");
         }
@@ -282,6 +284,7 @@ namespace PayrollPH.Winforms
             chkOtherEarningTaxable.Checked = existing.OtherEarningTaxable;
 
             nudHolidayHours.Value = Math.Min(existing.HolidayHours, nudHolidayHours.Maximum);
+            nudSpecialDay.Value = Math.Min(existing.SpecialHolidayHours, nudSpecialDay.Maximum);
             nudNDHours.Value = Math.Min(existing.NightDifferentialHours, nudNDHours.Maximum);
 
             nudRegOTHours.Value = Math.Min(existing.RegularOTHours, nudRegOTHours.Maximum);
@@ -320,7 +323,7 @@ namespace PayrollPH.Winforms
             nudDaysPresent.Value = 0; nudAllowanceDays.Value = 0;
             chkAllowanceTaxable.Checked = true;
             nudOtherEarning.Value = 0; chkOtherEarningTaxable.Checked = false;
-            nudHolidayHours.Value = 0; nudNDHours.Value = 0;
+            nudHolidayHours.Value = 0; nudSpecialDay.Value = 0; nudNDHours.Value = 0;
             nudRegOTHours.Value = 0; nudRstOTHours.Value = 0; nudHolOTHours.Value = 0;
             txtSSSRefund.Text = "0.00";
             txtWithholdingTax.Text = "0.00";
@@ -332,7 +335,7 @@ namespace PayrollPH.Winforms
             txtRemarks.Text = string.Empty;
             lblBasicPay.Text = "₱0.00";
             UpdateLongevityDisplay();
-            lblHolidayPay.Text = "₱0.00"; lblNDPay.Text = "₱0.00";
+            lblHolidayPay.Text = "₱0.00"; lblSpecialDayPay.Text = "₱0.00"; lblNDPay.Text = "₱0.00";
             lblRegOTPay.Text = "₱0.00"; lblRstOTPay.Text = "₱0.00"; lblHolOTPay.Text = "₱0.00";
             lblGrossPay.Text = "₱0.00"; lblTotalDed.Text = "₱0.00"; lblNetPay.Text = "₱0.00";
             lblStatus.Text = string.Empty;
@@ -356,7 +359,7 @@ namespace PayrollPH.Winforms
                 LoadContributionRates();
                 RecomputeMandatoryContributions();
                 decimal divisor = _employee.PayrollType == PayrollType.SemiMonthly ? 2m : 1m;
-                decimal estTaxable = Math.Max(0m, (_employee.MonthlyBasicSalary / divisor)
+                decimal estTaxable = Math.Max(0m, ((_employee.RatePerDay * 22m) / divisor)
                     - D(txtSSS.Text) - D(txtPhilHealth.Text) - D(txtPagIBIG.Text));
                 txtWithholdingTax.Text = PayrollService.ComputeWithholdingTax(estTaxable, _employee.PayrollType, _taxBrackets).ToString("N2");
 
@@ -387,6 +390,7 @@ namespace PayrollPH.Winforms
             OtherEarning = nudOtherEarning.Value,
             OtherEarningTaxable = chkOtherEarningTaxable.Checked,
             HolidayHours = nudHolidayHours.Value,
+            SpecialHolidayHours = nudSpecialDay.Value,
             NightDifferentialHours = nudNDHours.Value,
             RegularOTHours = nudRegOTHours.Value,
             RestdayOTHours = nudRstOTHours.Value,
@@ -424,6 +428,7 @@ namespace PayrollPH.Winforms
                 ? $"₱{r.LongevityPay:N2}"
                 : lblLongevityPay.Text; // keep the reason text if 0
             lblHolidayPay.Text = $"₱{r.HolidayPay:N2}";
+            lblSpecialDayPay.Text = $"₱{r.SpecialHolidayPay:N2}";
             lblNDPay.Text = $"₱{r.NightDifferentialPay:N2}";
             lblRegOTPay.Text = $"₱{r.RegularOTPay:N2}";
             lblRstOTPay.Text = $"₱{r.RestdayOTPay:N2}";

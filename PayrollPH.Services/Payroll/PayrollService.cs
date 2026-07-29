@@ -25,7 +25,8 @@ namespace PayrollPH.Services.Payroll
         public bool OtherEarningTaxable { get; set; }
 
         // Premium Pay
-        public decimal HolidayHours { get; set; }
+        public decimal HolidayHours { get; set; }         // Regular Holiday hours (+100%)
+        public decimal SpecialHolidayHours { get; set; }  // Special Day hours (+30%)
         public decimal NightDifferentialHours { get; set; }
 
         // Overtime
@@ -95,18 +96,25 @@ namespace PayrollPH.Services.Payroll
                     longevityPay = 100m + tiers * 50m;
             }
 
-            decimal holidayPay = Math.Round(inp.HolidayHours * ratePerHour, 2);
+            // Premium is the top-up over the day's basic pay (the base 100% is paid
+            // via Days Present / Basic Pay when the holiday is worked).
+            //   Regular Holiday: +100% of hourly rate  → 200% total
+            //   Special Day:     +30%  of hourly rate  → 130% total
+            decimal holidayPay = Math.Round(inp.HolidayHours * ratePerHour * 1.00m, 2);
+            decimal specialHolidayPay = Math.Round(inp.SpecialHolidayHours * ratePerHour * 0.30m, 2);
             decimal nightDifferentialPay = Math.Round(inp.NightDifferentialHours * ratePerHour * 0.10m, 2);
 
             // ── Overtime Pay ───────────────────────────────────────────────
             decimal regularOTPay = Math.Round(inp.RegularOTHours * ratePerHour * 1.25m, 2);
-            decimal restdayOTPay = Math.Round(inp.RestdayOTHours * ratePerHour * 1.30m, 2);
+            // Rest Day OT = 130% rest-day rate × 130% overtime = 169%
+            decimal restdayOTPay = Math.Round(inp.RestdayOTHours * ratePerHour * 1.69m, 2);
+            // Regular Holiday OT = 200% holiday rate × 130% overtime = 260%
             decimal holidayOTPay = Math.Round(inp.HolidayOTHours * ratePerHour * 2.60m, 2);
 
             // ── Gross Pay ──────────────────────────────────────────────────
             decimal allowanceTotal = Math.Round(employee.Allowance * inp.AllowanceDays, 2);
             decimal grossPay = basicPay + allowanceTotal + inp.OtherEarning + longevityPay
-                             + holidayPay + nightDifferentialPay
+                             + holidayPay + specialHolidayPay + nightDifferentialPay
                              + regularOTPay + restdayOTPay + holidayOTPay
                              + inp.EarnAdjustment;
 
@@ -116,7 +124,7 @@ namespace PayrollPH.Services.Payroll
             // Allowance and OtherEarning are taxed only if their checkbox is ticked
             decimal taxableIncome = Math.Max(0m,
                 basicPay + longevityPay
-                + holidayPay + nightDifferentialPay
+                + holidayPay + specialHolidayPay + nightDifferentialPay
                 + regularOTPay + restdayOTPay + holidayOTPay
                 + inp.EarnAdjustment
                 + (inp.AllowanceTaxable ? allowanceTotal : 0m)
@@ -153,6 +161,8 @@ namespace PayrollPH.Services.Payroll
                 LongevityPay = longevityPay,
                 HolidayHours = inp.HolidayHours,
                 HolidayPay = holidayPay,
+                SpecialHolidayHours = inp.SpecialHolidayHours,
+                SpecialHolidayPay = specialHolidayPay,
                 NightDifferentialHours = inp.NightDifferentialHours,
                 NightDifferentialPay = nightDifferentialPay,
 
@@ -213,6 +223,8 @@ namespace PayrollPH.Services.Payroll
                 existing.LongevityPay = result.LongevityPay;
                 existing.HolidayHours = result.HolidayHours;
                 existing.HolidayPay = result.HolidayPay;
+                existing.SpecialHolidayHours = result.SpecialHolidayHours;
+                existing.SpecialHolidayPay = result.SpecialHolidayPay;
                 existing.NightDifferentialHours = result.NightDifferentialHours;
                 existing.NightDifferentialPay = result.NightDifferentialPay;
 
