@@ -282,11 +282,14 @@ namespace PayrollPH.Winforms
             chkOtherEarningTaxable.Checked = existing.OtherEarningTaxable;
 
             nudHolidayHours.Value = Math.Min(existing.HolidayHours, nudHolidayHours.Maximum);
+            nudSpecialHolidayHours.Value = Math.Min(existing.SpecialHolidayHours, nudSpecialHolidayHours.Maximum);
             nudNDHours.Value = Math.Min(existing.NightDifferentialHours, nudNDHours.Maximum);
 
             nudRegOTHours.Value = Math.Min(existing.RegularOTHours, nudRegOTHours.Maximum);
             nudRstOTHours.Value = Math.Min(existing.RestdayOTHours, nudRstOTHours.Maximum);
             nudHolOTHours.Value = Math.Min(existing.HolidayOTHours, nudHolOTHours.Maximum);
+            nudHolRstOTHours.Value = Math.Min(existing.HolidayRestdayOTHours, nudHolRstOTHours.Maximum);
+            nudSHolOTHours.Value = Math.Min(existing.SpecialHolidayOTHours, nudSHolOTHours.Maximum);
 
             txtSSS.Text = existing.SSS.ToString("N2");
             txtPhilHealth.Text = existing.PhilHealth.ToString("N2");
@@ -320,8 +323,9 @@ namespace PayrollPH.Winforms
             nudDaysPresent.Value = 0; nudAllowanceDays.Value = 0;
             chkAllowanceTaxable.Checked = true;
             nudOtherEarning.Value = 0; chkOtherEarningTaxable.Checked = false;
-            nudHolidayHours.Value = 0; nudNDHours.Value = 0;
+            nudHolidayHours.Value = 0; nudSpecialHolidayHours.Value = 0; nudNDHours.Value = 0;
             nudRegOTHours.Value = 0; nudRstOTHours.Value = 0; nudHolOTHours.Value = 0;
+            nudHolRstOTHours.Value = 0; nudSHolOTHours.Value = 0;
             txtSSSRefund.Text = "0.00";
             txtWithholdingTax.Text = "0.00";
             lblAWRes.Text = "₱0.00";
@@ -332,8 +336,9 @@ namespace PayrollPH.Winforms
             txtRemarks.Text = string.Empty;
             lblBasicPay.Text = "₱0.00";
             UpdateLongevityDisplay();
-            lblHolidayPay.Text = "₱0.00"; lblNDPay.Text = "₱0.00";
+            lblHolidayPay.Text = "₱0.00"; lblSpecialHolidayPay.Text = "₱0.00"; lblNDPay.Text = "₱0.00";
             lblRegOTPay.Text = "₱0.00"; lblRstOTPay.Text = "₱0.00"; lblHolOTPay.Text = "₱0.00";
+            lblHolRstOTPay.Text = "₱0.00"; lblSHolOTPay.Text = "₱0.00";
             lblGrossPay.Text = "₱0.00"; lblTotalDed.Text = "₱0.00"; lblNetPay.Text = "₱0.00";
             lblStatus.Text = string.Empty;
             btnSave.Enabled = false; btnExport.Enabled = false;
@@ -387,10 +392,13 @@ namespace PayrollPH.Winforms
             OtherEarning = nudOtherEarning.Value,
             OtherEarningTaxable = chkOtherEarningTaxable.Checked,
             HolidayHours = nudHolidayHours.Value,
+            SpecialHolidayHours = nudSpecialHolidayHours.Value,
             NightDifferentialHours = nudNDHours.Value,
             RegularOTHours = nudRegOTHours.Value,
             RestdayOTHours = nudRstOTHours.Value,
             HolidayOTHours = nudHolOTHours.Value,
+            HolidayRestdayOTHours = nudHolRstOTHours.Value,
+            SpecialHolidayOTHours = nudSHolOTHours.Value,
             SSS = D(txtSSS.Text),
             PhilHealth = D(txtPhilHealth.Text),
             PagIBIG = D(txtPagIBIG.Text),
@@ -424,10 +432,13 @@ namespace PayrollPH.Winforms
                 ? $"₱{r.LongevityPay:N2}"
                 : lblLongevityPay.Text; // keep the reason text if 0
             lblHolidayPay.Text = $"₱{r.HolidayPay:N2}";
+            lblSpecialHolidayPay.Text = $"₱{r.SpecialHolidayPay:N2}";
             lblNDPay.Text = $"₱{r.NightDifferentialPay:N2}";
             lblRegOTPay.Text = $"₱{r.RegularOTPay:N2}";
             lblRstOTPay.Text = $"₱{r.RestdayOTPay:N2}";
             lblHolOTPay.Text = $"₱{r.HolidayOTPay:N2}";
+            lblHolRstOTPay.Text = $"₱{r.HolidayRestdayOTPay:N2}";
+            lblSHolOTPay.Text = $"₱{r.SpecialHolidayOTPay:N2}";
             lblGrossPay.Text = $"₱{r.GrossPay:N2}";
             lblTotalDed.Text = $"₱{r.TotalDeductions:N2}";
             lblNetPay.Text = $"₱{r.NetPay:N2}";

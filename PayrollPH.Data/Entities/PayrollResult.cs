@@ -28,6 +28,8 @@ namespace PayrollPH.Data.Entities
         public decimal LongevityPay { get; set; }
         public decimal HolidayHours { get; set; }
         public decimal HolidayPay { get; set; }
+        public decimal SpecialHolidayHours { get; set; }
+        public decimal SpecialHolidayPay   { get; set; }
         public decimal NightDifferentialHours { get; set; }
         public decimal NightDifferentialPay { get; set; }
 
@@ -38,6 +40,10 @@ namespace PayrollPH.Data.Entities
         public decimal RestdayOTPay { get; set; }
         public decimal HolidayOTHours { get; set; }
         public decimal HolidayOTPay { get; set; }
+        public decimal HolidayRestdayOTHours { get; set; }
+        public decimal HolidayRestdayOTPay { get; set; }
+        public decimal SpecialHolidayOTHours { get; set; }
+        public decimal SpecialHolidayOTPay { get; set; }
 
         // ── Government Deductions ─────────────────────────────────────────
         public decimal SSS { get; set; }

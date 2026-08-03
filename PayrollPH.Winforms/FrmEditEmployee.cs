@@ -215,12 +215,6 @@ namespace PayrollPH.Winforms
             if (string.IsNullOrWhiteSpace(txtPosition.Text))
             { ShowWarning("Position is required."); txtPosition.Focus(); return false; }
 
-            if (nudSalary.Value <= 0)
-            { ShowWarning("Monthly Basic Salary must be greater than zero."); nudSalary.Focus(); return false; }
-
-            if (nudRatePerDay.Value <= 0)
-            { ShowWarning("Rate Per Day must be greater than zero."); nudRatePerDay.Focus(); return false; }
-
             if (string.IsNullOrWhiteSpace(txtRemarks.Text))
             { ShowWarning("Remarks is required. Please explain why you are editing this record."); txtRemarks.Focus(); return false; }
 

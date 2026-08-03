@@ -145,12 +145,6 @@ namespace PayrollPH.Winforms
             if (string.IsNullOrWhiteSpace(txtPosition.Text))
             { ShowWarning("Position is required."); txtPosition.Focus(); return false; }
 
-            if (nudSalary.Value <= 0)
-            { ShowWarning("Monthly Basic Salary must be greater than zero."); nudSalary.Focus(); return false; }
-
-            if (nudRatePerDay.Value <= 0)
-            { ShowWarning("Rate Per Day must be greater than zero."); nudRatePerDay.Focus(); return false; }
-
             // Check duplicate employee number
             bool exists = _db.Employees.Any(emp =>
                 emp.EmployeeNumber == txtEmployeeNumber.Text.Trim().ToUpper());

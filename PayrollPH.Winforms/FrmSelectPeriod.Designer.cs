@@ -17,12 +17,14 @@
             cboMonth = new System.Windows.Forms.ComboBox();
             cboPeriod = new System.Windows.Forms.ComboBox();
             cboBranch = new System.Windows.Forms.ComboBox();
+            cboDepartment = new System.Windows.Forms.ComboBox();
             btnOK = new System.Windows.Forms.Button();
             btnCancel = new System.Windows.Forms.Button();
             lblYear = new System.Windows.Forms.Label();
             lblMonth = new System.Windows.Forms.Label();
             lblPeriod = new System.Windows.Forms.Label();
             lblBranch = new System.Windows.Forms.Label();
+            lblDepartment = new System.Windows.Forms.Label();
 
             pnlHeader.SuspendLayout();
             SuspendLayout();
@@ -58,7 +60,11 @@
             cboBranch.Left = cx; cboBranch.Top = 62 + rh * 3; cboBranch.Width = cw; cboBranch.Font = f9;
             cboBranch.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList; cboBranch.Name = "cboBranch";
 
-            int btnY = 62 + rh * 4 + 8;
+            lblDepartment.Text = "Dept :"; lblDepartment.Left = lx; lblDepartment.Top = 65 + rh * 4; lblDepartment.Width = lw; lblDepartment.Font = f9b; lblDepartment.AutoSize = false;
+            cboDepartment.Left = cx; cboDepartment.Top = 62 + rh * 4; cboDepartment.Width = cw; cboDepartment.Font = f9;
+            cboDepartment.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList; cboDepartment.Name = "cboDepartment";
+
+            int btnY = 62 + rh * 5 + 8;
             btnOK.Text = "Export"; btnOK.Left = 150; btnOK.Top = btnY; btnOK.Width = 92; btnOK.Height = 30; btnOK.Font = f9b;
             btnOK.BackColor = System.Drawing.Color.FromArgb(40, 167, 69); btnOK.ForeColor = System.Drawing.Color.White;
             btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Flat; btnOK.FlatAppearance.BorderSize = 0;
@@ -77,6 +83,7 @@
             Controls.Add(lblMonth); Controls.Add(cboMonth);
             Controls.Add(lblPeriod); Controls.Add(cboPeriod);
             Controls.Add(lblBranch); Controls.Add(cboBranch);
+            Controls.Add(lblDepartment); Controls.Add(cboDepartment);
             Controls.Add(btnOK); Controls.Add(btnCancel);
             FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             MaximizeBox = false; MinimizeBox = false;
@@ -91,8 +98,8 @@
         }
 
         private System.Windows.Forms.Panel pnlHeader;
-        private System.Windows.Forms.Label lblHeader, lblYear, lblMonth, lblPeriod, lblBranch;
-        private System.Windows.Forms.ComboBox cboYear, cboMonth, cboPeriod, cboBranch;
+        private System.Windows.Forms.Label lblHeader, lblYear, lblMonth, lblPeriod, lblBranch, lblDepartment;
+        private System.Windows.Forms.ComboBox cboYear, cboMonth, cboPeriod, cboBranch, cboDepartment;
         private System.Windows.Forms.Button btnOK, btnCancel;
     }
 }

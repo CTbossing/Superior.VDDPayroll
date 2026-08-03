@@ -24,15 +24,15 @@ namespace PayrollPH.Services.Export
                 container.Page(page =>
                 {
                     page.Size(PageSizes.A4);
-                    page.Margin(18);
-                    page.DefaultTextStyle(x => x.FontFamily("Arial").FontSize(7));
+                    page.Margin(10);
+                    page.DefaultTextStyle(x => x.FontFamily("Arial").FontSize(6.5f));
 
                     page.Content().Column(col =>
                     {
                         for (int i = 0; i < records.Count; i++)
                         {
                             if (i > 0)
-                                col.Item().PaddingVertical(6).LineHorizontal(0.5f).LineColor("#999999");
+                                col.Item().PaddingVertical(3).LineHorizontal(0.5f).LineColor("#999999");
 
                             var (emp, pay) = records[i];
                             // ShowEntire keeps each slip on one page; slips stack
@@ -64,7 +64,7 @@ namespace PayrollPH.Services.Export
                 row.RelativeItem().Text("PAYROLL SLIP").FontSize(9).Bold();
                 row.RelativeItem().AlignRight().Text(monthName).FontSize(9).Bold();
             });
-            slip.Item().PaddingTop(1).LineHorizontal(1).LineColor("#000000");
+            slip.Item().PaddingTop(2);
 
             slip.Item().PaddingTop(2).Text(text =>
             {
@@ -97,8 +97,8 @@ namespace PayrollPH.Services.Export
             {
                 row.RelativeItem().Column(earn =>
                 {
-                    earn.Item().BorderBottom(1).BorderColor("#000000").PaddingBottom(1)
-                        .Text("EARNINGS").Bold().FontSize(7.5f);
+                    earn.Item().PaddingBottom(1)
+                        .Text("EARNINGS").Bold().FontSize(7f);
 
                     // Zero-amount rows are skipped
                     void Earn(string label, decimal amount, bool always = false)
@@ -112,17 +112,20 @@ namespace PayrollPH.Services.Export
                     var oTax = pay.OtherEarningTaxable ? " (Taxable)" : " (Non-taxable)";
                     Earn($"Other Earning{oTax}", pay.OtherEarning);
                     Earn("Longevity Pay", pay.LongevityPay);
-                    Earn($"Holiday Pay ({pay.HolidayHours:N2} hrs)", pay.HolidayPay);
+                    Earn($"Regular Hol. ({pay.HolidayHours:N2} hrs)", pay.HolidayPay);
+                    Earn($"Special Hol. ({pay.SpecialHolidayHours:N2} hrs)", pay.SpecialHolidayPay);
                     Earn($"Night Diff. ({pay.NightDifferentialHours:N2} hrs)", pay.NightDifferentialPay);
                     Earn($"Regular OT ({pay.RegularOTHours:N2} hrs)", pay.RegularOTPay);
                     Earn($"Rest Day OT ({pay.RestdayOTHours:N2} hrs)", pay.RestdayOTPay);
-                    Earn($"Holiday OT ({pay.HolidayOTHours:N2} hrs)", pay.HolidayOTPay);
+                    Earn($"Reg. Holiday OT ({pay.HolidayOTHours:N2} hrs)", pay.HolidayOTPay);
+                    Earn($"Hol. Rest Day OT ({pay.HolidayRestdayOTHours:N2} hrs)", pay.HolidayRestdayOTPay);
+                    Earn($"Spec. Hol. OT ({pay.SpecialHolidayOTHours:N2} hrs)", pay.SpecialHolidayOTPay);
 
-                    earn.Item().BorderTop(1).BorderColor("#000000").PaddingTop(1).Row(r =>
+                    earn.Item().PaddingTop(1).Row(r =>
                     {
-                        r.RelativeItem().Text("GROSS PAY").Bold().FontSize(7.5f);
+                        r.RelativeItem().Text("GROSS PAY").Bold().FontSize(7f);
                         r.ConstantItem(85).AlignRight()
-                            .Text($"Ph {pay.GrossPay:N2}").Bold().FontSize(7.5f);
+                            .Text($"Ph {pay.GrossPay:N2}").Bold().FontSize(7f);
                     });
                 });
 
@@ -130,8 +133,8 @@ namespace PayrollPH.Services.Export
 
                 row.RelativeItem().Column(ded =>
                 {
-                    ded.Item().BorderBottom(1).BorderColor("#000000").PaddingBottom(1)
-                        .Text("DEDUCTIONS").Bold().FontSize(7.5f);
+                    ded.Item().PaddingBottom(1)
+                        .Text("DEDUCTIONS").Bold().FontSize(7f);
 
                     // Zero-amount rows are skipped
                     void Ded(string label, decimal amount, string? value = null)
@@ -152,11 +155,11 @@ namespace PayrollPH.Services.Export
                     Ded("Earn Adjustment", pay.EarnAdjustment);
                     Ded("Ded. Adjustment", pay.DeductionAdjustment);
 
-                    ded.Item().BorderTop(1).BorderColor("#000000").PaddingTop(1).Row(r =>
+                    ded.Item().PaddingTop(1).Row(r =>
                     {
-                        r.RelativeItem().Text("TOTAL DEDUCTIONS").Bold().FontSize(7.5f);
+                        r.RelativeItem().Text("TOTAL DEDUCTIONS").Bold().FontSize(7f);
                         r.ConstantItem(85).AlignRight()
-                            .Text($"Ph {pay.TotalDeductions:N2}").Bold().FontSize(7.5f);
+                            .Text($"Ph {pay.TotalDeductions:N2}").Bold().FontSize(7f);
                     });
                 });
             });
@@ -166,7 +169,7 @@ namespace PayrollPH.Services.Export
             {
                 row.RelativeItem().Column(c =>
                 {
-                    c.Item().Height(14);
+                    c.Item().Height(10);
                     c.Item().BorderBottom(1).BorderColor("#000000");
                     c.Item().PaddingTop(2).Text("Employee Signature")
                         .FontSize(6).FontColor("#444444");
@@ -174,23 +177,23 @@ namespace PayrollPH.Services.Export
                 row.ConstantItem(40);
                 row.RelativeItem().Column(c =>
                 {
-                    c.Item().Height(14);
+                    c.Item().Height(10);
                     c.Item().BorderBottom(1).BorderColor("#000000");
                     c.Item().PaddingTop(2).Text("Authorized by")
                         .FontSize(6).FontColor("#444444");
                 });
                 row.ConstantItem(40);
                 row.RelativeItem().AlignRight().AlignBottom()
-                    .Text($"NET PAY:  Ph {pay.NetPay:N2}").Bold().FontSize(10);
+                    .Text($"NET PAY:  Ph {pay.NetPay:N2}").Bold().FontSize(8);
             });
         }
 
         private static void LineRow(ColumnDescriptor col, string label, string value)
         {
-            col.Item().Padding(1.5f).Row(r =>
+            col.Item().Padding(1f).Row(r =>
             {
-                r.RelativeItem().Text(label).FontSize(7);
-                r.ConstantItem(85).AlignRight().Text(value).FontSize(7);
+                r.RelativeItem().Text(label).FontSize(6.5f);
+                r.ConstantItem(85).AlignRight().Text(value).FontSize(6.5f);
             });
         }
     }

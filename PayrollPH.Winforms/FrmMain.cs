@@ -123,11 +123,10 @@ namespace PayrollPH.Winforms
                     e.FirstName,
                     e.MiddleName,
                     e.Surname,
-                    e.Department,
+                    e.Branch,
                     e.Position,
                     e.EmployeeType,
                     e.Status,
-                    e.MonthlyBasicSalary,
                     e.UpdatedAt,
                     e.CreatedAt
                 })
@@ -140,11 +139,10 @@ namespace PayrollPH.Winforms
                     FullName = string.IsNullOrWhiteSpace(e.MiddleName)
                         ? $"{e.Surname}, {e.FirstName}"
                         : $"{e.Surname}, {e.FirstName} {e.MiddleName}",
-                    e.Department,
+                    Branch = e.Branch ?? string.Empty,
                     e.Position,
                     EmployeeType = e.EmployeeType.ToString(),
                     Status = e.Status.ToString(),
-                    e.MonthlyBasicSalary,
                     LastUpdated = e.UpdatedAt ?? e.CreatedAt
                 })
                 .ToList();
@@ -153,17 +151,16 @@ namespace PayrollPH.Winforms
             table.Columns.Add("EmployeeId", typeof(int));
             table.Columns.Add("EmployeeNumber", typeof(string));
             table.Columns.Add("FullName", typeof(string));
-            table.Columns.Add("Department", typeof(string));
+            table.Columns.Add("Branch", typeof(string));
             table.Columns.Add("Position", typeof(string));
             table.Columns.Add("EmployeeType", typeof(string));
             table.Columns.Add("Status", typeof(string));
-            table.Columns.Add("MonthlyBasicSalary", typeof(decimal));
             table.Columns.Add("LastUpdated", typeof(DateTime));
 
             foreach (var e in employees)
                 table.Rows.Add(e.EmployeeId, e.EmployeeNumber, e.FullName,
-                    e.Department, e.Position, e.EmployeeType, e.Status,
-                    e.MonthlyBasicSalary, e.LastUpdated);
+                    e.Branch, e.Position, e.EmployeeType, e.Status,
+                    e.LastUpdated);
 
             dgvEmployees.DataSource = table.DefaultView;
 
@@ -194,7 +191,7 @@ namespace PayrollPH.Winforms
             string kw = EscapeRowFilter(keyword.Trim());
             view.RowFilter =
                 $"EmployeeNumber LIKE '%{kw}%' OR FullName LIKE '%{kw}%' OR " +
-                $"Department LIKE '%{kw}%' OR Position LIKE '%{kw}%'";
+                $"Branch LIKE '%{kw}%' OR Position LIKE '%{kw}%'";
         }
 
         // Escape characters that are special in DataView.RowFilter LIKE patterns
@@ -331,6 +328,7 @@ namespace PayrollPH.Winforms
             int month = periodFrm.SelectedMonth;
             int period = periodFrm.SelectedPeriod;
             string branch = periodFrm.SelectedBranch;
+            string department = periodFrm.SelectedDepartment;
 
             var records = _db.PayrollResults
                 .Include(p => p.Employee)
@@ -340,6 +338,7 @@ namespace PayrollPH.Winforms
                 .AsEnumerable()
                 .Where(x => x.Employee != null)
                 .Where(x => branch == null || x.Employee.Branch == branch)
+                .Where(x => department == null || x.Employee.Department == department)
                 .Select(x => (x.Employee, x.Payroll))
                 .OrderBy(x => x.Employee.EmployeeNumber)
                 .ThenBy(x => x.Payroll.Period)
@@ -350,6 +349,7 @@ namespace PayrollPH.Winforms
                 string fmsg = $"{new DateTime(year, month, 1):MMMM yyyy}";
                 if (period > 0) fmsg += $" Period {period}";
                 if (branch != null) fmsg += $" - {branch}";
+                if (department != null) fmsg += $" ({department})";
                 MessageBox.Show(
                     $"No payroll records found for {fmsg}.\n\n"
                     + "Please ensure payroll has been computed and saved.",
@@ -425,6 +425,7 @@ namespace PayrollPH.Winforms
             int month = periodFrm.SelectedMonth;
             int period = periodFrm.SelectedPeriod;
             string branch = periodFrm.SelectedBranch;
+            string department = periodFrm.SelectedDepartment;
 
             var records = _db.PayrollResults
                 .Include(p => p.Employee)
@@ -434,6 +435,7 @@ namespace PayrollPH.Winforms
                 .AsEnumerable()
                 .Where(x => x.Employee != null)
                 .Where(x => branch == null || x.Employee.Branch == branch)
+                .Where(x => department == null || x.Employee.Department == department)
                 .Select(x => (x.Employee, x.Payroll))
                 .OrderBy(x => x.Employee.EmployeeNumber)
                 .ThenBy(x => x.Payroll.Period)
@@ -444,6 +446,7 @@ namespace PayrollPH.Winforms
                 string fmsg = $"{new DateTime(year, month, 1):MMMM yyyy}";
                 if (period > 0) fmsg += $" Period {period}";
                 if (branch != null) fmsg += $" - {branch}";
+                if (department != null) fmsg += $" ({department})";
                 MessageBox.Show(
                     $"No payroll records found for {fmsg}.\n\n"
                     + "Please ensure payroll has been computed and saved for this period.",
@@ -519,6 +522,7 @@ namespace PayrollPH.Winforms
             int month = periodFrm.SelectedMonth;
             int period = periodFrm.SelectedPeriod;
             string branch = periodFrm.SelectedBranch;
+            string department = periodFrm.SelectedDepartment;
 
             var records = _db.PayrollResults
                 .Include(p => p.Employee)
@@ -528,6 +532,7 @@ namespace PayrollPH.Winforms
                 .AsEnumerable()
                 .Where(x => x.Employee != null)
                 .Where(x => branch == null || x.Employee.Branch == branch)
+                .Where(x => department == null || x.Employee.Department == department)
                 .Select(x => (x.Employee, x.Payroll))
                 .OrderBy(x => x.Employee.EmployeeNumber)
                 .ThenBy(x => x.Payroll.Period)
@@ -535,7 +540,7 @@ namespace PayrollPH.Winforms
 
             if (records.Count == 0)
             {
-                MessageBox.Show("No payroll records found for the selected period/branch.",
+                MessageBox.Show("No payroll records found for the selected period/branch/department.",
                     "No Records", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }

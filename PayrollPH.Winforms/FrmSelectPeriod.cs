@@ -11,6 +11,7 @@ namespace PayrollPH.Winforms
         public int SelectedMonth { get; private set; }
         public int SelectedPeriod { get; private set; } // 0 = All, 1 = P1, 2 = P2
         public string SelectedBranch { get; private set; } // null = All Branches
+        public string SelectedDepartment { get; private set; } // null = All Departments
 
         private readonly PayrollDbContext _db;
 
@@ -55,6 +56,22 @@ namespace PayrollPH.Winforms
                     cboBranch.Items.Add(b);
             }
             cboBranch.SelectedIndex = 0;
+
+            cboDepartment.Items.Clear();
+            cboDepartment.Items.Add("All Departments");
+            if (_db != null)
+            {
+                var departments = _db.Employees
+                    .Where(emp => emp.Status != PayrollPH.Common.Enums.EmployeeStatus.Deleted
+                               && !string.IsNullOrEmpty(emp.Department))
+                    .Select(emp => emp.Department)
+                    .Distinct()
+                    .OrderBy(d => d)
+                    .ToList();
+                foreach (var d in departments)
+                    cboDepartment.Items.Add(d);
+            }
+            cboDepartment.SelectedIndex = 0;
         }
 
         private void btnOK_Click(object sender, EventArgs e)
@@ -70,6 +87,7 @@ namespace PayrollPH.Winforms
             SelectedMonth = cboMonth.SelectedIndex + 1;
             SelectedPeriod = cboPeriod.SelectedIndex;
             SelectedBranch = cboBranch.SelectedIndex <= 0 ? null : cboBranch.SelectedItem?.ToString();
+            SelectedDepartment = cboDepartment.SelectedIndex <= 0 ? null : cboDepartment.SelectedItem?.ToString();
 
             this.DialogResult = DialogResult.OK;
         }

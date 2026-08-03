@@ -35,7 +35,7 @@ namespace PayrollPH.Services.Export
                             row.RelativeItem().AlignRight().Text(monthName)
                                 .FontSize(9).Bold();
                         });
-                        col.Item().PaddingTop(2).LineHorizontal(1).LineColor("#000000");
+                        col.Item().PaddingTop(4);
 
                         col.Item().PaddingTop(2).Column(c =>
                         {
@@ -68,7 +68,7 @@ namespace PayrollPH.Services.Export
                             });
                         });
 
-                        col.Item().PaddingTop(2).LineHorizontal(1).LineColor("#000000");
+                        col.Item().PaddingTop(4);
                     });
 
                     // ── Content ───────────────────────────────────────────
@@ -80,7 +80,7 @@ namespace PayrollPH.Services.Export
                             // ── Earnings ──────────────────────────────────
                             row.RelativeItem().Column(earn =>
                             {
-                                earn.Item().BorderBottom(1).BorderColor("#000000").PaddingBottom(1)
+                                earn.Item().PaddingBottom(1)
                                     .Text("EARNINGS").Bold().FontSize(7);
 
                                 // Zero-amount rows are skipped
@@ -95,13 +95,16 @@ namespace PayrollPH.Services.Export
                                 var otherTax = payroll.OtherEarningTaxable ? " (Taxable)" : " (Non-taxable)";
                                 Earn($"Other Earning{otherTax}", payroll.OtherEarning);
                                 Earn("Longevity Pay", payroll.LongevityPay);
-                                Earn($"Holiday Pay ({payroll.HolidayHours:N2} hrs)", payroll.HolidayPay);
+                                Earn($"Regular Hol. ({payroll.HolidayHours:N2} hrs)", payroll.HolidayPay);
+                                Earn($"Special Hol. ({payroll.SpecialHolidayHours:N2} hrs)", payroll.SpecialHolidayPay);
                                 Earn($"Night Diff. ({payroll.NightDifferentialHours:N2} hrs)", payroll.NightDifferentialPay);
                                 Earn($"Regular OT ({payroll.RegularOTHours:N2} hrs)", payroll.RegularOTPay);
                                 Earn($"Rest Day OT ({payroll.RestdayOTHours:N2} hrs)", payroll.RestdayOTPay);
-                                Earn($"Holiday OT ({payroll.HolidayOTHours:N2} hrs)", payroll.HolidayOTPay);
+                                Earn($"Reg. Holiday OT ({payroll.HolidayOTHours:N2} hrs)", payroll.HolidayOTPay);
+                                Earn($"Hol. Rest Day OT ({payroll.HolidayRestdayOTHours:N2} hrs)", payroll.HolidayRestdayOTPay);
+                                Earn($"Spec. Hol. OT ({payroll.SpecialHolidayOTHours:N2} hrs)", payroll.SpecialHolidayOTPay);
 
-                                earn.Item().BorderTop(1).BorderColor("#000000").PaddingTop(2).Row(r =>
+                                earn.Item().PaddingTop(2).Row(r =>
                                 {
                                     r.RelativeItem().Text("GROSS PAY").Bold().FontSize(7);
                                     r.ConstantItem(90).AlignRight()
@@ -114,7 +117,7 @@ namespace PayrollPH.Services.Export
                             // ── Deductions ────────────────────────────────
                             row.RelativeItem().Column(ded =>
                             {
-                                ded.Item().BorderBottom(1).BorderColor("#000000").PaddingBottom(1)
+                                ded.Item().PaddingBottom(1)
                                     .Text("DEDUCTIONS").Bold().FontSize(7);
 
                                 // Zero-amount rows are skipped
@@ -136,7 +139,7 @@ namespace PayrollPH.Services.Export
                                 Ded("Ded. Adjustment", payroll.DeductionAdjustment);
                                 Ded("Withholding Tax", payroll.WithholdingTax);
 
-                                ded.Item().BorderTop(1).BorderColor("#000000").PaddingTop(2).Row(r =>
+                                ded.Item().PaddingTop(2).Row(r =>
                                 {
                                     r.RelativeItem().Text("TOTAL DEDUCTIONS").Bold().FontSize(7);
                                     r.ConstantItem(90).AlignRight()
@@ -146,9 +149,7 @@ namespace PayrollPH.Services.Export
                         });
 
                         // ── Net Pay ───────────────────────────────────────
-                        col.Item().PaddingTop(5)
-                            .BorderTop(1).BorderColor("#000000")
-                            .PaddingTop(5).AlignRight()
+                        col.Item().PaddingTop(8).AlignRight()
                             .Text($"NET PAY:  Ph {payroll.NetPay:N2}")
                             .Bold().FontSize(13);
 

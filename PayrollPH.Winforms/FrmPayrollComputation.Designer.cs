@@ -16,9 +16,15 @@ namespace PayrollPH.Winforms
         {
             components = new System.ComponentModel.Container();
             tipInfo = new ToolTip(components);
-            tipInfo.AutoPopDelay = 20000;
-            tipInfo.InitialDelay = 200;
-            tipInfo.ReshowDelay = 100;
+            chkAllowanceTaxable = new CheckBox();
+            lblHelpHoliday = new Label();
+            lblHelpSpecialHoliday = new Label();
+            lblHelpND = new Label();
+            lblHelpRegOT = new Label();
+            lblHelpRstOT = new Label();
+            lblHelpHolOT = new Label();
+            lblHelpHolRstOT = new Label();
+            lblHelpSHolOT = new Label();
             lblEmpName = new Label();
             lblEmpNo = new Label();
             lblDept = new Label();
@@ -49,11 +55,6 @@ namespace PayrollPH.Winforms
             lblBasicPay = new Label();
             lblAW = new Label();
             nudAllowanceDays = new NumericUpDown();
-            chkAllowanceTaxable = new CheckBox();
-            lblHelpHoliday = new Label();
-            lblHelpRegOT = new Label();
-            lblHelpRstOT = new Label();
-            lblHelpHolOT = new Label();
             lblAWRes = new Label();
             lblOtherEarnLbl = new Label();
             nudOtherEarning = new NumericUpDown();
@@ -64,6 +65,9 @@ namespace PayrollPH.Winforms
             lblHH = new Label();
             nudHolidayHours = new NumericUpDown();
             lblHolidayPay = new Label();
+            lblSHH = new Label();
+            nudSpecialHolidayHours = new NumericUpDown();
+            lblSpecialHolidayPay = new Label();
             lblND = new Label();
             nudNDHours = new NumericUpDown();
             lblNDPay = new Label();
@@ -77,6 +81,12 @@ namespace PayrollPH.Winforms
             lblHOT = new Label();
             nudHolOTHours = new NumericUpDown();
             lblHolOTPay = new Label();
+            lblHolRst = new Label();
+            nudHolRstOTHours = new NumericUpDown();
+            lblHolRstOTPay = new Label();
+            lblSHolOT = new Label();
+            nudSHolOTHours = new NumericUpDown();
+            lblSHolOTPay = new Label();
             grpGovDed = new GroupBox();
             lblSSSTxt = new Label();
             txtSSS = new TextBox();
@@ -130,17 +140,142 @@ namespace PayrollPH.Winforms
             ((System.ComponentModel.ISupportInitialize)nudOtherEarning).BeginInit();
             grpPremium.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudHolidayHours).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudSpecialHolidayHours).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudNDHours).BeginInit();
             grpOT.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudRegOTHours).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudRstOTHours).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudHolOTHours).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudHolRstOTHours).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudSHolOTHours).BeginInit();
             grpGovDed.SuspendLayout();
             grpLoans.SuspendLayout();
             grpAdj.SuspendLayout();
             grpSummary.SuspendLayout();
             grpRemarks.SuspendLayout();
             SuspendLayout();
+            // 
+            // tipInfo
+            // 
+            tipInfo.AutoPopDelay = 20000;
+            tipInfo.InitialDelay = 200;
+            tipInfo.ReshowDelay = 100;
+            // 
+            // chkAllowanceTaxable
+            // 
+            chkAllowanceTaxable.Checked = true;
+            chkAllowanceTaxable.CheckState = CheckState.Checked;
+            chkAllowanceTaxable.Font = new Font("Segoe UI", 9F);
+            chkAllowanceTaxable.Location = new Point(157, 41);
+            chkAllowanceTaxable.Name = "chkAllowanceTaxable";
+            chkAllowanceTaxable.Size = new Size(75, 20);
+            chkAllowanceTaxable.TabIndex = 4;
+            chkAllowanceTaxable.Text = "Taxable";
+            tipInfo.SetToolTip(chkAllowanceTaxable, "Checked: the allowance is included in taxable income\r\nfor withholding tax.\r\nUnchecked: the allowance is paid but not taxed.");
+            // 
+            // lblHelpHoliday
+            // 
+            lblHelpHoliday.Cursor = Cursors.Help;
+            lblHelpHoliday.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblHelpHoliday.ForeColor = Color.FromArgb(0, 122, 204);
+            lblHelpHoliday.Location = new Point(197, 41);
+            lblHelpHoliday.Name = "lblHelpHoliday";
+            lblHelpHoliday.Size = new Size(18, 22);
+            lblHelpHoliday.TabIndex = 11;
+            lblHelpHoliday.Text = "?";
+            lblHelpHoliday.TextAlign = ContentAlignment.MiddleCenter;
+            tipInfo.SetToolTip(lblHelpHoliday, "Regular Holiday Pay = Holiday Hours × Hourly Rate × +100%\r\n(Premium above regular pay, per Art. 94 Labor Code)\r\nHourly Rate = Rate per Day ÷ 8");
+            // 
+            // lblHelpSpecialHoliday
+            // 
+            lblHelpSpecialHoliday.Cursor = Cursors.Help;
+            lblHelpSpecialHoliday.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblHelpSpecialHoliday.ForeColor = Color.FromArgb(0, 122, 204);
+            lblHelpSpecialHoliday.Location = new Point(197, 65);
+            lblHelpSpecialHoliday.Name = "lblHelpSpecialHoliday";
+            lblHelpSpecialHoliday.Size = new Size(18, 22);
+            lblHelpSpecialHoliday.TabIndex = 16;
+            lblHelpSpecialHoliday.Text = "?";
+            lblHelpSpecialHoliday.TextAlign = ContentAlignment.MiddleCenter;
+            tipInfo.SetToolTip(lblHelpSpecialHoliday, "Special Holiday Pay = Hours × Hourly Rate × +30%\r\n(Premium above regular pay, per RA 9492)\r\nHourly Rate = Rate per Day ÷ 8");
+            // 
+            // lblHelpND
+            // 
+            lblHelpND.Cursor = Cursors.Help;
+            lblHelpND.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblHelpND.ForeColor = Color.FromArgb(0, 122, 204);
+            lblHelpND.Location = new Point(197, 89);
+            lblHelpND.Name = "lblHelpND";
+            lblHelpND.Size = new Size(18, 22);
+            lblHelpND.TabIndex = 18;
+            lblHelpND.Text = "?";
+            lblHelpND.TextAlign = ContentAlignment.MiddleCenter;
+            tipInfo.SetToolTip(lblHelpND, "Night Differential = ND Hours × Hourly Rate × +10%\r\n(Night differential premium per Art. 86, between 10 PM – 6 AM)\r\nHourly Rate = Rate per Day ÷ 8");
+            // 
+            // lblHelpRegOT
+            // 
+            lblHelpRegOT.Cursor = Cursors.Help;
+            lblHelpRegOT.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblHelpRegOT.ForeColor = Color.FromArgb(0, 122, 204);
+            lblHelpRegOT.Location = new Point(197, 17);
+            lblHelpRegOT.Name = "lblHelpRegOT";
+            lblHelpRegOT.Size = new Size(18, 22);
+            lblHelpRegOT.TabIndex = 11;
+            lblHelpRegOT.Text = "?";
+            lblHelpRegOT.TextAlign = ContentAlignment.MiddleCenter;
+            tipInfo.SetToolTip(lblHelpRegOT, "Regular OT Pay = OT Hours × Hourly Rate × +25%\r\n(OT premium per Art. 87 Labor Code)\r\nHourly Rate = Rate per Day ÷ 8");
+            // 
+            // lblHelpRstOT
+            // 
+            lblHelpRstOT.Cursor = Cursors.Help;
+            lblHelpRstOT.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblHelpRstOT.ForeColor = Color.FromArgb(0, 122, 204);
+            lblHelpRstOT.Location = new Point(197, 41);
+            lblHelpRstOT.Name = "lblHelpRstOT";
+            lblHelpRstOT.Size = new Size(18, 22);
+            lblHelpRstOT.TabIndex = 12;
+            lblHelpRstOT.Text = "?";
+            lblHelpRstOT.TextAlign = ContentAlignment.MiddleCenter;
+            tipInfo.SetToolTip(lblHelpRstOT, "Rest Day OT Pay = OT Hours × Hourly Rate × 169%\r\n(130% rest day rate × 1.30 OT premium, Art. 93)\r\nHourly Rate = Rate per Day ÷ 8");
+            // 
+            // lblHelpHolOT
+            // 
+            lblHelpHolOT.Cursor = Cursors.Help;
+            lblHelpHolOT.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblHelpHolOT.ForeColor = Color.FromArgb(0, 122, 204);
+            lblHelpHolOT.Location = new Point(197, 65);
+            lblHelpHolOT.Name = "lblHelpHolOT";
+            lblHelpHolOT.Size = new Size(18, 22);
+            lblHelpHolOT.TabIndex = 13;
+            lblHelpHolOT.Text = "?";
+            lblHelpHolOT.TextAlign = ContentAlignment.MiddleCenter;
+            tipInfo.SetToolTip(lblHelpHolOT, "Reg. Holiday OT Pay = OT Hours × Hourly Rate × 260%\r\n(200% holiday rate × 1.30 OT premium, Art. 94)\r\nHourly Rate = Rate per Day ÷ 8");
+            // 
+            // lblHelpHolRstOT
+            // 
+            lblHelpHolRstOT.Cursor = Cursors.Help;
+            lblHelpHolRstOT.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblHelpHolRstOT.ForeColor = Color.FromArgb(0, 122, 204);
+            lblHelpHolRstOT.Location = new Point(197, 89);
+            lblHelpHolRstOT.Name = "lblHelpHolRstOT";
+            lblHelpHolRstOT.Size = new Size(18, 22);
+            lblHelpHolRstOT.TabIndex = 22;
+            lblHelpHolRstOT.Text = "?";
+            lblHelpHolRstOT.TextAlign = ContentAlignment.MiddleCenter;
+            tipInfo.SetToolTip(lblHelpHolRstOT, "Reg. Holiday on Rest Day OT = OT Hours × Hourly Rate × 338%\r\n(260% holiday-rest day rate × 1.30 OT premium)\r\nHourly Rate = Rate per Day ÷ 8");
+            // 
+            // lblHelpSHolOT
+            // 
+            lblHelpSHolOT.Cursor = Cursors.Help;
+            lblHelpSHolOT.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblHelpSHolOT.ForeColor = Color.FromArgb(0, 122, 204);
+            lblHelpSHolOT.Location = new Point(197, 113);
+            lblHelpSHolOT.Name = "lblHelpSHolOT";
+            lblHelpSHolOT.Size = new Size(18, 22);
+            lblHelpSHolOT.TabIndex = 26;
+            lblHelpSHolOT.Text = "?";
+            lblHelpSHolOT.TextAlign = ContentAlignment.MiddleCenter;
+            tipInfo.SetToolTip(lblHelpSHolOT, "Special Holiday OT = OT Hours × Hourly Rate × 169%\r\n(130% special holiday rate × 1.30 OT premium, RA 9492)\r\nHourly Rate = Rate per Day ÷ 8");
             // 
             // lblEmpName
             // 
@@ -453,18 +588,6 @@ namespace PayrollPH.Winforms
             nudAllowanceDays.Size = new Size(57, 23);
             nudAllowanceDays.TabIndex = 2;
             nudAllowanceDays.ValueChanged += nudAllowanceDays_ValueChanged;
-            //
-            // chkAllowanceTaxable
-            //
-            chkAllowanceTaxable.Checked = true;
-            chkAllowanceTaxable.CheckState = CheckState.Checked;
-            chkAllowanceTaxable.Font = new Font("Segoe UI", 9F);
-            chkAllowanceTaxable.Location = new Point(157, 41);
-            chkAllowanceTaxable.Name = "chkAllowanceTaxable";
-            chkAllowanceTaxable.Size = new Size(75, 20);
-            chkAllowanceTaxable.TabIndex = 4;
-            chkAllowanceTaxable.Text = "Taxable";
-            tipInfo.SetToolTip(chkAllowanceTaxable, "Checked: the allowance is included in taxable income\r\nfor withholding tax.\r\nUnchecked: the allowance is paid but not taxed.");
             // 
             // lblAWRes
             // 
@@ -514,13 +637,18 @@ namespace PayrollPH.Winforms
             grpPremium.Controls.Add(nudHolidayHours);
             grpPremium.Controls.Add(lblHelpHoliday);
             grpPremium.Controls.Add(lblHolidayPay);
+            grpPremium.Controls.Add(lblSHH);
+            grpPremium.Controls.Add(nudSpecialHolidayHours);
+            grpPremium.Controls.Add(lblHelpSpecialHoliday);
+            grpPremium.Controls.Add(lblSpecialHolidayPay);
             grpPremium.Controls.Add(lblND);
             grpPremium.Controls.Add(nudNDHours);
+            grpPremium.Controls.Add(lblHelpND);
             grpPremium.Controls.Add(lblNDPay);
             grpPremium.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             grpPremium.Location = new Point(10, 234);
             grpPremium.Name = "grpPremium";
-            grpPremium.Size = new Size(359, 94);
+            grpPremium.Size = new Size(359, 118);
             grpPremium.TabIndex = 3;
             grpPremium.TabStop = false;
             grpPremium.Text = "2. Premium Pay";
@@ -563,22 +691,9 @@ namespace PayrollPH.Winforms
             nudHolidayHours.Name = "nudHolidayHours";
             nudHolidayHours.Size = new Size(70, 23);
             nudHolidayHours.TabIndex = 3;
-            //
-            // lblHelpHoliday
-            //
-            lblHelpHoliday.Cursor = Cursors.Help;
-            lblHelpHoliday.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lblHelpHoliday.ForeColor = Color.FromArgb(0, 122, 204);
-            lblHelpHoliday.Location = new Point(197, 41);
-            lblHelpHoliday.Name = "lblHelpHoliday";
-            lblHelpHoliday.Size = new Size(18, 22);
-            lblHelpHoliday.TabIndex = 11;
-            lblHelpHoliday.Text = "?";
-            lblHelpHoliday.TextAlign = ContentAlignment.MiddleCenter;
-            tipInfo.SetToolTip(lblHelpHoliday, "Holiday Pay = Holiday Hours × Hourly Rate (100%)\r\nHourly Rate = Rate per Day ÷ 8");
-            //
+            // 
             // lblHolidayPay
-            //
+            // 
             lblHolidayPay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblHolidayPay.Location = new Point(256, 42);
             lblHolidayPay.Name = "lblHolidayPay";
@@ -587,10 +702,40 @@ namespace PayrollPH.Winforms
             lblHolidayPay.Text = "₱0.00";
             lblHolidayPay.TextAlign = ContentAlignment.MiddleRight;
             // 
+            // lblSHH
+            // 
+            lblSHH.Font = new Font("Segoe UI", 9F);
+            lblSHH.Location = new Point(12, 66);
+            lblSHH.Name = "lblSHH";
+            lblSHH.Size = new Size(108, 20);
+            lblSHH.TabIndex = 14;
+            lblSHH.Text = "Special Hol. Hours :";
+            // 
+            // nudSpecialHolidayHours
+            // 
+            nudSpecialHolidayHours.DecimalPlaces = 2;
+            nudSpecialHolidayHours.Font = new Font("Segoe UI", 9F);
+            nudSpecialHolidayHours.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
+            nudSpecialHolidayHours.Location = new Point(123, 64);
+            nudSpecialHolidayHours.Maximum = new decimal(new int[] { 300, 0, 0, 0 });
+            nudSpecialHolidayHours.Name = "nudSpecialHolidayHours";
+            nudSpecialHolidayHours.Size = new Size(70, 23);
+            nudSpecialHolidayHours.TabIndex = 15;
+            // 
+            // lblSpecialHolidayPay
+            // 
+            lblSpecialHolidayPay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSpecialHolidayPay.Location = new Point(256, 66);
+            lblSpecialHolidayPay.Name = "lblSpecialHolidayPay";
+            lblSpecialHolidayPay.Size = new Size(96, 20);
+            lblSpecialHolidayPay.TabIndex = 17;
+            lblSpecialHolidayPay.Text = "₱0.00";
+            lblSpecialHolidayPay.TextAlign = ContentAlignment.MiddleRight;
+            // 
             // lblND
             // 
             lblND.Font = new Font("Segoe UI", 9F);
-            lblND.Location = new Point(12, 66);
+            lblND.Location = new Point(12, 90);
             lblND.Name = "lblND";
             lblND.Size = new Size(108, 20);
             lblND.TabIndex = 5;
@@ -601,7 +746,7 @@ namespace PayrollPH.Winforms
             nudNDHours.DecimalPlaces = 2;
             nudNDHours.Font = new Font("Segoe UI", 9F);
             nudNDHours.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
-            nudNDHours.Location = new Point(123, 64);
+            nudNDHours.Location = new Point(123, 88);
             nudNDHours.Maximum = new decimal(new int[] { 300, 0, 0, 0 });
             nudNDHours.Name = "nudNDHours";
             nudNDHours.Size = new Size(70, 23);
@@ -610,7 +755,7 @@ namespace PayrollPH.Winforms
             // lblNDPay
             // 
             lblNDPay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lblNDPay.Location = new Point(256, 66);
+            lblNDPay.Location = new Point(256, 90);
             lblNDPay.Name = "lblNDPay";
             lblNDPay.Size = new Size(96, 20);
             lblNDPay.TabIndex = 6;
@@ -631,10 +776,18 @@ namespace PayrollPH.Winforms
             grpOT.Controls.Add(nudHolOTHours);
             grpOT.Controls.Add(lblHelpHolOT);
             grpOT.Controls.Add(lblHolOTPay);
+            grpOT.Controls.Add(lblHolRst);
+            grpOT.Controls.Add(nudHolRstOTHours);
+            grpOT.Controls.Add(lblHelpHolRstOT);
+            grpOT.Controls.Add(lblHolRstOTPay);
+            grpOT.Controls.Add(lblSHolOT);
+            grpOT.Controls.Add(nudSHolOTHours);
+            grpOT.Controls.Add(lblHelpSHolOT);
+            grpOT.Controls.Add(lblSHolOTPay);
             grpOT.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            grpOT.Location = new Point(10, 334);
+            grpOT.Location = new Point(10, 358);
             grpOT.Name = "grpOT";
-            grpOT.Size = new Size(359, 94);
+            grpOT.Size = new Size(359, 142);
             grpOT.TabIndex = 4;
             grpOT.TabStop = false;
             grpOT.Text = "3. Overtime Pay";
@@ -658,22 +811,9 @@ namespace PayrollPH.Winforms
             nudRegOTHours.Name = "nudRegOTHours";
             nudRegOTHours.Size = new Size(70, 23);
             nudRegOTHours.TabIndex = 5;
-            //
-            // lblHelpRegOT
-            //
-            lblHelpRegOT.Cursor = Cursors.Help;
-            lblHelpRegOT.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lblHelpRegOT.ForeColor = Color.FromArgb(0, 122, 204);
-            lblHelpRegOT.Location = new Point(197, 17);
-            lblHelpRegOT.Name = "lblHelpRegOT";
-            lblHelpRegOT.Size = new Size(18, 22);
-            lblHelpRegOT.TabIndex = 11;
-            lblHelpRegOT.Text = "?";
-            lblHelpRegOT.TextAlign = ContentAlignment.MiddleCenter;
-            tipInfo.SetToolTip(lblHelpRegOT, "Regular OT Pay = OT Hours × Hourly Rate × 125%\r\nHourly Rate = Rate per Day ÷ 8");
-            //
+            // 
             // lblRegOTPay
-            //
+            // 
             lblRegOTPay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblRegOTPay.Location = new Point(256, 18);
             lblRegOTPay.Name = "lblRegOTPay";
@@ -701,22 +841,9 @@ namespace PayrollPH.Winforms
             nudRstOTHours.Name = "nudRstOTHours";
             nudRstOTHours.Size = new Size(70, 23);
             nudRstOTHours.TabIndex = 6;
-            //
-            // lblHelpRstOT
-            //
-            lblHelpRstOT.Cursor = Cursors.Help;
-            lblHelpRstOT.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lblHelpRstOT.ForeColor = Color.FromArgb(0, 122, 204);
-            lblHelpRstOT.Location = new Point(197, 41);
-            lblHelpRstOT.Name = "lblHelpRstOT";
-            lblHelpRstOT.Size = new Size(18, 22);
-            lblHelpRstOT.TabIndex = 12;
-            lblHelpRstOT.Text = "?";
-            lblHelpRstOT.TextAlign = ContentAlignment.MiddleCenter;
-            tipInfo.SetToolTip(lblHelpRstOT, "Rest Day OT Pay = OT Hours × Hourly Rate × 130%\r\nHourly Rate = Rate per Day ÷ 8");
-            //
+            // 
             // lblRstOTPay
-            //
+            // 
             lblRstOTPay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblRstOTPay.Location = new Point(256, 42);
             lblRstOTPay.Name = "lblRstOTPay";
@@ -732,7 +859,7 @@ namespace PayrollPH.Winforms
             lblHOT.Name = "lblHOT";
             lblHOT.Size = new Size(108, 20);
             lblHOT.TabIndex = 9;
-            lblHOT.Text = "Holiday OT Hours :";
+            lblHOT.Text = "Reg. Hol. OT Hrs :";
             // 
             // nudHolOTHours
             // 
@@ -744,22 +871,9 @@ namespace PayrollPH.Winforms
             nudHolOTHours.Name = "nudHolOTHours";
             nudHolOTHours.Size = new Size(70, 23);
             nudHolOTHours.TabIndex = 7;
-            //
-            // lblHelpHolOT
-            //
-            lblHelpHolOT.Cursor = Cursors.Help;
-            lblHelpHolOT.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lblHelpHolOT.ForeColor = Color.FromArgb(0, 122, 204);
-            lblHelpHolOT.Location = new Point(197, 65);
-            lblHelpHolOT.Name = "lblHelpHolOT";
-            lblHelpHolOT.Size = new Size(18, 22);
-            lblHelpHolOT.TabIndex = 13;
-            lblHelpHolOT.Text = "?";
-            lblHelpHolOT.TextAlign = ContentAlignment.MiddleCenter;
-            tipInfo.SetToolTip(lblHelpHolOT, "Holiday OT Pay = OT Hours × Hourly Rate × 260%\r\nHourly Rate = Rate per Day ÷ 8");
-            //
+            // 
             // lblHolOTPay
-            //
+            // 
             lblHolOTPay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblHolOTPay.Location = new Point(256, 66);
             lblHolOTPay.Name = "lblHolOTPay";
@@ -767,6 +881,66 @@ namespace PayrollPH.Winforms
             lblHolOTPay.TabIndex = 10;
             lblHolOTPay.Text = "₱0.00";
             lblHolOTPay.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // lblHolRst
+            // 
+            lblHolRst.Font = new Font("Segoe UI", 9F);
+            lblHolRst.Location = new Point(12, 90);
+            lblHolRst.Name = "lblHolRst";
+            lblHolRst.Size = new Size(108, 20);
+            lblHolRst.TabIndex = 20;
+            lblHolRst.Text = "Hol. Rest Day OT :";
+            // 
+            // nudHolRstOTHours
+            // 
+            nudHolRstOTHours.DecimalPlaces = 2;
+            nudHolRstOTHours.Font = new Font("Segoe UI", 9F);
+            nudHolRstOTHours.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
+            nudHolRstOTHours.Location = new Point(123, 88);
+            nudHolRstOTHours.Maximum = new decimal(new int[] { 300, 0, 0, 0 });
+            nudHolRstOTHours.Name = "nudHolRstOTHours";
+            nudHolRstOTHours.Size = new Size(70, 23);
+            nudHolRstOTHours.TabIndex = 21;
+            // 
+            // lblHolRstOTPay
+            // 
+            lblHolRstOTPay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblHolRstOTPay.Location = new Point(256, 90);
+            lblHolRstOTPay.Name = "lblHolRstOTPay";
+            lblHolRstOTPay.Size = new Size(96, 20);
+            lblHolRstOTPay.TabIndex = 23;
+            lblHolRstOTPay.Text = "₱0.00";
+            lblHolRstOTPay.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // lblSHolOT
+            // 
+            lblSHolOT.Font = new Font("Segoe UI", 9F);
+            lblSHolOT.Location = new Point(12, 114);
+            lblSHolOT.Name = "lblSHolOT";
+            lblSHolOT.Size = new Size(108, 20);
+            lblSHolOT.TabIndex = 24;
+            lblSHolOT.Text = "Spec. Hol. OT Hrs :";
+            // 
+            // nudSHolOTHours
+            // 
+            nudSHolOTHours.DecimalPlaces = 2;
+            nudSHolOTHours.Font = new Font("Segoe UI", 9F);
+            nudSHolOTHours.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
+            nudSHolOTHours.Location = new Point(123, 112);
+            nudSHolOTHours.Maximum = new decimal(new int[] { 300, 0, 0, 0 });
+            nudSHolOTHours.Name = "nudSHolOTHours";
+            nudSHolOTHours.Size = new Size(70, 23);
+            nudSHolOTHours.TabIndex = 25;
+            // 
+            // lblSHolOTPay
+            // 
+            lblSHolOTPay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSHolOTPay.Location = new Point(256, 114);
+            lblSHolOTPay.Name = "lblSHolOTPay";
+            lblSHolOTPay.Size = new Size(96, 20);
+            lblSHolOTPay.TabIndex = 27;
+            lblSHolOTPay.Text = "₱0.00";
+            lblSHolOTPay.TextAlign = ContentAlignment.MiddleRight;
             // 
             // grpGovDed
             // 
@@ -1143,7 +1317,7 @@ namespace PayrollPH.Winforms
             // 
             grpRemarks.Controls.Add(txtRemarks);
             grpRemarks.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            grpRemarks.Location = new Point(10, 434);
+            grpRemarks.Location = new Point(10, 506);
             grpRemarks.Name = "grpRemarks";
             grpRemarks.Size = new Size(359, 86);
             grpRemarks.TabIndex = 5;
@@ -1174,9 +1348,9 @@ namespace PayrollPH.Winforms
             btnCompute.FlatStyle = FlatStyle.Flat;
             btnCompute.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnCompute.ForeColor = Color.White;
-            btnCompute.Location = new Point(361, 530);
+            btnCompute.Location = new Point(395, 543);
             btnCompute.Name = "btnCompute";
-            btnCompute.Size = new Size(115, 34);
+            btnCompute.Size = new Size(102, 34);
             btnCompute.TabIndex = 11;
             btnCompute.Text = "Compute";
             btnCompute.UseVisualStyleBackColor = false;
@@ -1190,9 +1364,9 @@ namespace PayrollPH.Winforms
             btnSave.FlatStyle = FlatStyle.Flat;
             btnSave.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnSave.ForeColor = Color.White;
-            btnSave.Location = new Point(484, 530);
+            btnSave.Location = new Point(505, 543);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(115, 34);
+            btnSave.Size = new Size(109, 34);
             btnSave.TabIndex = 12;
             btnSave.Text = "Save";
             btnSave.UseVisualStyleBackColor = false;
@@ -1206,9 +1380,9 @@ namespace PayrollPH.Winforms
             btnExport.FlatStyle = FlatStyle.Flat;
             btnExport.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnExport.ForeColor = Color.White;
-            btnExport.Location = new Point(607, 530);
+            btnExport.Location = new Point(622, 543);
             btnExport.Name = "btnExport";
-            btnExport.Size = new Size(115, 34);
+            btnExport.Size = new Size(105, 34);
             btnExport.TabIndex = 13;
             btnExport.Text = "Export PDF";
             btnExport.UseVisualStyleBackColor = false;
@@ -1221,9 +1395,9 @@ namespace PayrollPH.Winforms
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnClose.ForeColor = Color.White;
-            btnClose.Location = new Point(730, 530);
+            btnClose.Location = new Point(735, 543);
             btnClose.Name = "btnClose";
-            btnClose.Size = new Size(115, 34);
+            btnClose.Size = new Size(110, 34);
             btnClose.TabIndex = 14;
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = false;
@@ -1247,7 +1421,7 @@ namespace PayrollPH.Winforms
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(862, 576);
+            ClientSize = new Size(862, 592);
             Controls.Add(pnlEmp);
             Controls.Add(pnlPeriod);
             Controls.Add(grpBasic);
@@ -1278,11 +1452,14 @@ namespace PayrollPH.Winforms
             ((System.ComponentModel.ISupportInitialize)nudOtherEarning).EndInit();
             grpPremium.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)nudHolidayHours).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudSpecialHolidayHours).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudNDHours).EndInit();
             grpOT.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)nudRegOTHours).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudRstOTHours).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudHolOTHours).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudHolRstOTHours).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudSHolOTHours).EndInit();
             grpGovDed.ResumeLayout(false);
             grpGovDed.PerformLayout();
             grpLoans.ResumeLayout(false);
@@ -1309,22 +1486,22 @@ namespace PayrollPH.Winforms
         private Label lblOtherEarnLbl;
         private Label lblDP, lblAW, lblAWRes;
         private CheckBox chkAllowanceTaxable;
-        private Label lblHelpHoliday, lblHelpRegOT, lblHelpRstOT, lblHelpHolOT;
+        private Label lblHelpHoliday, lblHelpSpecialHoliday, lblHelpRegOT, lblHelpRstOT, lblHelpHolOT, lblHelpHolRstOT, lblHelpSHolOT, lblHelpND;
         private ToolTip tipInfo;
-        private Label lblLP, lblHH, lblND;
-        private Label lblReg, lblRst, lblHOT;
+        private Label lblLP, lblHH, lblSHH, lblND;
+        private Label lblReg, lblRst, lblHOT, lblHolRst, lblSHolOT;
         private Label lblSSSTxt, lblRefLbl, lblPHTxt, lblRefNote, lblPIBTxt, lblWHTax;
         private Label lblSLTxt, lblSAdjTxt, lblCATxt, lblMLTxt;
         private Label lblEATxt, lblDATxt;
         private Label lblGrossLbl, lblTotalLbl, lblNPLbl;
         private Panel pnlSep;
-        private NumericUpDown nudDaysPresent, nudAllowanceDays, nudHolidayHours, nudNDHours;
-        private NumericUpDown nudRegOTHours, nudRstOTHours, nudHolOTHours;
+        private NumericUpDown nudDaysPresent, nudAllowanceDays, nudHolidayHours, nudSpecialHolidayHours, nudNDHours;
+        private NumericUpDown nudRegOTHours, nudRstOTHours, nudHolOTHours, nudHolRstOTHours, nudSHolOTHours;
         private TextBox txtSSS, txtPhilHealth, txtPagIBIG, txtSSSRefund, txtWithholdingTax;
         private TextBox txtSSSLoan, txtCashAdvance, txtSSSAdjustment, txtMealLodging;
         private TextBox txtEarnAdjust, txtDeductAdjust, txtRemarks;
-        private Label lblBasicPay, lblLongevityPay, lblHolidayPay, lblNDPay;
-        private Label lblRegOTPay, lblRstOTPay, lblHolOTPay;
+        private Label lblBasicPay, lblLongevityPay, lblHolidayPay, lblSpecialHolidayPay, lblNDPay;
+        private Label lblRegOTPay, lblRstOTPay, lblHolOTPay, lblHolRstOTPay, lblSHolOTPay;
         private Label lblGrossPay, lblTotalDed, lblNetPay, lblRemarks;
         private Button btnCompute, btnSave, btnExport, btnClose, btnResetContributions;
         private Label lblAutoTax;
