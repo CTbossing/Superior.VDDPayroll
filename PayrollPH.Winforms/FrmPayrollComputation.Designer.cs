@@ -101,6 +101,7 @@ namespace PayrollPH.Winforms
             lblWHTax = new Label();
             txtWithholdingTax = new TextBox();
             lblAutoTax = new Label();
+            chkWithholdingTax = new CheckBox();
             grpLoans = new GroupBox();
             lblSLTxt = new Label();
             txtSSSLoan = new TextBox();
@@ -956,6 +957,7 @@ namespace PayrollPH.Winforms
             grpGovDed.Controls.Add(btnResetContributions);
             grpGovDed.Controls.Add(lblWHTax);
             grpGovDed.Controls.Add(txtWithholdingTax);
+            grpGovDed.Controls.Add(chkWithholdingTax);
             grpGovDed.Controls.Add(lblAutoTax);
             grpGovDed.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             grpGovDed.Location = new Point(377, 134);
@@ -1077,17 +1079,30 @@ namespace PayrollPH.Winforms
             txtWithholdingTax.Size = new Size(100, 23);
             txtWithholdingTax.TabIndex = 14;
             txtWithholdingTax.TextAlign = HorizontalAlignment.Right;
-            // 
+            //
+            // chkWithholdingTax
+            //
+            chkWithholdingTax.Checked = true;
+            chkWithholdingTax.CheckState = CheckState.Checked;
+            chkWithholdingTax.Font = new Font("Segoe UI", 9F);
+            chkWithholdingTax.Location = new Point(246, 88);
+            chkWithholdingTax.Name = "chkWithholdingTax";
+            chkWithholdingTax.Size = new Size(82, 22);
+            chkWithholdingTax.TabIndex = 20;
+            chkWithholdingTax.Text = "Compute";
+            tipInfo.SetToolTip(chkWithholdingTax, "Checked: withholding tax is included in deductions.\r\nUnchecked: withholding tax is skipped (zero) for this period.");
+            chkWithholdingTax.CheckedChanged += chkWithholdingTax_CheckedChanged;
+            //
             // lblAutoTax
-            // 
+            //
             lblAutoTax.Font = new Font("Segoe UI", 7.5F);
             lblAutoTax.ForeColor = Color.Gray;
-            lblAutoTax.Location = new Point(246, 90);
+            lblAutoTax.Location = new Point(334, 92);
             lblAutoTax.Name = "lblAutoTax";
-            lblAutoTax.Size = new Size(180, 16);
+            lblAutoTax.Size = new Size(130, 16);
             lblAutoTax.TabIndex = 17;
-            lblAutoTax.Text = "(auto-computed, editable)";
-            // 
+            lblAutoTax.Text = "(auto-computed)";
+            //
             // grpLoans
             // 
             grpLoans.Controls.Add(lblSLTxt);
@@ -1485,7 +1500,7 @@ namespace PayrollPH.Winforms
         private CheckBox chkOtherEarningTaxable;
         private Label lblOtherEarnLbl;
         private Label lblDP, lblAW, lblAWRes;
-        private CheckBox chkAllowanceTaxable;
+        private CheckBox chkAllowanceTaxable, chkWithholdingTax;
         private Label lblHelpHoliday, lblHelpSpecialHoliday, lblHelpRegOT, lblHelpRstOT, lblHelpHolOT, lblHelpHolRstOT, lblHelpSHolOT, lblHelpND;
         private ToolTip tipInfo;
         private Label lblLP, lblHH, lblSHH, lblND;

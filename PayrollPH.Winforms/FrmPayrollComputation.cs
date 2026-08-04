@@ -215,12 +215,19 @@ namespace PayrollPH.Winforms
             decimal divisor = _employee.PayrollType == PayrollType.SemiMonthly ? 2m : 1m;
             decimal estTaxable = Math.Max(0m, (_employee.MonthlyBasicSalary / divisor)
                 - D(txtSSS.Text) - D(txtPhilHealth.Text) - D(txtPagIBIG.Text));
-            txtWithholdingTax.Text = PayrollService.ComputeWithholdingTax(estTaxable, _employee.PayrollType, _taxBrackets).ToString("N2");
+            if (chkWithholdingTax.Checked)
+                txtWithholdingTax.Text = PayrollService.ComputeWithholdingTax(estTaxable, _employee.PayrollType, _taxBrackets).ToString("N2");
         }
 
         private void UpdateLongevityDisplay()
         {
             if (_employee == null) return;
+
+            if (_employee.LongevityPay <= 0)
+            {
+                lblLongevityPay.Text = "₱0.00  (N/A)";
+                return;
+            }
 
             bool isLastPeriod =
                 _employee.PayrollType == PayrollType.Monthly ||
@@ -327,6 +334,7 @@ namespace PayrollPH.Winforms
             nudRegOTHours.Value = 0; nudRstOTHours.Value = 0; nudHolOTHours.Value = 0;
             nudHolRstOTHours.Value = 0; nudSHolOTHours.Value = 0;
             txtSSSRefund.Text = "0.00";
+            chkWithholdingTax.Checked = true;
             txtWithholdingTax.Text = "0.00";
             lblAWRes.Text = "₱0.00";
             UpdateAllowanceLabel();
@@ -363,7 +371,8 @@ namespace PayrollPH.Winforms
                 decimal divisor = _employee.PayrollType == PayrollType.SemiMonthly ? 2m : 1m;
                 decimal estTaxable = Math.Max(0m, (_employee.MonthlyBasicSalary / divisor)
                     - D(txtSSS.Text) - D(txtPhilHealth.Text) - D(txtPagIBIG.Text));
-                txtWithholdingTax.Text = PayrollService.ComputeWithholdingTax(estTaxable, _employee.PayrollType, _taxBrackets).ToString("N2");
+                if (chkWithholdingTax.Checked)
+                    txtWithholdingTax.Text = PayrollService.ComputeWithholdingTax(estTaxable, _employee.PayrollType, _taxBrackets).ToString("N2");
 
                 var inp = BuildInputs();
                 var svc = new PayrollService(_db);
@@ -403,7 +412,8 @@ namespace PayrollPH.Winforms
             PhilHealth = D(txtPhilHealth.Text),
             PagIBIG = D(txtPagIBIG.Text),
             SSSRefund = D(txtSSSRefund.Text),
-            WithholdingTax = D(txtWithholdingTax.Text),
+            ApplyWithholdingTax = chkWithholdingTax.Checked,
+            WithholdingTax = chkWithholdingTax.Checked ? D(txtWithholdingTax.Text) : 0m,
             SSSLoan = D(txtSSSLoan.Text),
             CashAdvance = D(txtCashAdvance.Text),
             SSSAdjustment = D(txtSSSAdjustment.Text),
@@ -423,9 +433,18 @@ namespace PayrollPH.Winforms
 
         private void nudAllowanceDays_ValueChanged(object sender, EventArgs e) => UpdateAllowanceLabel();
 
+        private void chkWithholdingTax_CheckedChanged(object sender, EventArgs e)
+        {
+            txtWithholdingTax.Enabled = chkWithholdingTax.Checked;
+            if (!chkWithholdingTax.Checked)
+                txtWithholdingTax.Text = "0.00";
+        }
+
         private void DisplayResults(PayrollResult r)
         {
-            txtWithholdingTax.Text = r.WithholdingTax.ToString("N2");
+            if (chkWithholdingTax.Checked)
+                txtWithholdingTax.Text = r.WithholdingTax.ToString("N2");
+            txtWithholdingTax.Enabled = chkWithholdingTax.Checked;
             lblBasicPay.Text = $"₱{r.BasicPay:N2}";
             lblAWRes.Text = $"₱{r.Allowance:N2}";
             lblLongevityPay.Text = r.LongevityPay > 0

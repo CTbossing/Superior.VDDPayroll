@@ -41,7 +41,8 @@ namespace PayrollPH.Services.Payroll
         public decimal PhilHealth { get; set; }
         public decimal PagIBIG { get; set; }
         public decimal SSSRefund { get; set; }
-        public decimal WithholdingTax { get; set; } // auto-computed, included for Save override
+        public decimal WithholdingTax { get; set; }
+        public bool ApplyWithholdingTax { get; set; } = true; // false = skip withholding tax entirely
 
         // Loans & Other
         public decimal SSSLoan { get; set; }
@@ -85,17 +86,20 @@ namespace PayrollPH.Services.Payroll
             // Must be Active. Scale: ₱150 at 2yrs, +₱50 every additional 2 years.
             // Formula: ₱100 + (floor(years / 2) × ₱50)
             decimal longevityPay = 0m;
-            bool isLastPeriod = employee.PayrollType == PayrollPH.Common.Enums.PayrollType.Monthly
-                             || (employee.PayrollType == PayrollPH.Common.Enums.PayrollType.SemiMonthly
-                                 && inp.Period == 2);
-            if (isLastPeriod
-                && employee.Status == PayrollPH.Common.Enums.EmployeeStatus.Active
-                && employee.HireDate != default)
+            if (employee.LongevityPay > 0)
             {
-                double yearsEmployed = (inp.PeriodEnd - employee.HireDate).TotalDays / 365.25;
-                int tiers = (int)(yearsEmployed / 2);
-                if (tiers >= 1)
-                    longevityPay = 100m + tiers * 50m;
+                bool isLastPeriod = employee.PayrollType == PayrollPH.Common.Enums.PayrollType.Monthly
+                                 || (employee.PayrollType == PayrollPH.Common.Enums.PayrollType.SemiMonthly
+                                     && inp.Period == 2);
+                if (isLastPeriod
+                    && employee.Status == PayrollPH.Common.Enums.EmployeeStatus.Active
+                    && employee.HireDate != default)
+                {
+                    double yearsEmployed = (inp.PeriodEnd - employee.HireDate).TotalDays / 365.25;
+                    int tiers = (int)(yearsEmployed / 2);
+                    if (tiers >= 1)
+                        longevityPay = 100m + tiers * 50m;
+                }
             }
 
             decimal holidayPay = Math.Round(inp.HolidayHours * ratePerHour, 2);
@@ -135,7 +139,9 @@ namespace PayrollPH.Services.Payroll
                 + (inp.AllowanceTaxable ? allowanceTotal : 0m)
                 + (inp.OtherEarningTaxable ? inp.OtherEarning : 0m)
                 - inp.SSS - inp.PhilHealth - inp.PagIBIG);
-            decimal withholdingTax = ComputeWithholdingTax(taxableIncome, employee.PayrollType, taxBrackets);
+            decimal withholdingTax = inp.ApplyWithholdingTax
+                ? ComputeWithholdingTax(taxableIncome, employee.PayrollType, taxBrackets)
+                : 0m;
 
             decimal totalDeductions =
                 inp.SSS + inp.PhilHealth + inp.PagIBIG
