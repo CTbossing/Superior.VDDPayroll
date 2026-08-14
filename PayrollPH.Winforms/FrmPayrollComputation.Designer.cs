@@ -25,6 +25,7 @@ namespace PayrollPH.Winforms
             lblHelpHolOT = new Label();
             lblHelpHolRstOT = new Label();
             lblHelpSHolOT = new Label();
+            chkWithholdingTax = new CheckBox();
             lblEmpName = new Label();
             lblEmpNo = new Label();
             lblDept = new Label();
@@ -101,7 +102,6 @@ namespace PayrollPH.Winforms
             lblWHTax = new Label();
             txtWithholdingTax = new TextBox();
             lblAutoTax = new Label();
-            chkWithholdingTax = new CheckBox();
             grpLoans = new GroupBox();
             lblSLTxt = new Label();
             txtSSSLoan = new TextBox();
@@ -277,6 +277,19 @@ namespace PayrollPH.Winforms
             lblHelpSHolOT.Text = "?";
             lblHelpSHolOT.TextAlign = ContentAlignment.MiddleCenter;
             tipInfo.SetToolTip(lblHelpSHolOT, "Special Holiday OT = OT Hours × Hourly Rate × 169%\r\n(130% special holiday rate × 1.30 OT premium, RA 9492)\r\nHourly Rate = Rate per Day ÷ 8");
+            // 
+            // chkWithholdingTax
+            // 
+            chkWithholdingTax.Checked = true;
+            chkWithholdingTax.CheckState = CheckState.Checked;
+            chkWithholdingTax.Font = new Font("Segoe UI", 9F);
+            chkWithholdingTax.Location = new Point(246, 88);
+            chkWithholdingTax.Name = "chkWithholdingTax";
+            chkWithholdingTax.Size = new Size(82, 22);
+            chkWithholdingTax.TabIndex = 20;
+            chkWithholdingTax.Text = "Compute";
+            tipInfo.SetToolTip(chkWithholdingTax, "Checked: withholding tax is included in deductions.\r\nUnchecked: withholding tax is skipped (zero) for this period.");
+            chkWithholdingTax.CheckedChanged += chkWithholdingTax_CheckedChanged;
             // 
             // lblEmpName
             // 
@@ -666,9 +679,9 @@ namespace PayrollPH.Winforms
             // lblLongevityPay
             // 
             lblLongevityPay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lblLongevityPay.Location = new Point(256, 18);
+            lblLongevityPay.Location = new Point(197, 18);
             lblLongevityPay.Name = "lblLongevityPay";
-            lblLongevityPay.Size = new Size(96, 20);
+            lblLongevityPay.Size = new Size(155, 20);
             lblLongevityPay.TabIndex = 1;
             lblLongevityPay.Text = "₱0.00";
             lblLongevityPay.TextAlign = ContentAlignment.MiddleRight;
@@ -1079,22 +1092,9 @@ namespace PayrollPH.Winforms
             txtWithholdingTax.Size = new Size(100, 23);
             txtWithholdingTax.TabIndex = 14;
             txtWithholdingTax.TextAlign = HorizontalAlignment.Right;
-            //
-            // chkWithholdingTax
-            //
-            chkWithholdingTax.Checked = true;
-            chkWithholdingTax.CheckState = CheckState.Checked;
-            chkWithholdingTax.Font = new Font("Segoe UI", 9F);
-            chkWithholdingTax.Location = new Point(246, 88);
-            chkWithholdingTax.Name = "chkWithholdingTax";
-            chkWithholdingTax.Size = new Size(82, 22);
-            chkWithholdingTax.TabIndex = 20;
-            chkWithholdingTax.Text = "Compute";
-            tipInfo.SetToolTip(chkWithholdingTax, "Checked: withholding tax is included in deductions.\r\nUnchecked: withholding tax is skipped (zero) for this period.");
-            chkWithholdingTax.CheckedChanged += chkWithholdingTax_CheckedChanged;
-            //
+            // 
             // lblAutoTax
-            //
+            // 
             lblAutoTax.Font = new Font("Segoe UI", 7.5F);
             lblAutoTax.ForeColor = Color.Gray;
             lblAutoTax.Location = new Point(334, 92);
@@ -1102,7 +1102,7 @@ namespace PayrollPH.Winforms
             lblAutoTax.Size = new Size(130, 16);
             lblAutoTax.TabIndex = 17;
             lblAutoTax.Text = "(auto-computed)";
-            //
+            // 
             // grpLoans
             // 
             grpLoans.Controls.Add(lblSLTxt);

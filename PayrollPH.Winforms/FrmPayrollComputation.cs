@@ -447,9 +447,10 @@ namespace PayrollPH.Winforms
             txtWithholdingTax.Enabled = chkWithholdingTax.Checked;
             lblBasicPay.Text = $"₱{r.BasicPay:N2}";
             lblAWRes.Text = $"₱{r.Allowance:N2}";
-            lblLongevityPay.Text = r.LongevityPay > 0
-                ? $"₱{r.LongevityPay:N2}"
-                : lblLongevityPay.Text; // keep the reason text if 0
+            if (r.LongevityPay > 0)
+                lblLongevityPay.Text = $"₱{r.LongevityPay:N2}";
+            else
+                UpdateLongevityDisplay(); // re-show N/A or period reason
             lblHolidayPay.Text = $"₱{r.HolidayPay:N2}";
             lblSpecialHolidayPay.Text = $"₱{r.SpecialHolidayPay:N2}";
             lblNDPay.Text = $"₱{r.NightDifferentialPay:N2}";

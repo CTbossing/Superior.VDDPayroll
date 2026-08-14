@@ -115,9 +115,9 @@
             mnuPayrollSummary.Size = new Size(185, 22);
             mnuPayrollSummary.Text = "Export Payroll Summary (PDF)";
             mnuPayrollSummary.Click += mnuPayrollSummary_Click;
-            // 
+            //
             // mnuExportBdoBank
-            // 
+            //
             mnuExportBdoBank.Name = "mnuExportBdoBank";
             mnuExportBdoBank.Size = new Size(185, 22);
             mnuExportBdoBank.Text = "Export BDO Bank File (Excel)";

@@ -329,6 +329,7 @@ namespace PayrollPH.Winforms
             int period = periodFrm.SelectedPeriod;
             string branch = periodFrm.SelectedBranch;
             string department = periodFrm.SelectedDepartment;
+            bool groupByBranch = periodFrm.GroupByBranch;
 
             var records = _db.PayrollResults
                 .Include(p => p.Employee)
@@ -340,7 +341,8 @@ namespace PayrollPH.Winforms
                 .Where(x => branch == null || x.Employee.Branch == branch)
                 .Where(x => department == null || x.Employee.Department == department)
                 .Select(x => (x.Employee, x.Payroll))
-                .OrderBy(x => x.Employee.EmployeeNumber)
+                .OrderBy(x => x.Employee.Branch)
+                .ThenBy(x => x.Employee.EmployeeNumber)
                 .ThenBy(x => x.Payroll.Period)
                 .ToList();
 
@@ -359,7 +361,9 @@ namespace PayrollPH.Winforms
 
             string periodTag = period == 0 ? "AllPeriods" : $"P{period}";
             string branchTag = branch == null ? "" : $"_{branch.Replace(" ", "")}";
-            string defaultName = $"PayrollSummary_{year}{month:D2}_{periodTag}{branchTag}.pdf";
+            string defaultName = groupByBranch
+                ? $"PayrollSummary_ByBranch_{year}{month:D2}_{periodTag}.pdf"
+                : $"PayrollSummary_{year}{month:D2}_{periodTag}{branchTag}.pdf";
             using var saveDlg = new SaveFileDialog
             {
                 Title = "Save Payroll Summary",
@@ -372,8 +376,11 @@ namespace PayrollPH.Winforms
             try
             {
                 Cursor = Cursors.WaitCursor;
-                string pdfPath = PayrollPH.Services.Export.PayrollSummaryExporter
-                    .Export(records, year, month, saveDlg.FileName);
+                string pdfPath = groupByBranch
+                    ? PayrollPH.Services.Export.PayrollSummaryByBranchExporter
+                        .Export(records, year, month, saveDlg.FileName)
+                    : PayrollPH.Services.Export.PayrollSummaryExporter
+                        .Export(records, year, month, saveDlg.FileName);
                 Cursor = Cursors.Default;
 
                 var open = MessageBox.Show(

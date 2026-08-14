@@ -10,8 +10,9 @@ namespace PayrollPH.Winforms
         public int SelectedYear { get; private set; }
         public int SelectedMonth { get; private set; }
         public int SelectedPeriod { get; private set; } // 0 = All, 1 = P1, 2 = P2
-        public string SelectedBranch { get; private set; } // null = All Branches
+        public string SelectedBranch { get; private set; }   // null = All Branches
         public string SelectedDepartment { get; private set; } // null = All Departments
+        public bool GroupByBranch { get; private set; }       // true = export each branch as a section
 
         private readonly PayrollDbContext _db;
 
@@ -55,6 +56,7 @@ namespace PayrollPH.Winforms
                 foreach (var b in branches)
                     cboBranch.Items.Add(b);
             }
+            cboBranch.Items.Add("All (each branch)");
             cboBranch.SelectedIndex = 0;
 
             cboDepartment.Items.Clear();
@@ -86,7 +88,9 @@ namespace PayrollPH.Winforms
             SelectedYear = (int)cboYear.SelectedItem;
             SelectedMonth = cboMonth.SelectedIndex + 1;
             SelectedPeriod = cboPeriod.SelectedIndex;
-            SelectedBranch = cboBranch.SelectedIndex <= 0 ? null : cboBranch.SelectedItem?.ToString();
+            string branchSelection = cboBranch.SelectedItem?.ToString();
+            GroupByBranch = branchSelection == "All (each branch)";
+            SelectedBranch = (cboBranch.SelectedIndex <= 0 || GroupByBranch) ? null : branchSelection;
             SelectedDepartment = cboDepartment.SelectedIndex <= 0 ? null : cboDepartment.SelectedItem?.ToString();
 
             this.DialogResult = DialogResult.OK;
