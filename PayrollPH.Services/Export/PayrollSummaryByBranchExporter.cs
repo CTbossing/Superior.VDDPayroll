@@ -94,22 +94,27 @@ namespace PayrollPH.Services.Export
             {
                 table.ColumnsDefinition(c =>
                 {
-                    c.ConstantColumn(22);   // #
-                    c.ConstantColumn(50);   // Emp No
+                    c.ConstantColumn(16);   // #
+                    c.ConstantColumn(42);   // Emp No
                     c.RelativeColumn();     // Name
-                    c.ConstantColumn(22);   // Days
-                    c.ConstantColumn(46);   // Basic Pay
-                    c.ConstantColumn(40);   // OT Pay
-                    c.ConstantColumn(40);   // Allowance
-                    c.ConstantColumn(44);   // Other Earn
-                    c.ConstantColumn(46);   // Gross Pay
-                    c.ConstantColumn(34);   // SSS
-                    c.ConstantColumn(40);   // PhilHealth
-                    c.ConstantColumn(34);   // PagIBIG
-                    c.ConstantColumn(40);   // W. Tax
-                    c.ConstantColumn(34);   // Others
-                    c.ConstantColumn(44);   // Total Ded
-                    c.ConstantColumn(48);   // Net Pay
+                    c.ConstantColumn(18);   // Days
+                    c.ConstantColumn(38);   // Basic Pay
+                    c.ConstantColumn(34);   // OT Pay
+                    c.ConstantColumn(34);   // Allowance
+                    c.ConstantColumn(34);   // Other Earn
+                    c.ConstantColumn(34);   // Longevity
+                    c.ConstantColumn(32);   // Reg. Holiday
+                    c.ConstantColumn(32);   // Spec. Holiday
+                    c.ConstantColumn(32);   // Night Diff
+                    c.ConstantColumn(34);   // Earn Adj
+                    c.ConstantColumn(40);   // Gross Pay
+                    c.ConstantColumn(30);   // SSS
+                    c.ConstantColumn(34);   // PhilHealth
+                    c.ConstantColumn(32);   // PagIBIG
+                    c.ConstantColumn(34);   // W. Tax
+                    c.ConstantColumn(32);   // Others
+                    c.ConstantColumn(40);   // Total Ded
+                    c.ConstantColumn(42);   // Net Pay
                 });
 
                 void H(string t, uint cs = 1, string bg = "#FFFFFF") =>
@@ -117,13 +122,14 @@ namespace PayrollPH.Services.Export
                         .BorderBottom(0.5f).BorderColor("#000000")
                         .PaddingVertical(2).PaddingHorizontal(2)
                         .AlignCenter().AlignMiddle()
-                        .Text(t).Bold().FontSize(5.5f).FontColor("#000000");
+                        .Text(t).Bold().FontSize(5f).FontColor("#000000");
 
                 H("#"); H("EMPLOYEE", 2); H("DAYS");
-                H("EARNINGS", 5); H("DEDUCTIONS", 6); H("NET");
+                H("EARNINGS", 10); H("DEDUCTIONS", 6); H("NET");
 
                 H("No."); H("Emp No"); H("Name"); H("Days");
-                H("Basic Pay"); H("OT Pay"); H("Allow."); H("Other Earn."); H("Gross Pay");
+                H("Basic Pay"); H("OT Pay"); H("Allow."); H("Other Earn.");
+                H("Longev."); H("Reg Hol"); H("Spec Hol"); H("N.Diff"); H("Earn Adj"); H("Gross Pay");
                 H("SSS"); H("PhilHlth"); H("Pag-IBIG"); H("W. Tax"); H("Others"); H("Total Ded");
                 H("Net Pay");
 
@@ -132,18 +138,18 @@ namespace PayrollPH.Services.Export
                 {
                     var emp = sorted[i].Employee;
                     var pay = sorted[i].Payroll;
-                    string bg = i % 2 == 0 ? "#FFFFFF" : "#F7F7F7";
+                    string bg = i % 2 == 0 ? "#FFFFFF" : "#FFFFFF";
 
                     void C(string t, string b = null, string fc = "#000000") =>
                         table.Cell().Background(b ?? bg)
                             .PaddingVertical(2).PaddingHorizontal(2)
                             .AlignRight().AlignMiddle()
-                            .Text(t).FontSize(6f).FontColor(fc);
+                            .Text(t).FontSize(5.5f).FontColor(fc);
                     void CL(string t) =>
                         table.Cell().Background(bg)
                             .PaddingVertical(2).PaddingHorizontal(2)
                             .AlignLeft().AlignMiddle()
-                            .Text(t).FontSize(6f).FontColor("#000000");
+                            .Text(t).FontSize(5.5f).FontColor("#000000");
                     void CZ(decimal v) => C(v == 0m ? "" : $"{v:N2}");
 
                     C($"{i + 1}");
@@ -154,14 +160,19 @@ namespace PayrollPH.Services.Export
                     CZ(pay.RegularOTPay + pay.RestdayOTPay + pay.HolidayOTPay + pay.HolidayRestdayOTPay + pay.SpecialHolidayOTPay);
                     CZ(pay.Allowance);
                     CZ(pay.OtherEarning);
-                    C($"{pay.GrossPay:N2}", "#EEEEEE");
+                    CZ(pay.LongevityPay);
+                    CZ(pay.HolidayPay);
+                    CZ(pay.SpecialHolidayPay);
+                    CZ(pay.NightDifferentialPay);
+                    CZ(pay.EarnAdjustment);
+                    C($"{pay.GrossPay:N2}", "#FFFFFF");
                     CZ(pay.SSS);
                     CZ(pay.PhilHealth);
                     CZ(pay.PagIBIG);
                     CZ(pay.WithholdingTax);
                     CZ(pay.SSSLoan + pay.CashAdvance + pay.SSSAdjustment + pay.MealLodging + pay.DeductionAdjustment - pay.SSSRefund);
-                    C($"{pay.TotalDeductions:N2}", "#EEEEEE");
-                    C($"{pay.NetPay:N2}", "#EEEEEE");
+                    C($"{pay.TotalDeductions:N2}", "#FFFFFF");
+                    C($"{pay.NetPay:N2}", "#FFFFFF");
                 }
 
                 // Branch subtotal row
@@ -170,7 +181,7 @@ namespace PayrollPH.Services.Export
                         .BorderTop(0.5f).BorderColor("#000000")
                         .PaddingVertical(2).PaddingHorizontal(2)
                         .AlignRight().AlignMiddle()
-                        .Text(t).Bold().FontSize(6f).FontColor("#000000");
+                        .Text(t).Bold().FontSize(5.5f).FontColor("#000000");
 
                 table.Cell().ColumnSpan(4)
                     .BorderTop(0.5f).BorderColor("#000000")
@@ -182,6 +193,11 @@ namespace PayrollPH.Services.Export
                 TC($"{records.Sum(r => r.Payroll.RegularOTPay + r.Payroll.RestdayOTPay + r.Payroll.HolidayOTPay + r.Payroll.HolidayRestdayOTPay + r.Payroll.SpecialHolidayOTPay):N2}");
                 TC($"{records.Sum(r => r.Payroll.Allowance):N2}");
                 TC($"{records.Sum(r => r.Payroll.OtherEarning):N2}");
+                TC($"{records.Sum(r => r.Payroll.LongevityPay):N2}");
+                TC($"{records.Sum(r => r.Payroll.HolidayPay):N2}");
+                TC($"{records.Sum(r => r.Payroll.SpecialHolidayPay):N2}");
+                TC($"{records.Sum(r => r.Payroll.NightDifferentialPay):N2}");
+                TC($"{records.Sum(r => r.Payroll.EarnAdjustment):N2}");
                 TC($"{records.Sum(r => r.Payroll.GrossPay):N2}");
                 TC($"{records.Sum(r => r.Payroll.SSS):N2}");
                 TC($"{records.Sum(r => r.Payroll.PhilHealth):N2}");
