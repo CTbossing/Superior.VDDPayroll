@@ -146,7 +146,7 @@ namespace PayrollPH.Winforms
                     .ToList();
         }
 
-        private decimal _sssRate = 0.05m, _phRate = 0.025m, _piRate = 0.02m, _piMax = 200m;
+        private decimal _sssRate = 0.05m, _phRate = 0.025m, _piRate = 0.02m, _piMax = 100m;
 
         private void LoadContributionRates()
         {

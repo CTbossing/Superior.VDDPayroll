@@ -352,8 +352,9 @@ namespace PayrollPH.Services.Payroll
             return Math.Round(clamped * employeeRate, 2);
         }
 
-        /// <summary>Pag-IBIG Employee Share — 2% of salary, max ₱200</summary>
-        public static decimal ComputePagIBIG(decimal monthlySalary, decimal employeeRate = 0.02m, decimal maxAmount = 200m)
+        /// <summary>Pag-IBIG Employee Share — 2% of salary, max ₱100
+        /// (employee share only: ₱5,000 max fund salary × 2%).</summary>
+        public static decimal ComputePagIBIG(decimal monthlySalary, decimal employeeRate = 0.02m, decimal maxAmount = 100m)
             => Math.Round(Math.Min(monthlySalary * employeeRate, maxAmount), 2);
 
         /// <summary>BIR Withholding Tax — uses DB brackets (TRAIN Law).

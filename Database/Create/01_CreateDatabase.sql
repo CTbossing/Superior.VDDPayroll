@@ -265,7 +265,7 @@ IF NOT EXISTS (SELECT 1 FROM tbl_ContributionSettings)
 BEGIN
     INSERT INTO tbl_ContributionSettings (ContributionType, Rate, MinAmount, MaxAmount, EffectiveYear) VALUES
         ('PhilHealth', 0.025,  200.00, 3200.00, 2024),
-        ('PagIBIG',    0.02,   100.00,  200.00, 2024);
+        ('PagIBIG',    0.02,     0.00,  100.00, 2024);
 END
 GO
 

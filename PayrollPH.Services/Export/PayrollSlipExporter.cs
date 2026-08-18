@@ -103,6 +103,7 @@ namespace PayrollPH.Services.Export
                                 Earn($"Reg. Holiday OT ({payroll.HolidayOTHours:N2} hrs)", payroll.HolidayOTPay);
                                 Earn($"Hol. Rest Day OT ({payroll.HolidayRestdayOTHours:N2} hrs)", payroll.HolidayRestdayOTPay);
                                 Earn($"Spec. Hol. OT ({payroll.SpecialHolidayOTHours:N2} hrs)", payroll.SpecialHolidayOTPay);
+                                Earn("Earnings Adjustment", payroll.EarnAdjustment);
 
                                 earn.Item().PaddingTop(2).Row(r =>
                                 {
@@ -135,7 +136,6 @@ namespace PayrollPH.Services.Export
                                 Ded("Cash Advance", payroll.CashAdvance);
                                 Ded("SSS Adjustment", payroll.SSSAdjustment);
                                 Ded("Meal & Lodging", payroll.MealLodging);
-                                Ded("Earn Adjustment", payroll.EarnAdjustment);
                                 Ded("Ded. Adjustment", payroll.DeductionAdjustment);
                                 Ded("Withholding Tax", payroll.WithholdingTax);
 

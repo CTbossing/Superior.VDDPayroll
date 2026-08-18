@@ -71,6 +71,16 @@ namespace PayrollPH.Data
                 .HasForeignKey(p => p.EmployeeId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            // Rate columns are DECIMAL(10,6). Without explicit precision EF Core defaults
+            // to decimal(18,2) and silently rounds rates on save — e.g. 2.5% (0.025) → 0.03,
+            // 4.5% (0.045) → 0.05. Match the actual column so fractional rates persist exactly.
+            modelBuilder.Entity<ContributionSetting>()
+                .Property(c => c.Rate).HasPrecision(10, 6);
+            modelBuilder.Entity<SSSBracket>()
+                .Property(s => s.EmployeeRate).HasPrecision(10, 6);
+            modelBuilder.Entity<WithholdingTaxBracket>()
+                .Property(b => b.Rate).HasPrecision(10, 6);
+
             base.OnModelCreating(modelBuilder);
         }
     }

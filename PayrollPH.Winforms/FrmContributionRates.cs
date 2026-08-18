@@ -165,7 +165,7 @@ namespace PayrollPH.Winforms
             {
                 // Hardcoded defaults
                 nudPagIBIGRate.Value = 2m;
-                nudPagIBIGMax.Value = 200m;
+                nudPagIBIGMax.Value = 100m;
             }
         }
 

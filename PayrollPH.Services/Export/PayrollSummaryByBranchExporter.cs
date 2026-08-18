@@ -151,7 +151,7 @@ namespace PayrollPH.Services.Export
                     CL(emp.FullName ?? "-");
                     C($"{pay.DaysPresent:N1}");
                     CZ(pay.BasicPay);
-                    CZ(pay.RegularOTPay + pay.RestdayOTPay + pay.HolidayOTPay);
+                    CZ(pay.RegularOTPay + pay.RestdayOTPay + pay.HolidayOTPay + pay.HolidayRestdayOTPay + pay.SpecialHolidayOTPay);
                     CZ(pay.Allowance);
                     CZ(pay.OtherEarning);
                     C($"{pay.GrossPay:N2}", "#EEEEEE");
@@ -159,7 +159,7 @@ namespace PayrollPH.Services.Export
                     CZ(pay.PhilHealth);
                     CZ(pay.PagIBIG);
                     CZ(pay.WithholdingTax);
-                    CZ(pay.SSSLoan + pay.CashAdvance + pay.SSSAdjustment + pay.MealLodging);
+                    CZ(pay.SSSLoan + pay.CashAdvance + pay.SSSAdjustment + pay.MealLodging + pay.DeductionAdjustment - pay.SSSRefund);
                     C($"{pay.TotalDeductions:N2}", "#EEEEEE");
                     C($"{pay.NetPay:N2}", "#EEEEEE");
                 }
@@ -179,7 +179,7 @@ namespace PayrollPH.Services.Export
                     .Text($"Subtotal ({records.Count})")
                     .Bold().FontSize(6f).FontColor("#000000");
                 TC($"{records.Sum(r => r.Payroll.BasicPay):N2}");
-                TC($"{records.Sum(r => r.Payroll.RegularOTPay + r.Payroll.RestdayOTPay + r.Payroll.HolidayOTPay):N2}");
+                TC($"{records.Sum(r => r.Payroll.RegularOTPay + r.Payroll.RestdayOTPay + r.Payroll.HolidayOTPay + r.Payroll.HolidayRestdayOTPay + r.Payroll.SpecialHolidayOTPay):N2}");
                 TC($"{records.Sum(r => r.Payroll.Allowance):N2}");
                 TC($"{records.Sum(r => r.Payroll.OtherEarning):N2}");
                 TC($"{records.Sum(r => r.Payroll.GrossPay):N2}");
@@ -187,7 +187,7 @@ namespace PayrollPH.Services.Export
                 TC($"{records.Sum(r => r.Payroll.PhilHealth):N2}");
                 TC($"{records.Sum(r => r.Payroll.PagIBIG):N2}");
                 TC($"{records.Sum(r => r.Payroll.WithholdingTax):N2}");
-                TC($"{records.Sum(r => r.Payroll.SSSLoan + r.Payroll.CashAdvance + r.Payroll.SSSAdjustment + r.Payroll.MealLodging):N2}");
+                TC($"{records.Sum(r => r.Payroll.SSSLoan + r.Payroll.CashAdvance + r.Payroll.SSSAdjustment + r.Payroll.MealLodging + r.Payroll.DeductionAdjustment - r.Payroll.SSSRefund):N2}");
                 TC($"{records.Sum(r => r.Payroll.TotalDeductions):N2}");
                 TC($"{records.Sum(r => r.Payroll.NetPay):N2}");
             });
@@ -199,7 +199,7 @@ namespace PayrollPH.Services.Export
             int branchCount)
         {
             decimal totalBasic = all.Sum(r => r.Payroll.BasicPay);
-            decimal totalOT    = all.Sum(r => r.Payroll.RegularOTPay + r.Payroll.RestdayOTPay + r.Payroll.HolidayOTPay);
+            decimal totalOT    = all.Sum(r => r.Payroll.RegularOTPay + r.Payroll.RestdayOTPay + r.Payroll.HolidayOTPay + r.Payroll.HolidayRestdayOTPay + r.Payroll.SpecialHolidayOTPay);
             decimal totalAllow = all.Sum(r => r.Payroll.Allowance);
             decimal totalOthEar = all.Sum(r => r.Payroll.OtherEarning);
             decimal totalGross  = all.Sum(r => r.Payroll.GrossPay);
@@ -207,7 +207,7 @@ namespace PayrollPH.Services.Export
             decimal totalPH     = all.Sum(r => r.Payroll.PhilHealth);
             decimal totalPag    = all.Sum(r => r.Payroll.PagIBIG);
             decimal totalTax    = all.Sum(r => r.Payroll.WithholdingTax);
-            decimal totalOthDed = all.Sum(r => r.Payroll.SSSLoan + r.Payroll.CashAdvance + r.Payroll.SSSAdjustment + r.Payroll.MealLodging);
+            decimal totalOthDed = all.Sum(r => r.Payroll.SSSLoan + r.Payroll.CashAdvance + r.Payroll.SSSAdjustment + r.Payroll.MealLodging + r.Payroll.DeductionAdjustment - r.Payroll.SSSRefund);
             decimal totalDed    = all.Sum(r => r.Payroll.TotalDeductions);
             decimal totalNet    = all.Sum(r => r.Payroll.NetPay);
 
