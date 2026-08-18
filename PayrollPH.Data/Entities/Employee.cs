@@ -13,6 +13,12 @@ namespace PayrollPH.Data.Entities
                 ? $"{FirstName} {Surname}"
                 : $"{FirstName} {MiddleName} {Surname}";
 
+        // "Surname, FirstName MiddleName" — used in payroll exports / reports
+        public string FullNameLastFirst =>
+            string.IsNullOrWhiteSpace(MiddleName)
+                ? $"{Surname}, {FirstName}"
+                : $"{Surname}, {FirstName} {MiddleName}";
+
         public string FirstName { get; set; }
         public string? MiddleName { get; set; }
         public string Surname { get; set; }

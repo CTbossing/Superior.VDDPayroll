@@ -36,6 +36,7 @@ namespace PayrollPH.Data
             // Computed properties — not mapped to DB columns
             modelBuilder.Entity<Employee>()
                 .Ignore(e => e.FullName)
+                .Ignore(e => e.FullNameLastFirst)
                 .Ignore(e => e.IsActive);
 
             // PayrollResult — composite key is (EmployeeId, Year, Month, Period)

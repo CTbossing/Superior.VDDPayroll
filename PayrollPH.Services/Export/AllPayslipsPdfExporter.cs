@@ -5,6 +5,7 @@ using PayrollPH.Data.Entities;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace PayrollPH.Services.Export
 {
@@ -19,6 +20,10 @@ namespace PayrollPH.Services.Export
 
             string monthName = new DateTime(year, month, 1).ToString("MMMM yyyy");
 
+            // One section per period; slips within a period sorted by surname
+            var periods = records.Select(r => r.Payroll.Period).Distinct().OrderBy(p => p).ToList();
+            bool multiPeriod = periods.Count > 1;
+
             var document = Document.Create(container =>
             {
                 container.Page(page =>
@@ -29,15 +34,28 @@ namespace PayrollPH.Services.Export
 
                     page.Content().Column(col =>
                     {
-                        for (int i = 0; i < records.Count; i++)
+                        foreach (var p in periods)
                         {
-                            if (i > 0)
-                                col.Item().PaddingVertical(3).LineHorizontal(0.5f).LineColor("#999999");
+                            var recs = records
+                                .Where(r => r.Payroll.Period == p)
+                                .OrderBy(r => r.Employee.Surname).ThenBy(r => r.Employee.FirstName)
+                                .ToList();
 
-                            var (emp, pay) = records[i];
-                            // ShowEntire keeps each slip on one page; slips stack
-                            // until the page is full (2-3 per page)
-                            col.Item().ShowEntire().Column(slip => BuildSlip(slip, emp, pay, monthName));
+                            if (multiPeriod)
+                                col.Item().PaddingTop(4).PaddingBottom(3)
+                                    .BorderBottom(1).BorderColor("#000000")
+                                    .Text($"PERIOD {p} — {monthName}").FontSize(10).Bold();
+
+                            for (int i = 0; i < recs.Count; i++)
+                            {
+                                if (i > 0)
+                                    col.Item().PaddingVertical(3).LineHorizontal(0.5f).LineColor("#999999");
+
+                                var (emp, pay) = recs[i];
+                                // ShowEntire keeps each slip on one page; slips stack
+                                // until the page is full (2-3 per page)
+                                col.Item().ShowEntire().Column(slip => BuildSlip(slip, emp, pay, monthName));
+                            }
                         }
                     });
 
@@ -72,7 +90,7 @@ namespace PayrollPH.Services.Export
                 text.Span(emp.EmployeeNumber ?? "-");
                 text.Span("     ");
                 text.Span("Name: ").Bold();
-                text.Span(emp.FullName ?? "-");
+                text.Span(emp.FullNameLastFirst ?? "-");
                 text.Span("     ");
                 text.Span("Company: ").Bold();
                 text.Span(emp.CompanyName ?? "-");

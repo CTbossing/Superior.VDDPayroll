@@ -46,26 +46,52 @@ namespace PayrollPH.Services.Export
 
                     page.Content().PaddingTop(4).Column(col =>
                     {
-                        foreach (var group in groups)
+                        var periods = records.Select(r => r.Payroll.Period).Distinct().OrderBy(p => p).ToList();
+                        bool multiPeriod = periods.Count > 1;
+
+                        foreach (var p in periods)
                         {
-                            string branchName = group.Key;
-                            var branchRecords = group.ToList();
+                            var periodRecords = records.Where(r => r.Payroll.Period == p).ToList();
 
-                            // ── Branch header ──────────────────────────────
-                            col.Item().PaddingTop(10).Row(row =>
+                            if (multiPeriod)
+                                col.Item().PaddingTop(8).PaddingBottom(2)
+                                    .BorderBottom(1).BorderColor("#000000")
+                                    .Text($"PERIOD {p}").FontSize(9).Bold();
+
+                            var periodGroups = periodRecords
+                                .GroupBy(r => string.IsNullOrWhiteSpace(r.Employee.Branch) ? "(No Branch)" : r.Employee.Branch)
+                                .OrderBy(g => g.Key)
+                                .ToList();
+
+                            foreach (var group in periodGroups)
                             {
-                                row.RelativeItem().Text($"Branch: {branchName}")
-                                    .FontSize(8).Bold();
-                                row.ConstantItem(120).AlignRight()
-                                    .Text($"{branchRecords.Count} employee(s)")
-                                    .FontSize(7).FontColor("#444444");
-                            });
+                                string branchName = group.Key;
+                                var branchRecords = group.ToList();
 
-                            BuildBranchTable(col, branchRecords);
+                                // ── Branch header ──────────────────────────
+                                col.Item().PaddingTop(10).Row(row =>
+                                {
+                                    row.RelativeItem().Text($"Branch: {branchName}")
+                                        .FontSize(8).Bold();
+                                    row.ConstantItem(120).AlignRight()
+                                        .Text($"{branchRecords.Count} employee(s)")
+                                        .FontSize(7).FontColor("#444444");
+                                });
+
+                                BuildBranchTable(col, branchRecords);
+                            }
+
+                            if (multiPeriod)
+                            {
+                                col.Item().PaddingTop(6).Text($"Period {p} — Subtotal (All Branches)")
+                                    .FontSize(8).Bold();
+                                BuildGrandTotals(col, periodRecords, periodGroups.Count);
+                            }
                         }
 
-                        // ── Grand Total ────────────────────────────────────
-                        col.Item().PaddingTop(12).Text("Grand Total — All Branches")
+                        // ── Grand Total (whole month) ─────────────────────────
+                        col.Item().PaddingTop(12)
+                            .Text("Grand Total — All Branches" + (multiPeriod ? " & Periods" : ""))
                             .FontSize(9).Bold();
 
                         BuildGrandTotals(col, records, groups.Count);
@@ -133,7 +159,7 @@ namespace PayrollPH.Services.Export
                 H("SSS"); H("PhilHlth"); H("Pag-IBIG"); H("W. Tax"); H("Others"); H("Total Ded");
                 H("Net Pay");
 
-                var sorted = records.OrderBy(r => r.Employee.EmployeeNumber).ToList();
+                var sorted = records.OrderBy(r => r.Employee.Surname).ThenBy(r => r.Employee.FirstName).ToList();
                 for (int i = 0; i < sorted.Count; i++)
                 {
                     var emp = sorted[i].Employee;
@@ -154,7 +180,7 @@ namespace PayrollPH.Services.Export
 
                     C($"{i + 1}");
                     CL(emp.EmployeeNumber ?? "-");
-                    CL(emp.FullName ?? "-");
+                    CL(emp.FullNameLastFirst ?? "-");
                     C($"{pay.DaysPresent:N1}");
                     CZ(pay.BasicPay);
                     CZ(pay.RegularOTPay + pay.RestdayOTPay + pay.HolidayOTPay + pay.HolidayRestdayOTPay + pay.SpecialHolidayOTPay);

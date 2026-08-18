@@ -45,7 +45,7 @@ namespace PayrollPH.Services.Export
                                 text.Span(employee.EmployeeNumber ?? "-");
                                 text.Span("     ");
                                 text.Span("Name: ").Bold();
-                                text.Span(employee.FullName ?? "-");
+                                text.Span(employee.FullNameLastFirst ?? "-");
                             });
                             c.Item().Text(text =>
                             {
