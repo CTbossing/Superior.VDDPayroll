@@ -1,5 +1,4 @@
 ﻿using System.Security.Cryptography;
-using Microsoft.AspNetCore.Cryptography.KeyDerivation;
 
 namespace PayrollPH.Services.Security
 {
@@ -9,38 +8,54 @@ namespace PayrollPH.Services.Security
         private const int KeySize = 32;         // 256-bit
         private const int Iterations = 100_000;
 
+        private static readonly HashAlgorithmName Algorithm = HashAlgorithmName.SHA256;
+
         public static string Hash(string password)
         {
-            byte[] salt = RandomNumberGenerator.GetBytes(SaltSize);
+            if (string.IsNullOrWhiteSpace(password))
+                throw new ArgumentException("Password cannot be empty");
 
-            // POSITIONAL ARGUMENTS ONLY
-            byte[] key = KeyDerivation.Pbkdf2(
+            using var rng = RandomNumberGenerator.Create();
+            var salt = new byte[SaltSize];
+            rng.GetBytes(salt);
+
+            using var pbkdf2 = new Rfc2898DeriveBytes(
                 password,
                 salt,
-                KeyDerivationPrf.HMACSHA256,
                 Iterations,
-                KeySize
+                Algorithm
             );
+
+            var key = pbkdf2.GetBytes(KeySize);
 
             return $"{Iterations}.{Convert.ToBase64String(salt)}.{Convert.ToBase64String(key)}";
         }
 
         public static bool Verify(string password, string storedHash)
         {
-            var parts = storedHash.Split('.');
+            if (string.IsNullOrWhiteSpace(storedHash))
+                return false;
+
+            var parts = storedHash.Split('.', 3);
             if (parts.Length != 3) return false;
 
-            int iterations = int.Parse(parts[0]);
+            //  Fix — use the parsed iterations from the stored hash,
+            //          not the hardcoded constant, so old hashes still verify
+            //          correctly even if Iterations is changed in the future.
+            if (!int.TryParse(parts[0], out int iterations))
+                return false;
+
             byte[] salt = Convert.FromBase64String(parts[1]);
             byte[] expectedKey = Convert.FromBase64String(parts[2]);
 
-            byte[] actualKey = KeyDerivation.Pbkdf2(
+            using var pbkdf2 = new Rfc2898DeriveBytes(
                 password,
                 salt,
-                KeyDerivationPrf.HMACSHA256,
-                iterations,
-                KeySize
+                iterations,       //  using parsed value, not the constant
+                Algorithm
             );
+
+            var actualKey = pbkdf2.GetBytes(KeySize);
 
             return CryptographicOperations.FixedTimeEquals(expectedKey, actualKey);
         }

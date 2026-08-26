@@ -15,24 +15,72 @@ namespace PayrollPH.Services.Audit
             _db = db;
         }
         public void Log(
-            int userId,
-            int? employeeId,
+            string actionType,
             string action,
-            string entityName,
-            int? entityId = null,
-            string remarks = null
+            int? EntityID,
+            int UserId,
+            string Remarks
             )
         {
             var log = new AuditLog
             {
-                UserId = userId,
-                EmployeeId = employeeId,
+                ActionType = actionType,
                 Action = action,
-                EntityName = entityName,
-                EntityId = entityId,
-                Remarks = remarks
+                EntityID = EntityID,
+                UserId = UserId,
+                Remarks = Remarks,
+                CreatedAt = DateTime.Now,
+
             };
-            _db.AuditLogs.Add( log );
+            _db.AuditLogs.Add(log);
+            _db.SaveChanges();
+        }
+        public void LogCRUD(
+            string actionType,
+            string action,
+            int? entityID,
+            int userId,
+            string remarks,
+            string oldValues,
+            string newValues
+            )
+        {
+            var log = new AuditLog
+            {
+                ActionType = actionType,
+                Action = action,
+                EntityID = entityID,
+                UserId = userId,
+                Remarks = remarks,
+                OldValues = oldValues,
+                NewValues = newValues,
+                CreatedAt = DateTime.Now,
+
+            };
+            _db.AuditLogs.Add(log);
+            _db.SaveChanges();
+        }
+        public void LogPayroll(
+            string actionType,
+            string action,
+            int? entityID,
+            int userId,
+            int recordId,
+            string remarks
+            )
+        {
+            var log = new AuditLog
+            {
+                ActionType = actionType,
+                Action = action,
+                EntityID = entityID,
+                UserId = userId,
+                Remarks = remarks,
+                RecordId = recordId.ToString(),
+                CreatedAt = DateTime.Now,
+
+            };
+            _db.AuditLogs.Add(log);
             _db.SaveChanges();
         }
     }
