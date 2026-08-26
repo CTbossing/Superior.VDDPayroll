@@ -12,7 +12,7 @@
 
 ; ---- Overridable defines (passed in by build-installer.ps1 via /D) ---------
 #ifndef MyAppVersion
-  #define MyAppVersion "1.0.0"
+  #define MyAppVersion "1.1.0"
 #endif
 #ifndef PublishDir
   #define PublishDir "..\PayrollPH.Winforms\bin\Release\net10.0-windows\publish\win-x64"
