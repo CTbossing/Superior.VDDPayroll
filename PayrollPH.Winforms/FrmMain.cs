@@ -18,6 +18,7 @@ namespace PayrollPH.Winforms
         public FrmMain()
         {
             InitializeComponent();
+            this.Icon = AppIcon.Default;
             this.Load += FrmMain_Load;
         }
 

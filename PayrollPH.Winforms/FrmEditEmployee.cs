@@ -15,7 +15,7 @@ namespace PayrollPH.Winforms
         private readonly EmployeeService _employeeService;
         private Employee _employee;
 
-        public FrmEditEmployee() { InitializeComponent(); }
+        public FrmEditEmployee() { InitializeComponent(); this.Icon = AppIcon.Default; }
 
         public FrmEditEmployee(PayrollDbContext db, int employeeId) : this()
         {
@@ -62,7 +62,6 @@ namespace PayrollPH.Winforms
             cboPayrollType.Items.Add("Semi-Monthly");
             cboPayrollType.Items.Add("Monthly");
 
-            nudSalary.Maximum = 9_999_999;
             nudRatePerDay.Maximum = 999_999;
             nudAllowance.Maximum = 999_999;
             nudLongevityPay.Maximum = 999_999;
@@ -95,7 +94,6 @@ namespace PayrollPH.Winforms
             if (cboTaxStatus.SelectedIndex < 0)
                 cboTaxStatus.SelectedIndex = 0;
 
-            nudSalary.Value = _employee.MonthlyBasicSalary;
             nudRatePerDay.Value = _employee.RatePerDay;
             nudVL.Value = _employee.VLCredit;
             nudSL.Value = _employee.SLCredit;
@@ -151,7 +149,6 @@ namespace PayrollPH.Winforms
                                                 ? EmployeeType.Regular
                                                 : EmployeeType.Contractual;
                 _employee.TaxStatus = cboTaxStatus.SelectedItem?.ToString();
-                _employee.MonthlyBasicSalary = nudSalary.Value;
                 _employee.RatePerDay = nudRatePerDay.Value;
                 _employee.Allowance = nudAllowance.Value;
                 _employee.LongevityPay = nudLongevityPay.Value;
@@ -214,6 +211,9 @@ namespace PayrollPH.Winforms
 
             if (string.IsNullOrWhiteSpace(txtPosition.Text))
             { ShowWarning("Position is required."); txtPosition.Focus(); return false; }
+
+            if (nudRatePerDay.Value <= 0)
+            { ShowWarning("Rate Per Day is required."); nudRatePerDay.Focus(); return false; }
 
             if (string.IsNullOrWhiteSpace(txtRemarks.Text))
             { ShowWarning("Remarks is required. Please explain why you are editing this record."); txtRemarks.Focus(); return false; }

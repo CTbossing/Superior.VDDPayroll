@@ -13,7 +13,7 @@ namespace PayrollPH.Winforms
         private readonly PayrollDbContext _db;
         private readonly EmployeeService _employeeService;
 
-        public FrmCreateEmployee() { InitializeComponent(); }
+        public FrmCreateEmployee() { InitializeComponent(); this.Icon = AppIcon.Default; }
 
         public FrmCreateEmployee(PayrollDbContext db) : this()
         {
@@ -52,7 +52,6 @@ namespace PayrollPH.Winforms
             dtpHireDate.Value = DateTime.Today;
             dtpHireDate.MaxDate = DateTime.Today;
 
-            nudSalary.Maximum = 9_999_999;
             nudRatePerDay.Maximum = 999_999;
             nudAllowance.Maximum = 999_999;
             nudLongevityPay.Maximum = 999_999;
@@ -82,7 +81,6 @@ namespace PayrollPH.Winforms
                                             ? EmployeeType.Regular
                                             : EmployeeType.Contractual,
                     Status = PayrollPH.Common.Enums.EmployeeStatus.Active,
-                    MonthlyBasicSalary = nudSalary.Value,
                     RatePerDay = nudRatePerDay.Value,
                     TaxStatus = cboTaxStatus.SelectedItem?.ToString(),
                     VLCredit = nudVL.Value,
@@ -144,6 +142,9 @@ namespace PayrollPH.Winforms
 
             if (string.IsNullOrWhiteSpace(txtPosition.Text))
             { ShowWarning("Position is required."); txtPosition.Focus(); return false; }
+
+            if (nudRatePerDay.Value <= 0)
+            { ShowWarning("Rate Per Day is required."); nudRatePerDay.Focus(); return false; }
 
             // Check duplicate employee number
             bool exists = _db.Employees.Any(emp =>

@@ -15,6 +15,7 @@ namespace PayrollPH.Winforms
         public FrmEmployeeView()
         {
             InitializeComponent();
+            this.Icon = AppIcon.Default;
         }
 
         public FrmEmployeeView(PayrollDbContext db, int employeeId) : this()

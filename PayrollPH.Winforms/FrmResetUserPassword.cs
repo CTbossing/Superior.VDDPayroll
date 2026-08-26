@@ -11,6 +11,7 @@ namespace PayrollPH.Winforms
         public FrmResetUserPassword()
         {
             InitializeComponent();
+            this.Icon = AppIcon.Default;
             this.Load += FrmResetUserPassword_Load;
         }
 

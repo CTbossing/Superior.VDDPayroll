@@ -10,6 +10,7 @@ namespace PayrollPH.Winforms
         public FrmLogin()
         {
             InitializeComponent();
+            this.Icon = AppIcon.Default;
         }
 
         private void FrmLogin_Load(object sender, EventArgs e)

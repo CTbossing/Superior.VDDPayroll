@@ -14,6 +14,7 @@ namespace PayrollPH.Winforms
         public FrmCutoffSettings(PayrollDbContext db)
         {
             InitializeComponent();
+            this.Icon = AppIcon.Default;
             _svc = new CutoffService(db);
             Load += FrmCutoffSettings_Load;
         }

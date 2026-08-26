@@ -14,7 +14,7 @@ namespace PayrollPH.Winforms
         private readonly PayrollDbContext _db;
         private readonly ContributionService _svc;
 
-        public FrmContributionRates() { InitializeComponent(); }
+        public FrmContributionRates() { InitializeComponent(); this.Icon = AppIcon.Default; }
 
         public FrmContributionRates(PayrollDbContext db) : this()
         {

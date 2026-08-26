@@ -13,7 +13,7 @@ namespace PayrollPH.Winforms
     {
         private readonly PayrollDbContext _db;
 
-        public FrmCreateUserAccount() { InitializeComponent(); }
+        public FrmCreateUserAccount() { InitializeComponent(); this.Icon = AppIcon.Default; }
 
         public FrmCreateUserAccount(PayrollDbContext db) : this()
         {

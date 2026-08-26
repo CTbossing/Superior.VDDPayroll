@@ -20,6 +20,7 @@ namespace PayrollPH.Winforms
         {
             _db = db;
             InitializeComponent();
+            this.Icon = AppIcon.Default;
         }
 
         private void FrmSelectPeriod_Load(object sender, EventArgs e)

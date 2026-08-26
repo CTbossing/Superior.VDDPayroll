@@ -12,6 +12,7 @@ namespace PayrollPH.Winforms
         public FrmChangePassword(int userId)
         {
             InitializeComponent();
+            this.Icon = AppIcon.Default;
             _userId = userId;
             lblUsername.Text = $"Changing password for:  {UserSession.UserName}";
         }

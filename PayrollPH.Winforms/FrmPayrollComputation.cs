@@ -18,7 +18,7 @@ namespace PayrollPH.Winforms
         private Employee _employee;
         private PayrollResult _computed;
 
-        public FrmPayrollComputation() { InitializeComponent(); }
+        public FrmPayrollComputation() { InitializeComponent(); this.Icon = AppIcon.Default; }
         public FrmPayrollComputation(PayrollDbContext db, int employeeId) : this()
         {
             _db = db;
